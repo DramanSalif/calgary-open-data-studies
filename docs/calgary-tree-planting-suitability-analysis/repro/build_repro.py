@@ -315,89 +315,154 @@ def add_priority_class(df: pd.DataFrame) -> pd.DataFrame:
 # --------------------------------------------------------------------------------------
 # Sensitivity analysis  (notebook cells 10, 12, 16, 17)
 # --------------------------------------------------------------------------------------
+HIGHLIGHT = {  # one fixed colour per community, the same in every chart
+    "09O": "#2a78d6",
+    "TWINHILLS": "#eb6834",
+    "SADDLE RIDGE INDUSTRIAL": "#1baf7a",
+    "13H": "#4a3aa7",
+}
+INK, MUTED, GREY = "#222222", "#5f5f5f", "#b4b4b4"
+
+
+def ordinal(n: int) -> str:
+    suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
+def spread_labels(ys: list[float], gap: float) -> np.ndarray:
+    """Push label positions apart until each neighbouring pair is at least gap apart."""
+    order = np.argsort(ys)
+    pos = np.array(ys, float)[order]
+    for _ in range(3000):
+        moved = False
+        for i in range(len(pos) - 1):
+            short = gap - (pos[i + 1] - pos[i])
+            if short > 1e-9:
+                pos[i] -= short / 2
+                pos[i + 1] += short / 2
+                moved = True
+        if not moved:
+            break
+    out = np.empty(len(pos))
+    out[order] = pos
+    return out
+
+
+def sensitivity_plot(data: pd.DataFrame, top: list[str], factor: str, kind: str,
+                     highlight: list[str], title: str, note: str, path: str) -> None:
+    """One line per top-ten community, named at its right-hand end. kind: "rank" or "score"."""
+    label = factor.replace("_", " ")
+    is_rank = kind == "rank"
+    fig, ax = plt.subplots(figsize=(11, 7.6))
+    fig.subplots_adjust(left=0.08, right=0.695, top=0.845, bottom=0.205)
+
+    for name in sorted(top, key=lambda n: n in highlight):
+        hi = name in highlight
+        ax.plot(WEIGHT_VARIATIONS, data.loc[name, WEIGHT_VARIATIONS], marker="o",
+                color=HIGHLIGHT[name] if hi else GREY, lw=3 if hi else 1.8, ms=8 if hi else 5.5,
+                mec="white", mew=1.2, zorder=3 if hi else 2, clip_on=False)
+
+    values = data.loc[top, WEIGHT_VARIATIONS].to_numpy()
+    if is_rank:
+        last = int(values.max())
+        ax.set_ylim(last + 0.6, 0.4)
+        ax.set_yticks([1, *range(5, last + 1, 5)] if last > 18 else list(range(1, last + 1, 2)))
+        ax.set_ylabel("Rank (1 = highest priority)", fontsize=13, color=MUTED)
+    else:
+        pad = (values.max() - values.min()) * 0.06
+        ax.set_ylim(values.min() - pad, values.max() + pad)
+        ax.set_ylabel("Priority score", fontsize=13, color=MUTED)
+
+    y0, y1 = ax.get_ylim()
+    ends = [data.loc[name, WEIGHT_VARIATIONS[-1]] for name in top]
+    for name, end, pos in zip(top, ends, spread_labels(ends, abs(y1 - y0) * 0.047)):
+        hi = name in highlight
+        shown = name if any(c.isdigit() for c in name) else name.title()
+        value = ordinal(int(end)) if is_rank else f"{end:.2f}"
+        ax.plot([0.304, 0.312], [end, pos], color=HIGHLIGHT[name] if hi else GREY, lw=1, clip_on=False)
+        ax.text(0.314, pos, f"{shown}  {value}", va="center", fontsize=13,
+                color=INK if hi else MUTED, weight="bold" if hi else "normal", clip_on=False)
+
+    used = WEIGHTS[factor]
+    ax.set_xlim(0.045, 0.304)
+    ax.set_xticks(WEIGHT_VARIATIONS)
+    ax.set_xticklabels([f"{w:.0%}" for w in WEIGHT_VARIATIONS])
+    ax.axvline(used, color="#8a8a8a", lw=1.2, ls=(0, (4, 3)), zorder=1)
+    ax.annotate(f"Weight used: {used:.0%}", (used, 1), xycoords=("data", "axes fraction"),
+                xytext=(0, 5), textcoords="offset points", ha="center", fontsize=12, color=MUTED)
+    ax.set_xlabel(f"Weight given to {label}", fontsize=13, color=MUTED)
+    ax.grid(axis="y", color="#e8e8e8", lw=1)
+    ax.set_axisbelow(True)
+    ax.tick_params(labelsize=13, colors=MUTED, length=0)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+    measure = "Rank" if is_rank else "Priority score"
+    fig.text(0.02, 0.955, title, fontsize=17.5, weight="bold", color=INK)
+    fig.text(0.02, 0.915, f"{measure} of the study's top ten communities as the {label} weight changes",
+             fontsize=13, color=MUTED)
+    fig.text(0.02, 0.025, note, fontsize=12, color=MUTED, va="bottom", linespacing=1.45)
+    fig.savefig(path, dpi=160, facecolor="white")
+    plt.close(fig)
+    print(f"  wrote {os.path.basename(path)}")
+
+
 def run_sensitivity(df: pd.DataFrame, out_dir: str) -> None:
-    df = df.copy()
-    df["composite_score_baseline"] = df["composite_score"]
-    baseline_top_10 = (
-        df.sort_values("composite_score_baseline", ascending=False)["name"].head(10).tolist()
+    top = df.sort_values("composite_score", ascending=False)["name"].head(10).tolist()
+
+    def sweep(factor: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+        scores = pd.DataFrame(
+            {w: weighted_composite(df, normalized_weights({**WEIGHTS, factor: w})).values
+             for w in WEIGHT_VARIATIONS},
+            index=df["name"],
+        )
+        return scores, scores.rank(ascending=False, method="min")
+
+    health, health_rank = sweep("tree_health")
+    equity, equity_rank = sweep("equity")
+    first, last = WEIGHT_VARIATIONS[0], WEIGHT_VARIATIONS[-1]
+    saddle = "SADDLE RIDGE INDUSTRIAL"
+
+    # The titles state findings, so stop if the data no longer supports them.
+    for ranks in (health_rank, equity_rank):
+        if not ((ranks.loc["09O"] == 1).all() and (ranks.loc["TWINHILLS"] == 2).all()):
+            raise SystemExit("Sensitivity titles say the top two hold, but they do not: rewrite them.")
+    rated = df.set_index("name").loc[top, "tree_health_score"].dropna().index.tolist()
+    if rated != [saddle]:
+        raise SystemExit(f"Sensitivity notes name {saddle} as the only rated top-ten community; found {rated}.")
+    if (equity.loc[top, last] - equity.loc[top, first]).idxmin() != "13H":
+        raise SystemExit("Sensitivity titles say 13H loses the most score, but it does not: rewrite them.")
+    s0, s1 = (ordinal(int(health_rank.loc[saddle, w])) for w in (first, last))
+    h0, h1 = (ordinal(int(equity_rank.loc["13H", w])) for w in (first, last))
+
+    rescaled = "When one weight changes, the others are rescaled so that all weights add up to 100%."
+    axis = "The score axis does not start at zero."
+
+    def out(fname: str) -> str:
+        return os.path.join(out_dir, fname)
+
+    sensitivity_plot(
+        health, top, "tree_health", "score", [saddle],
+        "In the top ten, only Saddle Ridge Industrial's score moves",
+        f"The other nine have no tree-health score, so this weight does not affect them.\n{rescaled}\n{axis}",
+        out("score_weighting_sensitivity.png"),
     )
-
-    def sweep(factor: str, col_tpl: str) -> None:
-        for wv in WEIGHT_VARIATIONS:
-            cw = dict(WEIGHTS)
-            cw[factor] = wv
-            wn = normalized_weights(cw)
-            df[col_tpl.format(wv)] = weighted_composite(df, wn)
-
-    def score_plot(factor: str, col_tpl: str, title: str, fname: str) -> None:
-        plt.figure(figsize=(12, 7))
-        for name in baseline_top_10:
-            ys = [df.loc[df["name"] == name, col_tpl.format(wv)].values[0] for wv in WEIGHT_VARIATIONS]
-            plt.plot(WEIGHT_VARIATIONS, ys, marker="s", label=name)
-        plt.title(title)
-        plt.xlabel(f"{factor} Weight")
-        plt.ylabel("Composite Score")
-        plt.legend(bbox_to_anchor=(1.05, 1), loc="upper left")
-        plt.grid(True, linestyle="--", alpha=0.6)
-        plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, fname))
-        plt.close()
-        print(f"  wrote {fname}")
-
-    def rank_plot(col_tpl: str, rank_tpl: str, title: str, xlabel: str, fname: str) -> None:
-        for wv in WEIGHT_VARIATIONS:
-            df[rank_tpl.format(wv)] = df[col_tpl.format(wv)].rank(ascending=False, method="min")
-        rows = [
-            {"Community": name, "Weight": wv, "Rank": df.loc[df["name"] == name, rank_tpl.format(wv)].values[0]}
-            for wv in WEIGHT_VARIATIONS
-            for name in baseline_top_10
-        ]
-        rdf = pd.DataFrame(rows)
-        plt.figure(figsize=(12, 7))
-        for name in baseline_top_10:
-            sub = rdf[rdf["Community"] == name]
-            plt.plot(sub["Weight"], sub["Rank"], marker="o", label=name)
-        plt.gca().invert_yaxis()
-        plt.title(title)
-        plt.xlabel(xlabel)
-        plt.ylabel("Community Rank (1 = Highest Priority)")
-        plt.legend(bbox_to_anchor=(1.05, 1), loc="upper left")
-        plt.grid(True, linestyle="--", alpha=0.6)
-        plt.tight_layout()
-        plt.savefig(os.path.join(out_dir, fname))
-        plt.close()
-        print(f"  wrote {fname}")
-
-    # --- tree_health sweep (cells 10 + 12) ---
-    sweep("tree_health", "composite_score_sa_{:.2f}")
-    score_plot(
-        "tree_health",
-        "composite_score_sa_{:.2f}",
-        "Score Sensitivity of Baseline Top 10 Communities to tree_health Weight",
-        "score_weighting_sensitivity.png",
+    sensitivity_plot(
+        health_rank, top, "tree_health", "rank", ["09O", "TWINHILLS", saddle],
+        f"The top two hold; Saddle Ridge Industrial climbs from {s0} to {s1}",
+        "Only Saddle Ridge Industrial has a tree-health score here. The other nine keep the same score,\n"
+        f"but can change rank because other communities' scores move.\n{rescaled}",
+        out("rank_sensitivity.png"),
     )
-    rank_plot(
-        "composite_score_sa_{:.2f}",
-        "rank_sa_{:.2f}",
-        "Rank Sensitivity of Baseline Top 10 Communities to Tree Health Weight",
-        "Tree Health Weight",
-        "rank_sensitivity.png",
+    sensitivity_plot(
+        equity_rank, top, "equity", "rank", ["09O", "TWINHILLS", "13H"],
+        f"The top two hold; 13H falls from {h0} to {h1} as equity counts for more",
+        rescaled, out("equity_rank_sensitivity.png"),
     )
-
-    # --- equity sweep (cells 16 + 17) ---
-    sweep("equity", "composite_score_eq_sa_{:.2f}")
-    rank_plot(
-        "composite_score_eq_sa_{:.2f}",
-        "rank_eq_sa_{:.2f}",
-        "Rank Sensitivity of Top 10 Communities to Equity Weight",
-        "Equity Weight",
-        "equity_rank_sensitivity.png",
-    )
-    score_plot(
-        "equity",
-        "composite_score_eq_sa_{:.2f}",
-        "Score Sensitivity of Top 10 Communities to Equity Weight",
-        "equity_score_sensitivity.png",
+    sensitivity_plot(
+        equity, top, "equity", "score", ["09O", "TWINHILLS", "13H"],
+        "13H loses the most as equity counts for more",
+        f"{rescaled}\n{axis}", out("equity_score_sensitivity.png"),
     )
 
 
