@@ -106,55 +106,134 @@
   "rows_2019": 506220,
   "rows_2019_excl_duplicates": 496549,
   "closed_2019": 493118,
-  "share_closed_same_day": 0.32783025563860985,
+  "share_closed_within_24_hours": 0.32783025563860985,
+  "share_requested_without_time": {
+    "jan_oct": 0.07201603139481484,
+    "nov_dec": 0.841165226699289
+  },
   "channel_counts_2019": {
     "Phone": 313653,
     "Web": 76154,
     "Other": 60951,
     "App": 45791
   },
-  "raw_days_to_close": {
+  "messages": {
     "App": {
-      "median": 4.0,
-      "mean": 43.34629280374469,
-      "closed": 44009
+      "requests": 5141,
+      "not_closed": 1780
+    },
+    "Web": {
+      "requests": 3145,
+      "not_closed": 951
     },
     "Other": {
-      "median": 3.0,
-      "mean": 32.47108877388535,
-      "closed": 60288
+      "requests": 103,
+      "not_closed": 0
+    },
+    "Phone": {
+      "requests": 87,
+      "not_closed": 1
+    }
+  },
+  "raw_days_to_close": {
+    "App": {
+      "median": 5.0,
+      "mean": 47.026774754571655,
+      "closed": 40647
+    },
+    "Other": {
+      "median": 3.8595081018518522,
+      "mean": 32.8448465210161,
+      "closed": 60184
     },
     "Phone": {
       "median": 2.0,
-      "mean": 22.141473368724792,
-      "closed": 313635
+      "mean": 22.48929978125375,
+      "closed": 313544
     },
     "Web": {
-      "median": 3.0,
-      "mean": 32.60027132710877,
-      "closed": 75186
+      "median": 3.657002314814815,
+      "mean": 33.84906041910545,
+      "closed": 72991
     }
   },
-  "mix_adjusted_days_vs_service_median": {
-    "Phone": {
-      "weighted_median_diff_days": 0.15185690625610668,
-      "services_compared": 307,
-      "share_of_channel_requests_covered": 0.9952938925821416
+  "phone_with_app_mix": {
+    "services": 52,
+    "other_as_reported": 2.0677199074074073,
+    "other_with_target_mix": 5.788576388888889,
+    "target": 5.0,
+    "share_of_target_covered": 0.9957192412724186
+  },
+  "phone_with_app_mix_checks": {
+    "calendar_days": {
+      "services": 52,
+      "other_as_reported": 2.0,
+      "other_with_target_mix": 6.0,
+      "target": 5.0,
+      "share_of_target_covered": 0.9957192412724186
     },
-    "Web": {
-      "weighted_median_diff_days": 0.28091723630817833,
-      "services_compared": 178,
-      "share_of_channel_requests_covered": 0.976750990875961
+    "at_least_10_requests": {
+      "services": 53,
+      "other_as_reported": 2.06953125,
+      "other_with_target_mix": 5.788576388888889,
+      "target": 5.0,
+      "share_of_target_covered": 0.9962850886904323
     },
-    "App": {
-      "weighted_median_diff_days": -0.5948036583701142,
-      "services_compared": 55,
-      "share_of_channel_requests_covered": 0.9987502556295303
+    "at_least_100_requests": {
+      "services": 48,
+      "other_as_reported": 2.0840046296296295,
+      "other_with_target_mix": 5.807465277777778,
+      "target": 5.0,
+      "share_of_target_covered": 0.9876005609270057
     },
-    "Other": {
-      "weighted_median_diff_days": -0.37100378136816775,
-      "services_compared": 199,
-      "share_of_channel_requests_covered": 0.9650345010615711
+    "january_to_october": {
+      "services": 52,
+      "other_as_reported": 2.1025810185185185,
+      "other_with_target_mix": 6.002986111111111,
+      "target": 5.462476851851852,
+      "share_of_target_covered": 0.9953934191702432
+    },
+    "with_messages": {
+      "services": 53,
+      "other_as_reported": 2.065,
+      "other_with_target_mix": 4.423912037037037,
+      "target": 4.21787037037037,
+      "share_of_target_covered": 0.9960235406394147
+    },
+    "with_messages_unclosed_as_open": {
+      "services": 53,
+      "other_as_reported": 2.065451388888889,
+      "other_with_target_mix": 4.0,
+      "target": 4.980017361111111,
+      "share_of_target_covered": 0.9962000436776589
+    }
+  },
+  "share_in_slow_services": {
+    "Phone": 0.1854763605745924,
+    "Web": 0.29931087394336287,
+    "App": 0.4950918887002731
+  },
+  "app_vs_phone_by_service": {
+    "app_faster": 29,
+    "app_slower": 21,
+    "same": 2
+  },
+  "service_medians": {
+    "Bylaw - Snow and Ice on Sidewalk": {
+      "App": 11.0,
+      "Phone": 11.0
+    },
+    "Corporate - Graffiti Concerns": {
+      "App": 13.140092592592593,
+      "Phone": 15.190659722222222
+    },
+    "Roads - Pothole Maintenance": {
+      "App": 35.31733217592593,
+      "Phone": 42.0
+    },
+    "Roads - Streetlight Maintenance": {
+      "App": 0.07798032407407407,
+      "Phone": 0.08568287037037037
     }
   },
   "channel_top_services": {
@@ -333,22 +412,22 @@
       "app_share": 0.21254224558768306
     },
     "Bylaw - Tree - Shrub Infraction": {
-      "median_days": 55.0,
+      "median_days": 55.044525462962966,
       "requests": 2634,
       "app_share": 0.17463933181473046
     },
     "WATS - Service and Main Valve Issues": {
-      "median_days": 52.0,
+      "median_days": 52.44974537037037,
       "requests": 2207,
       "app_share": 0.06343452650657
     },
     "Roads - Pothole Maintenance": {
-      "median_days": 40.0,
+      "median_days": 40.047581018518514,
       "requests": 4824,
       "app_share": 0.3204809286898839
     },
     "Roads - Backlane Maintenance": {
-      "median_days": 35.0,
+      "median_days": 35.772390046296294,
       "requests": 6656,
       "app_share": 0.17908653846153846
     }

@@ -17,6 +17,11 @@ pour illustrer la méthode; ce n'est pas un travail effectué pour la Ville de C
 chiffre ci-dessous provient des données publiées par la Ville et peut être reproduit avec le
 script indiqué sous Limites et reproductibilité.*
 
+*Correction du 28 décembre 2026. Une version précédente affirmait que les demandes faites par
+l'application se fermaient 0,6 jour plus vite que les autres pour le même service. Ce chiffre n'était pas
+solide; une meilleure comparaison le remplace. La conclusion principale tient : l'application n'était pas
+plus lente. Voir Limites.*
+
 #### Données
 
 | | |
@@ -33,19 +38,16 @@ presque toutes les demandes Web, puis les demandes téléphoniques, apparaissent
 
 #### Méthode
 
-1. **Nettoyer l'année.** Les doublons et les enregistrements marqués pour suppression sont
-   retirés (il reste 496 549 demandes). Le délai de fermeture est compté de la date de la demande
-   à la date de fermeture pour les 493 118 demandes fermées. Les dates sont enregistrées au jour
-   près : une demande fermée le jour même compte donc pour 0 jour, et le tiers des demandes se
-   ferment ainsi.
-2. **La comparaison brute.** Le délai médian de fermeture de chaque canal, sur tout ce que ce
-   canal a reçu.
-3. **La comparaison à travail égal.** Pour chaque type de service (un nid-de-poule, un bac non
-   ramassé, une question sur l'impôt foncier), comparer le délai médian de fermeture de chaque
-   canal avec la médiane de ce service, tous canaux confondus. Faire ensuite la moyenne de ces
-   écarts sur les demandes du canal. Les types de service comptant moins de 30 demandes fermées
-   dans un canal sont exclus; ce qui reste couvre toujours plus de 97 % des demandes de chaque
-   canal.
+1. **Nettoyer l'année.** Les doublons sont retirés (il reste 496 549 demandes). Le délai est compté de la
+   demande à sa fermeture pour les 493 118 demandes fermées; le tiers se ferment en moins de 24 heures.
+2. **Mettre les messages à part.** « 311 Contact Us » ressemble plus à une boîte de messages qu'à une
+   demande de service. Plus du tiers des 5 141 messages de l'application n'ont jamais été fermés, et
+   seulement 87 sont arrivés par téléphone. Ils sont exclus des délais.
+3. **Comparer deux fois.** D'abord le délai médian de fermeture de chaque canal, tel quel. Ensuite à travail
+   égal : quelle serait la médiane du téléphone s'il avait reçu les mêmes types de demandes que
+   l'application? Chaque demande téléphonique est pondérée pour que chaque type de service compte autant
+   que dans l'application. Le calcul utilise les 52 types de service comptant au moins 30 demandes fermées
+   dans les deux canaux, soit plus de 99 % des demandes de l'application.
 4. **Ce que reçoit chaque canal.** La répartition des services par canal, et la part de
    l'application dans les services les plus signalés.
 
@@ -58,7 +60,7 @@ années.
 **La répartition des canaux a évolué régulièrement, jusqu'à ce que le suivi se brise.** En 2012,
 83 % des demandes arrivaient par téléphone, 9 % par le Web et 8 % par d'autres voies;
 l'application n'existait pas encore. En 2019, le téléphone était descendu à 63 %, le Web monté
-à 15 %, l'application à 10 % et « autre » à 12 %. L'évolution s'est poursuivie en 2020
+à 15 %, l'application à 9 % et « autre » à 12 %. L'évolution s'est poursuivie en 2020
 (téléphone 55 %, Web 19 %, application 11 %).
 
 Puis l'enregistrement change de nature. En 2021, le Web passe de 19 % à 3 % pendant que « autre »
@@ -69,23 +71,32 @@ de 2013 à 2025). L'explication la plus probable est un changement dans la faço
 canal de réception, et à partir de 2021 les données ne peuvent plus dire comment les gens
 joignent la Ville, sauf pour l'application.
 
-**Chiffres bruts : l'application semble deux fois plus lente.** En 2019, la demande médiane se
-fermait en 2 jours par téléphone, 3 jours par le Web et 4 jours par l'application. Les délais
-moyens racontent la même histoire en plus fort : 22 jours par téléphone contre 43 par
-l'application.
+**Chiffres bruts : l'application semble plus de deux fois plus lente.** En 2019, la demande médiane se
+fermait en 2 jours par téléphone et en 5 jours par l'application. Les délais moyens racontent la même
+histoire : 22 jours par téléphone contre 47 par l'application.
 
-**À travail égal : l'application est légèrement plus rapide.** En comparant chaque canal aux
-autres canaux pour le même service, les demandes faites par l'application se fermaient 0,6 jour
-*plus vite* que la médiane du service, alors que les demandes téléphoniques prenaient 0,2 jour
-de plus et les demandes Web 0,3 jour de plus. L'écart des chiffres bruts vient du travail, pas
-du canal.
+| Canal | Demandes (2019) | Délai médian de fermeture (jours) | Part dans les services lents* |
+|---|---|---|---|
+| Téléphone | 313 653 | 2,0 | 19 % |
+| Web | 76 154 | 3,7 | 30 % |
+| Application | 45 791 | 5,0 | 50 % |
 
-| Canal | Demandes (2019) | Délai médian de fermeture | À travail égal, par rapport au même service | Services comparés |
-|---|---|---|---|---|
-| Téléphone | 313 653 | 2 | +0,2 jour | 307 |
-| Web | 76 154 | 3 | +0,3 jour | 178 |
-| Application | 45 791 | 4 | −0,6 jour | 55 |
-| Autre | 60 951 | 3 | −0,4 jour | 199 |
+*\*Types de service dont la médiane est d'une semaine ou plus. Les médianes et les parts excluent les
+messages « Contact Us ».*
+
+**À travail égal : l'application n'était pas plus lente.** Avec les mêmes types de demandes que
+l'application, la médiane du téléphone passe de 2,1 jours à **5,8**, contre **5,0** pour l'application.
+L'écart des chiffres bruts vient du travail, pas du canal. Les services pris un à un le confirment :
+
+| Service (2019) | Médiane en jours, application | Médiane en jours, téléphone |
+|---|---|---|
+| Neige et glace sur le trottoir | 11 | 11 |
+| Graffitis | 13 | 15 |
+| Réparation des nids-de-poule | 35 | 42 |
+| Entretien des lampadaires | 0,1 | 0,1 |
+
+L'application était plus rapide pour 29 des 52 services et plus lente pour 21 : cela ne montre donc pas que
+l'utiliser accélère le travail de la Ville.
 
 **Pourquoi : l'application reçoit le travail sur le terrain.** L'application n'a traité que 73
 types de demandes en 2019, contre 460 par téléphone, et cinq d'entre eux représentaient 38 % de
@@ -110,18 +121,25 @@ renseignements sur l'impôt foncier et 91 % des demandes liées aux bacs arriva
 
 #### Limites et reproductibilité
 
-- **Le délai de fermeture n'est pas la qualité du service.** Une demande peut être fermée comme
-  « transférée » ou « aucune mesure requise »; les données ne disent pas si le problème a été
-  bien réglé.
+- **Le délai de fermeture n'est pas la qualité du service.** Les données disent qu'une demande a été
+  fermée, pas si le problème a été bien réglé.
 - **Une seule année, avant la pandémie.** La méthode à travail égal peut s'appliquer à n'importe
   quelle année, mais après 2021 la plupart des demandes sont marquées « Autre » : une comparaison
   des canaux n'isolerait plus que l'application.
 - **« Autre » n'est pas détaillé.** Les données ne disent pas quelles voies de réception il
   regroupe, ni avant ni après 2021.
-- **Le chiffre ajusté est une moyenne d'écarts de médianes** entre types de service, pondérée par
-  le volume de chaque canal. Comme les dates sont enregistrées au jour près, les écarts de moins
-  d'un jour sont faibles et doivent se lire comme « à peu près la même vitesse », et non comme
-  des écarts précis.
+- **Le résultat dépend de l'exclusion des messages.** L'application reste devant si l'on compte en jours
+  civils, si le minimum est de 10 ou de 100 demandes, ou si l'on se limite à la période de janvier à octobre.
+  Avec les messages « Contact Us », les deux canaux sont proches (4,4 jours par téléphone, 4,2 par
+  l'application). Si les messages jamais fermés comptent aussi comme encore ouverts, l'application passe
+  derrière (4,0 contre 5,0).
+- **Les heures sont inégales.** La plupart des demandes portent une heure, mais à partir de novembre 2019, la
+  plupart n'ont qu'une date.
+- **Ce qui a été corrigé (28 décembre 2026).** La première version faisait la moyenne des écarts entre la
+  médiane de chaque canal et celle du service. Trois services (panneaux routiers, ruelles et nids-de-poule)
+  expliquaient l'essentiel de l'avance de 0,6 jour de l'application. Elle affirmait aussi, à tort, que les
+  dates sont enregistrées au jour près et que les demandes sur les lampadaires et la neige des trottoirs
+  arrivent surtout par l'application.
 
 L'analyse tient en un seul script Python (pandas, NumPy, matplotlib) qui télécharge les données,
 conserve l'instantané, calcule chaque chiffre cité ici et trace les graphiques :
@@ -131,15 +149,15 @@ conserve l'instantané, calcule chaque chiffre cité ici et trace les graphiques
 
 - **Ne jamais comparer des canaux sur des moyennes brutes.** Apparier d'abord selon le type de
   travail. Ici, la comparaison brute aurait joué contre l'application; la comparaison à travail
-  égal la soutient.
+  égal, non.
 - **Corriger le marquage des canaux.** Enregistrer la plupart des demandes comme « Autre » depuis
   2021 empêche la Ville de mesurer le virage vers les canaux numériques dans lequel elle investit.
   Rétablir des codes distincts pour le téléphone, le Web, le courriel et le comptoir est un petit
   changement au grand bénéfice analytique.
-- **Étendre l'application là où elle convient.** Les graffitis, les lampadaires et la neige sur
-  les trottoirs arrivent déjà surtout par l'application; les services semblables, où l'on voit,
-  photographie et signale, sont les prochains candidats naturels. Les questions administratives
-  comme l'impôt foncier resteront au téléphone.
+- **Étendre l'application là où elle convient.** Plus de la moitié des signalements de graffitis arrivent
+  déjà par l'application, mais seulement 29 % des demandes sur la neige des trottoirs et 20 % de celles sur les
+  lampadaires. Ces services, où l'on voit, photographie et signale, ont la plus grande marge de progression.
+  Aucune demande sur l'impôt foncier ou les bacs n'est arrivée par l'application.
 - **Suivre le délai de fermeture par service, pas par canal**, pour que les cibles de rendement
   reflètent le travail et non la voie par laquelle il est arrivé.
 

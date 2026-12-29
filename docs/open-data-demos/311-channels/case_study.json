@@ -5,19 +5,20 @@
   "publish": "2026-12-24T09:00:00",
   "category": "government_public",
   "tags": ["demo", "calgary", "open-data", "attribution", "channel-analytics", "311", "service-performance"],
-  "summary": "A channel-attribution demo on half a million City of Calgary 311 requests. As reported, requests made through the 311 app took twice as long to close as phone requests (a 4-day median against 2). Compared on the same type of request, app requests closed 0.6 days faster than other channels: the app carries outdoor field work like graffiti and potholes. The data also shows channel tracking breaking down from 2021.",
-  "excerpt": "Which channel works best is one of the most common questions in analytics, and the straight comparison of averages usually gets it wrong. Using Calgary's 311 requests, this demo shows the app looking twice as slow as the phone, then shows why: it carries different work. Compared like for like, the app is slightly faster. Along the way the data shows a second classic failure: from 2021, most requests stop being tagged with their real channel.",
+  "summary": "A channel-attribution demo on half a million City of Calgary 311 requests. As reported, requests made through the 311 app took more than twice as long to close as phone requests (a 5-day median against 2). Give the phone the app's mix of requests and its median rises to 5.8 days: the app was not slower, it carried slower work like graffiti and potholes. The data also shows channel tracking breaking down from 2021.",
+  "excerpt": "Which channel works best is one of the most common questions in analytics, and the straight comparison of averages usually gets it wrong. Using Calgary's 311 requests, this demo shows the app looking more than twice as slow as the phone, then shows why: it carries different work. Compared like for like, the app is not slower. Along the way the data shows a second classic failure: from 2021, most requests stop being tagged with their real channel.",
   "meta_title": "Demo: Channel Attribution with Calgary 311 Requests",
-  "meta_description": "Channel-attribution demo on City of Calgary 311 open data: the app looks twice as slow as the phone until requests are compared like for like.",
+  "meta_description": "Channel-attribution demo on City of Calgary 311 open data: the app looks slower as the phone until requests are compared like for like.",
+  "repo_url": "https://github.com/DramanSalif/calgary-open-data-studies/tree/main/docs/open-data-demos/311-channels",
   "dataset_url": "https://data.calgary.ca/d/iahh-g8bj",
   "cover": "figures/02_days_to_close.png",
-  "cover_alt": "Two bar charts: as reported, app requests take 4 days to close against 2 by phone; like for like, app requests are 0.6 days faster.",
+  "cover_alt": "Bar chart of median days to close a 311 request in 2019: phone as reported 2.1, phone with the app's mix of requests 5.8, app 5.0.",
   "figures": [
     {
       "file": "figures/02_days_to_close.png",
       "title": "311 days to close by channel: as reported and like for like",
-      "caption": "2019, closed requests. Left: median days to close. Right: difference from other channels on the same service.",
-      "alt": "Two bar charts by channel. Left, median days to close: phone 2, web 3, app 4. Right, days compared with the same service's median: phone +0.2, web +0.3, app −0.6."
+      "caption": "2019, closed requests, without \"Contact Us\" messages. The middle bar weights phone requests to match the app's mix of services.",
+      "alt": "Bar chart of median days to close a 311 request in 2019: phone as reported 2.1, phone with the app's mix of requests 5.8, app 5.0."
     },
     {
       "file": "figures/01_channel_share.png",

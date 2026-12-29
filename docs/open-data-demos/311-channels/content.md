@@ -15,6 +15,10 @@ carry harder problems?
 done for the City of Calgary. Every number below comes from the City's published data and can be
 reproduced with the script linked under Limitations & reproducibility.*
 
+*Correction, December 28, 2026. An earlier version said app requests closed 0.6 days faster than
+others on the same service. That figure was not solid, and a better comparison replaces it. The main
+conclusion stands: the app was not slower. See Limitations.*
+
 #### Data
 
 | | |
@@ -31,17 +35,15 @@ separately.
 
 #### Method
 
-1. **Clean the year.** Duplicates and records marked for deletion are removed (496,549 requests
-   remain). Days to close are counted from the request date to the close date for the 493,118
-   closed requests. Dates are recorded to the day, so a request closed the same day counts as
-   0 days; a third of all requests close that way.
-2. **The raw comparison.** The median days to close for each channel, across everything that
-   channel received.
-3. **The like-for-like comparison.** Within each service type (a pothole, a missed cart, a
-   property tax question), compare each channel's median days to close with that service's
-   median across all channels. Then average those differences over the channel's requests.
-   Service types with fewer than 30 closed requests in a channel are left out; what remains
-   still covers more than 97% of every channel's requests.
+1. **Clean the year.** Duplicates are removed (496,549 requests remain). Days to close are counted from
+   the request to its closing for the 493,118 closed requests; a third close within 24 hours.
+2. **Set messages aside.** "311 Contact Us" is closer to a message box than a service job. More than a
+   third of the app's 5,141 messages were never closed, and only 87 came in by phone. They are left out
+   of the timing.
+3. **Compare twice.** First, the median days to close for each channel, as reported. Then like for like:
+   what would the phone's median be if it had received the app's mix of requests? Each phone request is
+   weighted so that every service type counts as much as it does in the app. This uses the 52 service
+   types with at least 30 closed requests in both channels, which cover more than 99% of the app's.
 4. **What each channel carries.** The mix of services per channel, and the app's share of the
    most-reported services.
 
@@ -52,7 +54,7 @@ within days, a few stay open for years.
 
 **The channel mix shifted steadily, until the tracking broke.** In 2012, 83% of requests came
 in by phone, 9% by web and 8% by other routes; the app did not exist yet. By 2019 phone was
-down to 63%, web up to 15%, the app at 10% and "other" at 12%. The shift continued into 2020
+down to 63%, web up to 15%, the app at 9% and "other" at 12%. The shift continued into 2020
 (phone 55%, web 19%, app 11%).
 
 Then the record changes character. In 2021, web falls from 19% to 3% while "other" doubles to
@@ -62,21 +64,30 @@ and 550,000 requests every year from 2013 to 2025). The most likely explanation 
 how the intake channel is recorded, and from 2021 on the data can no longer say how people
 reach the City, except through the app.
 
-**Raw numbers: the app looks twice as slow.** In 2019 the median request closed in 2 days by
-phone, 3 days by web and 4 days by app. Mean days to close tell the same story more loudly:
-22 by phone against 43 by app.
+**Raw numbers: the app looks more than twice as slow.** In 2019 the median request closed in 2 days by
+phone and 5 by app. Mean days to close tell the same story: 22 by phone against 47 by app.
 
-**Like for like: the app is slightly faster.** Comparing each channel with other channels on
-the same service, app requests closed 0.6 days *faster* than the service median, while phone
-requests took 0.2 days longer and web requests 0.3 days longer. The gap in the raw numbers
-comes from the work, not the channel.
+| Channel | Requests (2019) | Median days to close | Share in slow services* |
+|---|---|---|---|
+| Phone | 313,653 | 2.0 | 19% |
+| Web | 76,154 | 3.7 | 30% |
+| App | 45,791 | 5.0 | 50% |
 
-| Channel | Requests (2019) | Median days to close | Like for like, vs same service | Services compared |
-|---|---|---|---|---|
-| Phone | 313,653 | 2 | +0.2 days | 307 |
-| Web | 76,154 | 3 | +0.3 days | 178 |
-| App | 45,791 | 4 | −0.6 days | 55 |
-| Other | 60,951 | 3 | −0.4 days | 199 |
+*\*Service types with a median of a week or more. Medians and shares leave out "Contact Us" messages.*
+
+**Like for like: the app was not slower.** With the app's mix of requests, the phone's median rises from
+2.1 days to **5.8**, against **5.0** for the app. The gap in the raw numbers comes from the work, not the
+channel. Single services tell the same story:
+
+| Service (2019) | Median days, app | Median days, phone |
+|---|---|---|
+| Snow and ice on sidewalk | 11 | 11 |
+| Graffiti concerns | 13 | 15 |
+| Pothole maintenance | 35 | 42 |
+| Streetlight maintenance | 0.1 | 0.1 |
+
+The app was quicker in 29 of the 52 services and slower in 21, so this does not show that using the app
+makes the City faster.
 
 **Why: the app carries outdoor field work.** The app handled only 73 kinds of request in 2019,
 against 460 by phone, and five of them made up 38% of its volume: general "Contact Us" messages,
@@ -99,15 +110,21 @@ reach the app at all: 95% of property-tax inquiries and 91% of cart requests cam
 
 #### Limitations & reproducibility
 
-- **Days to close is not the same as quality of service.** A request can be closed as
-  "referred" or "no action needed"; the data does not say how well a problem was solved.
+- **Days to close is not the same as quality of service.** The data says that a request was closed, not
+  how well the problem was solved.
 - **One year, before the pandemic.** The like-for-like method can be run on any year, but after
   2021 most requests are labelled "Other", so a channel comparison would only isolate the app.
 - **"Other" is not broken down.** The data does not say which intake routes it covers, before
   or after 2021.
-- **The adjusted figure is an average of median differences** across service types, weighted by
-  each channel's volume. With dates recorded to the day, differences under one day are small
-  and should be read as "about the same speed", not as precise gaps.
+- **The result depends on leaving messages out.** The app also comes out ahead when dates are counted as
+  calendar days, when the minimum is 10 or 100 requests, or when only January to October is used. With
+  "Contact Us" messages included, the two are close (4.4 days by phone, 4.2 by app). If messages that were
+  never closed also count as still open, the app falls behind (4.0 against 5.0).
+- **Times are uneven.** Most requests carry a time of day, but from November 2019 most carry only a date.
+- **What was corrected (December 28, 2026).** The first version averaged the gaps between each channel's
+  median and the service's median. Three services (road signs, back lanes and potholes) made most of the
+  app's 0.6-day lead. It also said, wrongly, that dates are recorded only to the day and that streetlight
+  and sidewalk-snow requests come mostly by app.
 
 The analysis is one Python script (pandas, NumPy, matplotlib) that downloads the data,
 caches the snapshot, computes every figure quoted here and draws the charts:
@@ -116,13 +133,13 @@ caches the snapshot, computes every figure quoted here and draws the charts:
 #### Recommendations
 
 - **Never compare channels on raw averages.** Match on the type of work first. Here the raw
-  comparison would have argued against the app; the like-for-like one supports it.
+  comparison would have argued against the app; the like-for-like one does not.
 - **Fix the channel tagging.** Recording most requests as "Other" since 2021 means the City
   cannot measure the channel shift it is investing in. Restoring separate phone, web, email and
   walk-in codes is a small change with a large analytical payoff.
-- **Grow the app where it fits.** Graffiti, streetlights and sidewalk snow already arrive
-  mostly by app; similar "see it, photograph it, report it" services are the natural next ones.
-  Administrative questions like property tax will stay on the phone.
+- **Grow the app where it fits.** More than half of graffiti reports already arrive by app, but only 29% of
+  sidewalk snow and 20% of streetlight requests do. These "see it, photograph it, report it" services have
+  the most room to grow. Property tax and cart requests did not come through the app at all.
 - **Track time to close per service, not per channel**, so performance targets reflect the work
   and not the route it came in by.
 

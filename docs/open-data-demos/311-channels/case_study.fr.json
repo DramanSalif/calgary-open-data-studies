@@ -2,18 +2,18 @@
   "slug": "calgary-311-channel-attribution",
   "content_file": "content.fr.md",
   "title": "Quel canal fonctionne le mieux? Leçons d'attribution tirées des demandes 311 de Calgary",
-  "summary": "Une démo d'attribution par canal sur un demi-million de demandes 311 de la Ville de Calgary. Selon les chiffres bruts, les demandes faites par l'application prenaient deux fois plus de temps à fermer que celles faites par téléphone (médiane de 4 jours contre 2). Pour le même type de demande, elles se fermaient 0,6 jour plus vite : l'application reçoit le travail sur le terrain, comme les graffitis et les nids-de-poule. Les données montrent aussi le suivi des canaux qui se dégrade dès 2021.",
-  "excerpt": "Savoir quel canal fonctionne le mieux est l'une des questions les plus courantes en analytique, et la simple comparaison des moyennes y répond généralement mal. À partir des demandes 311 de Calgary, cette démo montre l'application qui semble deux fois plus lente que le téléphone, puis explique pourquoi : elle reçoit un autre genre de travail. À travail égal, l'application est légèrement plus rapide. En chemin, les données révèlent un deuxième échec classique : à partir de 2021, la plupart des demandes ne sont plus marquées de leur vrai canal.",
+  "summary": "Une démo d'attribution par canal sur un demi-million de demandes 311 de la Ville de Calgary. Selon les chiffres bruts, les demandes faites par l'application prenaient plus de deux fois plus de temps à fermer que par téléphone (médiane de 5 jours contre 2). Avec les mêmes types de demandes, la médiane du téléphone monte à 5,8 jours : l'application n'était pas plus lente, elle recevait du travail plus lent. Les données montrent aussi le suivi des canaux qui se dégrade dès 2021.",
+  "excerpt": "Savoir quel canal fonctionne le mieux est l'une des questions les plus courantes en analytique, et la simple comparaison des moyennes y répond généralement mal. À partir des demandes 311 de Calgary, cette démo montre l'application qui semble plus de deux fois plus lente que le téléphone, puis explique pourquoi : elle reçoit un autre genre de travail. À travail égal, l'application n'est pas plus lente. En chemin, les données révèlent un deuxième échec classique : à partir de 2021, la plupart des demandes ne sont plus marquées de leur vrai canal.",
   "meta_title": "Démo : attribution par canal avec les demandes 311 de Calgary",
-  "meta_description": "Démo d'attribution par canal sur les données 311 de Calgary : l'application semble deux fois plus lente que le téléphone, jusqu'à la comparaison à travail égal.",
-  "alt_text": "Deux graphiques à barres : selon les chiffres bruts, les demandes faites par l'application prennent 4 jours à fermer contre 2 par téléphone; à travail égal, elles se ferment 0,6 jour plus vite.",
+  "meta_description": "Démo d'attribution par canal sur les données 311 de Calgary : l'application semble plus lente que le téléphone, jusqu'à la comparaison à travail égal.",
+  "alt_text": "Graphique à barres du délai médian de fermeture d'une demande 311 en 2019 : téléphone, chiffres bruts, 2,1 jours; téléphone avec les demandes de l'application, 5,8; application, 5,0.",
   "figures": [
     {
       "slug": "calgary-311-channel-attribution-02_days_to_close",
       "title": "Délai de fermeture des demandes 311 par canal : chiffres bruts et à travail égal",
       "meta_title": "Délai de fermeture des demandes 311 par canal",
-      "caption": "2019, demandes fermées. À gauche : délai médian de fermeture. À droite : écart par rapport aux autres canaux pour le même service.",
-      "alt_text": "Deux graphiques à barres par canal. À gauche, délai médian de fermeture : téléphone 2 jours, Web 3, application 4. À droite, écart en jours par rapport à la médiane du même service : téléphone +0,2, Web +0,3, application −0,6."
+      "caption": "2019, demandes fermées, sans les messages « Contact Us ». La barre du milieu pondère les demandes téléphoniques selon les types de services de l'application.",
+      "alt_text": "Graphique à barres du délai médian de fermeture d'une demande 311 en 2019 : téléphone, chiffres bruts, 2,1 jours; téléphone avec les demandes de l'application, 5,8; application, 5,0."
     },
     {
       "slug": "calgary-311-channel-attribution-01_channel_share",

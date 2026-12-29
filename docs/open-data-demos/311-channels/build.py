@@ -14,6 +14,11 @@ The question is an attribution one: when a channel looks better or worse, is it
 the channel, or the mix of requests that arrive through it? 2019 is the analysis
 year: the last full year before the pandemic, and before the City's channel coding
 changed (from 2021 most Web and then Phone requests are recorded as "Other").
+
+CORRECTED 2026-12-28. The first version averaged, over services, the gap between a channel's
+median and the service's median, and reported the app as 0.6 days faster. Three services made
+most of that figure. The comparison is now: what would the phone's median be with the app's mix
+of requests? See with_mix_of(). "Contact Us" messages are left out: see MESSAGES.
 """
 from __future__ import annotations
 
@@ -33,7 +38,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 DATASET = "iahh-g8bj"
 YEAR = 2019
 CHANNELS = ["Phone", "Web", "App"]          # "Other" is shown, but not compared
-MIN_SERVICE_ROWS = 30                       # services with fewer requests in a channel are skipped
+MIN_SERVICE_ROWS = 30                       # services with fewer closed requests in a channel are skipped
+SLOW_DAYS = 7                               # a "slow" service: median of a week or more
+# Messages, not service jobs: a third of the app's were never closed, and the phone has only 86.
+MESSAGES = "311 Contact Us"
 
 # Chart text, per language.
 TEXT = {
@@ -43,16 +51,14 @@ TEXT = {
         "coding_note": "From 2021 the City records most\nWeb, then Phone, requests as \"Other\":\nchannel trends stop being comparable",
         "f1_title": "How Calgarians reach 311",
         "f1_sub": "Share of service requests by intake channel, by year requested",
-        "days": lambda v, lang: f"{v:.0f} days",
-        "days_diff": lambda v, lang: f"{v:+.1f} days",
-        "a1_title": "As reported: median days to close",
-        "a2_title": "Like for like: days vs the same service's median",
-        "f2_title": "Is the channel slow, or is it the requests?",
-        "f2_sub": "{year}, closed requests. Right: negative means faster than other channels on the same type of request",
+        "days": lambda v, lang: f"{v:.1f} days",
+        "bars": ["Phone,\nas reported", "Phone, with the\napp's mix of requests", "App"],
+        "f2_title": "The 311 app wasn't slower. It got slower kinds of requests.",
+        "f2_sub": "Median days to close a 311 request in Calgary, {year}",
+        "f2_note": "Closed requests in {n} service types with at least {m} in each channel. General \"Contact Us\" messages are left out.",
         "all_requests": " All requests: {v}",
         "f3_title": "Which requests people send from the app",
         "f3_sub": "{year}, the 12 most-reported services: share submitted through the 311 app",
-        "f2_left": 0.07,
         "f3_left": 0.38,
         "services": {},
     },
@@ -62,17 +68,14 @@ TEXT = {
         "coding_note": "À partir de 2021, la Ville enregistre la plupart\ndes demandes Web, puis téléphoniques, comme « Autre » :\nles tendances par canal ne sont plus comparables",
         "f1_title": "Comment la population de Calgary joint le 311",
         "f1_sub": "Part des demandes de service par canal de réception, selon l'année de la demande",
-        # French puts "jour" in the singular below 2.
-        "days": lambda v, lang: f"{c.num(v, 0, lang)} {'jour' if abs(v) < 2 else 'jours'}",
-        "days_diff": lambda v, lang: f"{'+' if v >= 0 else '−'}{c.num(abs(v), 1, lang)} {'jour' if abs(v) < 2 else 'jours'}",
-        "a1_title": "Chiffres bruts : délai médian de fermeture",
-        "a2_title": "À travail égal : écart avec la médiane du service",
-        "f2_title": "Le canal est-il lent, ou est-ce le type de demandes?",
-        "f2_sub": "{year}, demandes fermées. À droite : une valeur négative signifie plus rapide que les autres canaux pour le même type de demande",
+        "days": lambda v, lang: f"{c.num(v, 1, lang)} jours",
+        "bars": ["Téléphone,\nchiffres bruts", "Téléphone, avec les\ndemandes de l'application", "Application"],
+        "f2_title": "L'application 311 n'était pas plus lente : ses demandes l'étaient.",
+        "f2_sub": "Délai médian de fermeture d'une demande 311 à Calgary, {year}, en jours",
+        "f2_note": "Demandes fermées de {n} types de service comptant au moins {m} demandes par canal. Messages généraux « Contact Us » exclus.",
         "all_requests": " Toutes les demandes : {v}",
         "f3_title": "Les demandes que les gens envoient par l'application",
         "f3_sub": "{year}, les 12 services les plus signalés : part soumise par l'application 311",
-        "f2_left": 0.11,
         "f3_left": 0.42,
         "services": {
             "311 Contact Us": "311 – Nous joindre (Contact Us)",
@@ -96,7 +99,28 @@ def _short(label: str) -> str:
     return label if len(label) <= 56 else label[:54] + "…"
 
 
-def draw(lang, r, share, raw, adj, within, d) -> None:
+def weighted_median(values: pd.Series, weights: pd.Series) -> float:
+    order = np.argsort(values.to_numpy(), kind="stable")
+    cumulative = weights.to_numpy()[order].cumsum()
+    return float(values.to_numpy()[order][np.searchsorted(cumulative, cumulative[-1] / 2)])
+
+
+def with_mix_of(closed: pd.DataFrame, target: str, other: str, column: str = "days", minimum: int = MIN_SERVICE_ROWS) -> dict:
+    """Median days to close for ``other`` if it had received ``target``'s mix of services.
+
+    Uses the services with at least ``minimum`` closed requests in both channels, and weights
+    each of ``other``'s requests so that every service counts as much as it does in ``target``."""
+    counts = closed.groupby(["service_name", "source"]).size().unstack(fill_value=0)
+    services = counts.index[(counts[target] >= minimum) & (counts[other] >= minimum)]
+    t = closed[(closed["source"] == target) & closed["service_name"].isin(services)]
+    o = closed[(closed["source"] == other) & closed["service_name"].isin(services)]
+    weights = o["service_name"].map(counts.loc[services, target] / counts.loc[services, other])
+    return {"services": int(len(services)), "other_as_reported": float(o[column].median()),
+            "other_with_target_mix": weighted_median(o[column], weights), "target": float(t[column].median()),
+            "share_of_target_covered": float(len(t) / (closed["source"] == target).sum())}
+
+
+def draw(lang, r, share, within, d) -> None:
     """Draw the three charts in one language."""
     T = TEXT[lang]
     fig_dir = c.figures_dir(HERE, lang)
@@ -125,36 +149,23 @@ def draw(lang, r, share, raw, adj, within, d) -> None:
     c.source_note(fig, src)
     c.save(fig, fig_dir, "01_channel_share")
 
-    # Figure 2: raw versus mix-adjusted days to close, as two panels with their own scales.
-    chs = [ch for ch in CHANNELS if ch in adj]
-    raw_med = [float(raw.loc[ch, "median"]) for ch in chs]
-    adj_diff = [adj[ch]["weighted_median_diff_days"] for ch in chs]
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.6), gridspec_kw={"wspace": 0.35})
-    y = np.arange(len(chs))
-    a1.barh(y, raw_med, height=0.55, color=c.SERIES[0])
-    for yi, v in zip(y, raw_med):
-        a1.text(v + 0.05, yi, T["days"](v, lang), va="center", fontsize=9.5, color=c.INK)
-    a1.set_xlim(0, max(raw_med) * 1.35)
-    a1.set_title(T["a1_title"], fontsize=11.5, loc="left", pad=10)
-    a2.barh(y, adj_diff, height=0.55, color=c.SERIES[0])
-    for yi, v in zip(y, adj_diff):
-        a2.text(v + (0.03 if v >= 0 else -0.03), yi, T["days_diff"](v, lang), va="center",
-                ha="left" if v >= 0 else "right", fontsize=9.5, color=c.INK)
-    a2.axvline(0, color=c.AXIS, lw=1)
-    lim = max(abs(v) for v in adj_diff) * 1.8
-    a2.set_xlim(-lim, lim)
-    a2.set_title(T["a2_title"], fontsize=11.5, loc="left", pad=10)
-    for a in (a1, a2):
-        a.set_yticks(y, [name(ch) for ch in chs])
-        a.invert_yaxis()
-        a.grid(axis="y", visible=False)
-        a.grid(axis="x", visible=True)
-        if lang != "en":
-            # Like matplotlib's default (0.25, -0.5, 1), with a decimal comma and a true minus sign.
-            a.xaxis.set_major_formatter(FuncFormatter(lambda v, _pos=None: f"{v:g}".replace(".", ",").replace("-", "−")))
-    c.heading(fig, T["f2_title"], T["f2_sub"].format(year=YEAR))
-    fig.subplots_adjust(left=T["f2_left"], right=0.97, top=0.76, bottom=0.14)
-    c.source_note(fig, src)
+    # Figure 2: phone as reported, phone with the app's mix of requests, and the app.
+    m = r["phone_with_app_mix"]
+    values = [m["other_as_reported"], m["other_with_target_mix"], m["target"]]
+    fig, ax = plt.subplots(figsize=(12, 6.75))
+    for y, v, color in zip((2, 1, 0), values, (c.AXIS, c.SERIES[0], c.SERIES[0])):
+        ax.barh(y, v, height=0.56, color=color)
+        ax.text(v + 0.06, y, T["days"](v, lang), va="center", fontsize=20, fontweight="bold", color=c.INK)
+    ax.set_yticks((2, 1, 0), T["bars"], fontsize=16, color=c.INK)
+    ax.set_xticks([])
+    ax.set_xlim(0, max(values) * 1.2)
+    ax.grid(visible=False)
+    ax.spines["bottom"].set_visible(False)
+    fig.text(0.03, 0.95, T["f2_title"], color=c.INK, fontsize=24, fontweight="bold", va="top")
+    fig.text(0.03, 0.865, T["f2_sub"].format(year=YEAR), color=c.INK_2, fontsize=15, va="top")
+    fig.text(0.03, 0.045, T["f2_note"].format(n=m["services"], m=MIN_SERVICE_ROWS) + "\n" + src, color=c.INK_2,
+             fontsize=11.5, linespacing=1.4)
+    fig.subplots_adjust(left=0.24, right=0.97, top=0.78, bottom=0.16)
     c.save(fig, fig_dir, "02_days_to_close")
 
     # Figure 3: what share of each top service arrives by app.
@@ -215,38 +226,55 @@ def main() -> None:
     d = d[~d["status_description"].fillna("").str.contains("Duplicate|DELETED", case=False)]
     r["rows_2019_excl_duplicates"] = int(len(d))
     closed = d[d["status_description"].eq("Closed") & d["closed_date"].notna()].copy()
-    closed["days"] = (closed["closed_date"] - closed["requested_date"]).dt.days
+    # Most rows carry a time of day; from November 2019 most carry only the date.
+    closed["days"] = (closed["closed_date"] - closed["requested_date"]).dt.total_seconds() / 86400
+    closed["calendar_days"] = (closed["closed_date"].dt.normalize() - closed["requested_date"].dt.normalize()).dt.days
     closed = closed[closed["days"] >= 0]
     r["closed_2019"] = int(len(closed))
-    r["share_closed_same_day"] = float((closed["days"] == 0).mean())
+    r["share_closed_within_24_hours"] = float((closed["days"] < 1).mean())
+    r["share_requested_without_time"] = {
+        name: float((x["requested_date"] == x["requested_date"].dt.normalize()).mean())
+        for name, x in (("jan_oct", d[d["requested_date"].dt.month <= 10]), ("nov_dec", d[d["requested_date"].dt.month > 10]))}
 
     by_channel = d["source"].value_counts()
     r["channel_counts_2019"] = {k: int(v) for k, v in by_channel.items()}
 
-    # Raw comparison: median days to close per channel.
+    # "Contact Us" messages, by channel: how many there are and how many were never closed.
+    msg = d[d["service_name"] == MESSAGES]
+    r["messages"] = {ch: {"requests": int(n), "not_closed": int((msg.loc[msg["source"] == ch, "status_description"] != "Closed").sum())}
+                     for ch, n in msg["source"].value_counts().items()}
+    everything = closed
+    closed = closed[closed["service_name"].notna() & (closed["service_name"] != MESSAGES)]
+
+    # Raw comparison: median days to close per channel, without the messages.
     raw = closed.groupby("source")["days"].agg(["median", "mean", "count"])
     r["raw_days_to_close"] = {k: {"median": float(v["median"]), "mean": float(v["mean"]), "closed": int(v["count"])}
                               for k, v in raw.iterrows()}
 
-    # Mix-adjusted comparison: within each service, how a channel's median compares with
-    # that service's median across all channels; then averaged over the channel's requests.
+    # Like for like: the phone's median with the app's mix of requests, and how far it depends on the choices.
+    r["phone_with_app_mix"] = with_mix_of(closed, "App", "Phone")
+    known = d[d["service_name"].notna()].copy()
+    done = known["status_description"].eq("Closed") & known["closed_date"].notna()
+    known["days"] = ((known["closed_date"] - known["requested_date"]).dt.total_seconds() / 86400).where(done, np.inf)
+    r["phone_with_app_mix_checks"] = {
+        "calendar_days": with_mix_of(closed, "App", "Phone", column="calendar_days"),
+        "at_least_10_requests": with_mix_of(closed, "App", "Phone", minimum=10),
+        "at_least_100_requests": with_mix_of(closed, "App", "Phone", minimum=100),
+        "january_to_october": with_mix_of(closed[closed["requested_date"].dt.month <= 10], "App", "Phone"),
+        "with_messages": with_mix_of(everything, "App", "Phone"),
+        "with_messages_unclosed_as_open": with_mix_of(known[known["days"] >= 0], "App", "Phone")}
+
     svc_median = closed.groupby("service_name")["days"].median()
-    cell = closed.groupby(["source", "service_name"])["days"].agg(["median", "count"]).reset_index()
-    cell = cell[cell["count"] >= MIN_SERVICE_ROWS]
-    cell["svc_median"] = cell["service_name"].map(svc_median)
-    cell["diff_days"] = cell["median"] - cell["svc_median"]
-    adj = {}
-    for ch in CHANNELS + ["Other"]:
-        sub = cell[cell["source"] == ch]
-        if sub.empty:
-            continue
-        w = sub["count"]
-        adj[ch] = {
-            "weighted_median_diff_days": float(np.average(sub["diff_days"], weights=w)),
-            "services_compared": int(len(sub)),
-            "share_of_channel_requests_covered": float(w.sum() / raw.loc[ch, "count"]),
-        }
-    r["mix_adjusted_days_vs_service_median"] = adj
+    slow_services = svc_median.index[svc_median >= SLOW_DAYS]
+    r["share_in_slow_services"] = {ch: float(closed.loc[closed["source"] == ch, "service_name"].isin(slow_services).mean())
+                                   for ch in CHANNELS}
+    cell = closed[closed["source"].isin(["App", "Phone"])].groupby(["service_name", "source"])["days"].agg(["median", "count"]).unstack()
+    cell = cell[(cell["count"] >= MIN_SERVICE_ROWS).all(axis=1)]
+    gap = cell["median"]["App"] - cell["median"]["Phone"]
+    r["app_vs_phone_by_service"] = {"app_faster": int((gap < 0).sum()), "app_slower": int((gap > 0).sum()), "same": int((gap == 0).sum())}
+    r["service_medians"] = {s: {ch: float(v) for ch, v in cell["median"].loc[s].items()} for s in
+                            ("Bylaw - Snow and Ice on Sidewalk", "Corporate - Graffiti Concerns", "Roads - Pothole Maintenance",
+                             "Roads - Streetlight Maintenance")}
 
     # What each channel carries: top services by channel and how concentrated it is.
     top = {}
@@ -276,9 +304,9 @@ def main() -> None:
     c.write_results(HERE, r)
 
     for lang in c.LANGS:
-        draw(lang, r, share, raw, adj, within, d)
+        draw(lang, r, share, within, d)
 
-    print(f"{r['rows_2019']} rows in {YEAR}; raw {r['raw_days_to_close']}; adjusted {adj}")
+    print(f"{r['rows_2019']} rows in {YEAR}; raw {r['raw_days_to_close']}; like for like {r['phone_with_app_mix']}")
 
 
 if __name__ == "__main__":
