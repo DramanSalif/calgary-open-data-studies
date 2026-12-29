@@ -1,0 +1,47 @@
+{
+  "replaces": "reducing-delivery-delays-with-predictive-inventory-rebalancing",
+  "slug": "forecasting-calgary-transit-ridership",
+  "title": "Forecasting Calgary Transit Ridership After the Pandemic Reset",
+  "publish": "2026-12-25T09:00:00",
+  "category": "transportation_mobility",
+  "tags": ["demo", "calgary", "open-data", "forecasting", "time-series", "transit", "demand-planning"],
+  "summary": "A demand-forecasting demo on 18 years of City of Calgary open data. Ridership fell to 14% of normal in April 2020 and was back to 95% of its 2019 total in 2024, but the first half of 2025 ran 3% below 2024. Three methods were tested on a held-out year: recent level times seasonal profile missed by 4.8% a month, while extrapolating the recovery trend missed by 17-20%. The forecast puts 2026 just under 100 million rides.",
+  "excerpt": "How much demand should you plan for next month, and how sure can you be? This demo answers that for Calgary Transit, from the City's own monthly ridership data. The pandemic broke the series, so the work is in deciding which part of the past still describes the future: the recovery has stalled, the shape of the year has changed, and the forecasting method that looked most sophisticated did worst on a held-out year.",
+  "meta_title": "Demo: Forecasting Calgary Transit Ridership",
+  "meta_description": "Demand-forecasting demo on City of Calgary open data: the pandemic shock, a stalled recovery, a new seasonal shape, and a forecast tested on a held-out year.",
+  "dataset_url": "https://data.calgary.ca/d/iema-jbc4",
+  "cover": "figures/04_forecast.png",
+  "cover_alt": "Line chart of monthly Calgary Transit ridership from 2022, with the hold-out forecast and a forecast band to December 2026.",
+  "figures": [
+    {
+      "file": "figures/04_forecast.png",
+      "title": "Calgary Transit ridership forecast to December 2026",
+      "caption": "Level × season forecast with the range of its hold-out errors (−5% to +11%). Actual ridership to June 2025.",
+      "alt": "Line chart: actual monthly ridership from 2022 to June 2025, the hold-out forecast for July 2024 to June 2025 tracking it closely, and a forecast to December 2026 peaking each October near 9.7 million rides."
+    },
+    {
+      "file": "figures/01_monthly_ridership.png",
+      "title": "Calgary Transit monthly ridership, 2007 to 2025",
+      "caption": "Monthly rides, January 2007 to June 2025, against the 2019 monthly average of 8.9 million.",
+      "alt": "Line chart of monthly ridership: between 6 and 10 million rides a month from 2007 to 2019, a collapse to 1.3 million in April 2020, and a climb back to around 8 to 10 million by 2024."
+    },
+    {
+      "file": "figures/02_recovery_vs_2019.png",
+      "title": "Calgary Transit recovery against 2019",
+      "caption": "Each month's ridership as a share of the same calendar month in 2019.",
+      "alt": "Line chart of ridership as a share of the same month in 2019: 14% in April 2020, rising to about 90% by late 2023 and only briefly reaching 100% in 2024 and 2025."
+    },
+    {
+      "file": "figures/03_seasonality.png",
+      "title": "The seasonal shape of Calgary Transit demand, before and after",
+      "caption": "Monthly ridership relative to its year's average: 2010 to 2019 against 2023 and 2024.",
+      "alt": "Two lines by calendar month: after the pandemic the August dip is much shallower (0.92 against 0.84) and the September and October peak is higher (up to 1.17 against 1.09)."
+    },
+    {
+      "file": "figures/05_fare_mix.png",
+      "title": "Calgary Transit fare-product mix, 2019 and 2024",
+      "caption": "Share of fare-product ridership by product: monthly passes down, low-income passes and cash fares up.",
+      "alt": "Paired horizontal bars: monthly passes fell from 45% to 32%, low-income passes rose from 24% to 32%, cash and single tickets from 10% to 15%."
+    }
+  ]
+}

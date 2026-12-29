@@ -1,0 +1,356 @@
+{
+  "source": "City of Calgary Open Data, 311 Service Requests (iahh-g8bj)",
+  "analysis_year": 2019,
+  "requests_by_year": {
+    "2012": 468537,
+    "2013": 507063,
+    "2014": 547900,
+    "2015": 496382,
+    "2016": 488196,
+    "2017": 516172,
+    "2018": 536289,
+    "2019": 506220,
+    "2020": 515279,
+    "2021": 484507,
+    "2022": 502293,
+    "2023": 550743,
+    "2024": 512640,
+    "2025": 485724
+  },
+  "channel_share_by_year": {
+    "2012": {
+      "App": 0.0,
+      "Other": 0.08350887976830004,
+      "Phone": 0.8260713668290871,
+      "Web": 0.09041975340261281
+    },
+    "2013": {
+      "App": 0.016309610442883822,
+      "Other": 0.09224889214949622,
+      "Phone": 0.797614892035112,
+      "Web": 0.09382660537250795
+    },
+    "2014": {
+      "App": 0.03194561051286731,
+      "Other": 0.09380726409928819,
+      "Phone": 0.7646212812557036,
+      "Web": 0.1096258441321409
+    },
+    "2015": {
+      "App": 0.050862037704832164,
+      "Other": 0.08287165932688938,
+      "Phone": 0.7583735913066952,
+      "Web": 0.10789271166158322
+    },
+    "2016": {
+      "App": 0.047616121393866395,
+      "Other": 0.09677465608075445,
+      "Phone": 0.749434653294988,
+      "Web": 0.10617456923039108
+    },
+    "2017": {
+      "App": 0.05904620940306719,
+      "Other": 0.11543051540959215,
+      "Phone": 0.7149225451981123,
+      "Web": 0.1106007299892284
+    },
+    "2018": {
+      "App": 0.08395286869579648,
+      "Other": 0.12159488633926857,
+      "Phone": 0.6610129985884476,
+      "Web": 0.1334392463764873
+    },
+    "2019": {
+      "App": 0.09476512188376596,
+      "Other": 0.12191537276283039,
+      "Phone": 0.6315514993481095,
+      "Web": 0.15176800600529414
+    },
+    "2020": {
+      "App": 0.1090574232600203,
+      "Other": 0.14922207192608275,
+      "Phone": 0.5532963695396086,
+      "Web": 0.1884241352742883
+    },
+    "2021": {
+      "App": 0.13787004109331755,
+      "Other": 0.2946789210475803,
+      "Phone": 0.5390221400310006,
+      "Web": 0.028428897828101554
+    },
+    "2022": {
+      "App": 0.16290491804584176,
+      "Other": 0.386469650184255,
+      "Phone": 0.4505816326327462,
+      "Web": 4.3799137156998004e-05
+    },
+    "2023": {
+      "App": 0.1878262637927309,
+      "Other": 0.45784512921634957,
+      "Phone": 0.3538783062154217,
+      "Web": 0.00045030077549782746
+    },
+    "2024": {
+      "App": 0.21776100187265918,
+      "Other": 0.692433286516854,
+      "Phone": 0.08926342072409488,
+      "Web": 0.00054229088639201
+    },
+    "2025": {
+      "App": 0.1873162536749265,
+      "Other": 0.8126610997191821,
+      "Phone": 0.0,
+      "Web": 2.2646605891411583e-05
+    }
+  },
+  "rows_2019": 506220,
+  "rows_2019_excl_duplicates": 496549,
+  "closed_2019": 493118,
+  "share_closed_same_day": 0.32783025563860985,
+  "channel_counts_2019": {
+    "Phone": 313653,
+    "Web": 76154,
+    "Other": 60951,
+    "App": 45791
+  },
+  "raw_days_to_close": {
+    "App": {
+      "median": 4.0,
+      "mean": 43.34629280374469,
+      "closed": 44009
+    },
+    "Other": {
+      "median": 3.0,
+      "mean": 32.47108877388535,
+      "closed": 60288
+    },
+    "Phone": {
+      "median": 2.0,
+      "mean": 22.141473368724792,
+      "closed": 313635
+    },
+    "Web": {
+      "median": 3.0,
+      "mean": 32.60027132710877,
+      "closed": 75186
+    }
+  },
+  "mix_adjusted_days_vs_service_median": {
+    "Phone": {
+      "weighted_median_diff_days": 0.15185690625610668,
+      "services_compared": 307,
+      "share_of_channel_requests_covered": 0.9952938925821416
+    },
+    "Web": {
+      "weighted_median_diff_days": 0.28091723630817833,
+      "services_compared": 178,
+      "share_of_channel_requests_covered": 0.976750990875961
+    },
+    "App": {
+      "weighted_median_diff_days": -0.5948036583701142,
+      "services_compared": 55,
+      "share_of_channel_requests_covered": 0.9987502556295303
+    },
+    "Other": {
+      "weighted_median_diff_days": -0.37100378136816775,
+      "services_compared": 199,
+      "share_of_channel_requests_covered": 0.9650345010615711
+    }
+  },
+  "channel_top_services": {
+    "Phone": {
+      "top5": [
+        [
+          "Finance - Property Tax Account Inquiry",
+          20921,
+          0.06670216293424476
+        ],
+        [
+          "WRS - Cart Management",
+          15231,
+          0.048560807019333775
+        ],
+        [
+          "CBS Inspection - Electrical",
+          10593,
+          0.03377352956180177
+        ],
+        [
+          "CBS Inspection - Commercial or Multi-Family",
+          9487,
+          0.030247283579044024
+        ],
+        [
+          "CBS Inspection - Residential Improvement Project - RIP",
+          8025,
+          0.025586007243789215
+        ]
+      ],
+      "top5_share": 0.20486979033821354,
+      "distinct_services": 460
+    },
+    "Web": {
+      "top5": [
+        [
+          "Finance - ONLINE TIPP Agreement Request",
+          16311,
+          0.21418722834294118
+        ],
+        [
+          "311 Contact Us",
+          3145,
+          0.04129843866952057
+        ],
+        [
+          "Bylaw - Snow and Ice on Sidewalk",
+          2965,
+          0.038934776042966135
+        ],
+        [
+          "WRS - Waste - Residential",
+          2430,
+          0.03190944545848489
+        ],
+        [
+          "Recreation - School Facility Booking Application",
+          1789,
+          0.023492180216143816
+        ]
+      ],
+      "top5_share": 0.3498220687300566,
+      "distinct_services": 392
+    },
+    "App": {
+      "top5": [
+        [
+          "311 Contact Us",
+          5141,
+          0.11227342214457305
+        ],
+        [
+          "Corporate - Graffiti Concerns",
+          4671,
+          0.10200917230836427
+        ],
+        [
+          "Bylaw - Snow and Ice on Sidewalk",
+          3644,
+          0.07958069447477616
+        ],
+        [
+          "Bylaw - Long Grass - Weeds Infraction",
+          2176,
+          0.047521292858702775
+        ],
+        [
+          "Roads - Streetlight Maintenance",
+          1988,
+          0.04341559292421926
+        ]
+      ],
+      "top5_share": 0.3848001747106355,
+      "distinct_services": 73
+    }
+  },
+  "channel_share_within_top_services": {
+    "Finance - Property Tax Account Inquiry": {
+      "App": 0.0,
+      "Other": 0.04534941725998821,
+      "Phone": 0.9487551584962133,
+      "Web": 0.005895424243798467
+    },
+    "WRS - Cart Management": {
+      "App": 0.0,
+      "Other": 0.07573682643643942,
+      "Phone": 0.9068770467401012,
+      "Web": 0.01738612682345936
+    },
+    "Finance - ONLINE TIPP Agreement Request": {
+      "App": 0.0,
+      "Other": 0.0,
+      "Phone": 0.0,
+      "Web": 1.0
+    },
+    "CBS Inspection - Electrical": {
+      "App": 0.09181994915507702,
+      "Other": 0.032525796321220275,
+      "Phone": 0.7920592193808883,
+      "Web": 0.08359503514281441
+    },
+    "Bylaw - Snow and Ice on Sidewalk": {
+      "App": 0.29398951189995964,
+      "Other": 0.07833803953206939,
+      "Phone": 0.3884630899556273,
+      "Web": 0.2392093586123437
+    },
+    "Parks - Tree Concern - WAM": {
+      "App": 0.1637758214939423,
+      "Other": 0.07574304889741132,
+      "Phone": 0.6534472239170226,
+      "Web": 0.10703390569162381
+    },
+    "CBS Inspection - Commercial or Multi-Family": {
+      "App": 0.04840047939522449,
+      "Other": 0.0340186226606435,
+      "Phone": 0.8746197105190375,
+      "Web": 0.0429611874250945
+    },
+    "Roads - Streetlight Maintenance": {
+      "App": 0.20391835060006155,
+      "Other": 0.07477690019489179,
+      "Phone": 0.7183300851369371,
+      "Web": 0.00297466406810955
+    },
+    "WRS - Waste - Residential": {
+      "App": 0.0,
+      "Other": 0.06510765427011435,
+      "Phone": 0.684557535798908,
+      "Web": 0.2503348099309776
+    },
+    "CBS Inspection - Residential Improvement Project - RIP": {
+      "App": 0.06923076923076923,
+      "Other": 0.03212058212058212,
+      "Phone": 0.8341995841995842,
+      "Web": 0.06444906444906445
+    },
+    "Corporate - Graffiti Concerns": {
+      "App": 0.5510204081632653,
+      "Other": 0.21517046124808306,
+      "Phone": 0.12327474342338092,
+      "Web": 0.11053438716527074
+    },
+    "311 Contact Us": {
+      "App": 0.606536101934875,
+      "Other": 0.012151958470976876,
+      "Phone": 0.010264275601698914,
+      "Web": 0.37104766399244926
+    }
+  },
+  "slow_high_volume_services": {
+    "Roads - Signs - Traffic and Roadmarking": {
+      "median_days": 1261.0,
+      "requests": 2663,
+      "app_share": 0.21254224558768306
+    },
+    "Bylaw - Tree - Shrub Infraction": {
+      "median_days": 55.0,
+      "requests": 2634,
+      "app_share": 0.17463933181473046
+    },
+    "WATS - Service and Main Valve Issues": {
+      "median_days": 52.0,
+      "requests": 2207,
+      "app_share": 0.06343452650657
+    },
+    "Roads - Pothole Maintenance": {
+      "median_days": 40.0,
+      "requests": 4824,
+      "app_share": 0.3204809286898839
+    },
+    "Roads - Backlane Maintenance": {
+      "median_days": 35.0,
+      "requests": 6656,
+      "app_share": 0.17908653846153846
+    }
+  }
+}

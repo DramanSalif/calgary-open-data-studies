@@ -1,0 +1,9 @@
+{
+  "dataset": "iahh-g8bj",
+  "params": {
+    "$select": "requested_date, closed_date, status_description, source, service_name",
+    "$where": "requested_date >= '2019-01-01' and requested_date < '2020-01-01'",
+    "$order": "service_request_id"
+  },
+  "downloaded": "2026-12-25"
+}

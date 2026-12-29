@@ -1,0 +1,35 @@
+{
+  "replaces": "optimizing-paid-media-roi-with-multitouch-attribution",
+  "slug": "calgary-311-channel-attribution",
+  "title": "Which Channel Works Best? Attribution Lessons from Calgary's 311 Requests",
+  "publish": "2026-12-24T09:00:00",
+  "category": "government_public",
+  "tags": ["demo", "calgary", "open-data", "attribution", "channel-analytics", "311", "service-performance"],
+  "summary": "A channel-attribution demo on half a million City of Calgary 311 requests. As reported, requests made through the 311 app took twice as long to close as phone requests (a 4-day median against 2). Compared on the same type of request, app requests closed 0.6 days faster than other channels: the app carries outdoor field work like graffiti and potholes. The data also shows channel tracking breaking down from 2021.",
+  "excerpt": "Which channel works best is one of the most common questions in analytics, and the straight comparison of averages usually gets it wrong. Using Calgary's 311 requests, this demo shows the app looking twice as slow as the phone, then shows why: it carries different work. Compared like for like, the app is slightly faster. Along the way the data shows a second classic failure: from 2021, most requests stop being tagged with their real channel.",
+  "meta_title": "Demo: Channel Attribution with Calgary 311 Requests",
+  "meta_description": "Channel-attribution demo on City of Calgary 311 open data: the app looks twice as slow as the phone until requests are compared like for like.",
+  "dataset_url": "https://data.calgary.ca/d/iahh-g8bj",
+  "cover": "figures/02_days_to_close.png",
+  "cover_alt": "Two bar charts: as reported, app requests take 4 days to close against 2 by phone; like for like, app requests are 0.6 days faster.",
+  "figures": [
+    {
+      "file": "figures/02_days_to_close.png",
+      "title": "311 days to close by channel: as reported and like for like",
+      "caption": "2019, closed requests. Left: median days to close. Right: difference from other channels on the same service.",
+      "alt": "Two bar charts by channel. Left, median days to close: phone 2, web 3, app 4. Right, days compared with the same service's median: phone +0.2, web +0.3, app −0.6."
+    },
+    {
+      "file": "figures/01_channel_share.png",
+      "title": "How Calgarians reach 311, 2012 to 2025",
+      "caption": "Share of requests by intake channel. From 2021 most requests are recorded as \"Other\", so the trend breaks.",
+      "alt": "Line chart of channel shares: phone falls from 83% in 2012 to 55% in 2020 while web and app grow; from 2021 web and then phone drop to near zero as \"Other\" rises to 81% by 2025."
+    },
+    {
+      "file": "figures/03_app_share_by_service.png",
+      "title": "Which 311 requests people send from the app",
+      "caption": "2019: share of each of the 12 most-reported services submitted through the 311 app, against 9% overall.",
+      "alt": "Horizontal bars: the app carries 61% of Contact Us messages and 55% of graffiti reports, but none of the property-tax, cart or residential waste requests."
+    }
+  ]
+}

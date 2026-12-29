@@ -1,0 +1,10 @@
+{
+  "dataset": "iahh-g8bj",
+  "params": {
+    "$select": "date_extract_y(requested_date) as year, source, count(*) as requests",
+    "$where": "requested_date >= '2012-01-01' and requested_date < '2026-01-01'",
+    "$group": "year, source",
+    "$order": "year, source"
+  },
+  "downloaded": "2026-12-25"
+}

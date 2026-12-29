@@ -1,0 +1,35 @@
+{
+  "replaces": "improving-customer-retention-with-datavisualization",
+  "slug": "calgary-business-licence-base-health",
+  "title": "Reading a Customer Base from One Snapshot: Calgary's Business Licences",
+  "publish": "2026-12-23T09:00:00",
+  "category": "customer_analytics",
+  "tags": ["demo", "calgary", "open-data", "customer-analytics", "retention", "dashboards", "cohorts"],
+  "summary": "A customer-health demo on City of Calgary open data, treating the 23,373 active business licences as a base that renews every year. 80% are current, only 0.2% are overdue, and half the businesses are less than 5.4 years old. Renewals run at 1,750 to 2,000 a month, invoiced three months ahead. New businesses cluster in contracting, personal services and edge-of-city districts. Churn cannot be measured from one snapshot, and the demo says so.",
+  "excerpt": "Any business that renews customers on a cycle needs the same view: who is in the base, how long they have stayed, what renewals are coming and where new customers come from. This demo builds that view from Calgary's open business-licence data, and is just as clear about its limit: the data lists who is still here, not who left, so it cannot give a churn rate. It shows what to measure now, and what to start collecting.",
+  "meta_title": "Demo: Customer-Base Health from Calgary Business Licences",
+  "meta_description": "Customer-health demo on City of Calgary open data: the age of the licence base, the renewal calendar, and where new businesses concentrate.",
+  "dataset_url": "https://data.calgary.ca/d/vdjc-pybd",
+  "cover": "figures/01_age_profile.png",
+  "cover_alt": "Bar chart of today's active Calgary business licences by the year they were first issued, rising steeply to 3,277 in 2026.",
+  "figures": [
+    {
+      "file": "figures/01_age_profile.png",
+      "title": "Calgary's licensed businesses by the year they started",
+      "caption": "Active licences on 2026-12-25 by first-issue year. Half of today's businesses are under 5.4 years old.",
+      "alt": "Bar chart of active licences by first-issue year, from 143 for 2002 rising slowly to about 900 by 2019, then steeply to 2,578 for 2025 and 3,277 for 2026."
+    },
+    {
+      "file": "figures/02_renewal_pipeline.png",
+      "title": "Calgary business licence renewals coming due in the next 12 months",
+      "caption": "Licences by expiry month: the renewal cycle starts about three months before expiry.",
+      "alt": "Stacked bars by month: licences expiring from December 2026 to February 2027 are almost all already in the renewal cycle, March 2027 two thirds, and April to December 2027 not yet started, at about 1,750 to 2,000 a month."
+    },
+    {
+      "file": "figures/03_new_by_type.png",
+      "title": "Where Calgary's new businesses are, by licence type",
+      "caption": "Share of active licences first issued in the last two years, for the 14 most common licence types.",
+      "alt": "Horizontal bars: 44% of licences for contractors without a provincial licence are under two years old, 36% for personal services, 32% for massage centres, down to 14% for provincially licensed contractors, against 25% overall."
+    }
+  ]
+}

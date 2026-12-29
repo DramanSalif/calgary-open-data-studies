@@ -1,0 +1,7 @@
+{
+  "dataset": "vdjc-pybd",
+  "params": {
+    "$select": "getbusid, comdistnm, licencetypes, first_iss_dt, exp_dt, jobstatusdesc"
+  },
+  "downloaded": "2026-12-25"
+}

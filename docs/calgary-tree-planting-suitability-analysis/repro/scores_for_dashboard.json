@@ -1,0 +1,2819 @@
+[
+  {
+    "name": "09O",
+    "composite_score": 0.7511891756977703,
+    "density_gap_score": 1.0,
+    "equity_score": 0.5967832201863882,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.8401679360872637,
+    "priority_class": "High"
+  },
+  {
+    "name": "05G",
+    "composite_score": 0.7470838312805782,
+    "density_gap_score": 1.0,
+    "equity_score": 0.5847872107453098,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "13H",
+    "composite_score": 0.7301109856880387,
+    "density_gap_score": 1.0,
+    "equity_score": 0.569238630556975,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "09Q",
+    "composite_score": 0.7243782166036093,
+    "density_gap_score": 0.8806388399659537,
+    "equity_score": 0.8891646592208677,
+    "tree_health_score": 0.9602225594334852,
+    "priority_zone_score": 0.7706472579327005,
+    "priority_class": "High"
+  },
+  {
+    "name": "RANGEVIEW",
+    "composite_score": 0.7227793881943151,
+    "density_gap_score": 0.9962198966478188,
+    "equity_score": 0.9134973355719396,
+    "tree_health_score": 0.1810256410256411,
+    "priority_zone_score": 0.6023622320712811,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "01B",
+    "composite_score": 0.722140193636206,
+    "density_gap_score": 0.9996452695529766,
+    "equity_score": 0.5405066063216294,
+    "tree_health_score": 1.0,
+    "priority_zone_score": 0.726330309521554,
+    "priority_class": "High"
+  },
+  {
+    "name": "SETON",
+    "composite_score": 0.709481921156201,
+    "density_gap_score": 0.8647968991518635,
+    "equity_score": 0.8934958756113585,
+    "tree_health_score": 0.2283650838783053,
+    "priority_zone_score": 0.992423586493434,
+    "priority_class": "High"
+  },
+  {
+    "name": "10D",
+    "composite_score": 0.7055326611079052,
+    "density_gap_score": 1.0,
+    "equity_score": 0.4343747718811592,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.999194372027302,
+    "priority_class": "High"
+  },
+  {
+    "name": "13G",
+    "composite_score": 0.7041950944600056,
+    "density_gap_score": 1.0,
+    "equity_score": 0.8692848626420419,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.5786920964933939,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "13F",
+    "composite_score": 0.703718886622969,
+    "density_gap_score": 1.0,
+    "equity_score": 0.8883130155485801,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.8955192574254962,
+    "priority_class": "High"
+  },
+  {
+    "name": "13J",
+    "composite_score": 0.7006353584442709,
+    "density_gap_score": 1.0,
+    "equity_score": 0.6094057960435068,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.6047196732457112,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "13E",
+    "composite_score": 0.6839426454183968,
+    "density_gap_score": 1.0,
+    "equity_score": 0.6487772830133587,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "05F",
+    "composite_score": 0.6830689630515483,
+    "density_gap_score": 1.0,
+    "equity_score": 0.6165413533834586,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "RED CARPET",
+    "composite_score": 0.6829793152533803,
+    "density_gap_score": 0.9196623258389204,
+    "equity_score": 0.9421125629608,
+    "tree_health_score": 0.2751421188630491,
+    "priority_zone_score": 0.996838832124175,
+    "priority_class": "High"
+  },
+  {
+    "name": "02K",
+    "composite_score": 0.6809712428912894,
+    "density_gap_score": 1.0,
+    "equity_score": 0.5913813660364503,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.606341358194909,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "OSPREY HILL",
+    "composite_score": 0.680967410007726,
+    "density_gap_score": 1.0,
+    "equity_score": 0.5863201693554273,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.7315810427802303,
+    "priority_class": "High"
+  },
+  {
+    "name": "SKYVIEW RANCH",
+    "composite_score": 0.6768321364396198,
+    "density_gap_score": 0.7854271326019692,
+    "equity_score": 0.7490327761150448,
+    "tree_health_score": 0.3095851013672796,
+    "priority_zone_score": 0.9926900848228518,
+    "priority_class": "High"
+  },
+  {
+    "name": "TARADALE",
+    "composite_score": 0.67049530493513,
+    "density_gap_score": 0.7900195920253394,
+    "equity_score": 1.0,
+    "tree_health_score": 0.3192407787887683,
+    "priority_zone_score": 0.961952166941649,
+    "priority_class": "High"
+  },
+  {
+    "name": "KEYSTONE HILLS",
+    "composite_score": 0.6693824269424256,
+    "density_gap_score": 1.0,
+    "equity_score": 0.8121030732170231,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "HOMESTEAD",
+    "composite_score": 0.667737438285803,
+    "density_gap_score": 0.9510636542768484,
+    "equity_score": 0.5594082293111419,
+    "tree_health_score": 0.1122074074074073,
+    "priority_zone_score": 0.9842160342069292,
+    "priority_class": "High"
+  },
+  {
+    "name": "13I",
+    "composite_score": 0.6626769192692507,
+    "density_gap_score": 1.0,
+    "equity_score": 0.4709540842397255,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.9428873059484246,
+    "priority_class": "High"
+  },
+  {
+    "name": "BURNS INDUSTRIAL",
+    "composite_score": 0.6612913655344682,
+    "density_gap_score": 0.9679228513834092,
+    "equity_score": 0.8722680487626834,
+    "tree_health_score": 0.4293181818181819,
+    "priority_zone_score": 0.9012938813416376,
+    "priority_class": "High"
+  },
+  {
+    "name": "LEWISBURG",
+    "composite_score": 0.6588394267801012,
+    "density_gap_score": 1.0,
+    "equity_score": 0.7159646689539382,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.719721984283088,
+    "priority_class": "High"
+  },
+  {
+    "name": "COPPERFIELD",
+    "composite_score": 0.6585108901788262,
+    "density_gap_score": 0.8128664802018017,
+    "equity_score": 0.9589021096430396,
+    "tree_health_score": 0.2857588075880758,
+    "priority_zone_score": 0.9213953070544648,
+    "priority_class": "High"
+  },
+  {
+    "name": "10E",
+    "composite_score": 0.6575594097395342,
+    "density_gap_score": 1.0,
+    "equity_score": 0.8617174002968586,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.943019225698744,
+    "priority_class": "High"
+  },
+  {
+    "name": "TEMPLE",
+    "composite_score": 0.6572486864514817,
+    "density_gap_score": 0.8161944738835112,
+    "equity_score": 0.9547412219870064,
+    "tree_health_score": 0.2578902953586497,
+    "priority_zone_score": 0.9983600571233172,
+    "priority_class": "High"
+  },
+  {
+    "name": "ALPINE PARK",
+    "composite_score": 0.6559329835638771,
+    "density_gap_score": 0.9961982561510956,
+    "equity_score": 0.6223811957077159,
+    "tree_health_score": 0.1217254901960784,
+    "priority_zone_score": 0.5773782657063313,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "MAHOGANY",
+    "composite_score": 0.6549461165909946,
+    "density_gap_score": 0.8378409432477867,
+    "equity_score": 0.9134973355719396,
+    "tree_health_score": 0.218055364905056,
+    "priority_zone_score": 0.8184913204561456,
+    "priority_class": "High"
+  },
+  {
+    "name": "MERIDIAN",
+    "composite_score": 0.6540312991826586,
+    "density_gap_score": 0.9379943736270504,
+    "equity_score": 0.8260456967661872,
+    "tree_health_score": 0.374338085539715,
+    "priority_zone_score": 0.999972491187603,
+    "priority_class": "High"
+  },
+  {
+    "name": "MARLBOROUGH",
+    "composite_score": 0.6522438307029365,
+    "density_gap_score": 0.8707728571202431,
+    "equity_score": 0.8487115847872106,
+    "tree_health_score": 0.2852502553626149,
+    "priority_zone_score": 0.9990550440556796,
+    "priority_class": "High"
+  },
+  {
+    "name": "GLAMORGAN",
+    "composite_score": 0.6496575544860008,
+    "density_gap_score": 0.817574015821916,
+    "equity_score": 0.9381706693919264,
+    "tree_health_score": 0.2704491725768321,
+    "priority_zone_score": 0.9264051630676896,
+    "priority_class": "High"
+  },
+  {
+    "name": "TWINHILLS",
+    "composite_score": 0.6491209446886166,
+    "density_gap_score": 1.0,
+    "equity_score": 0.0,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "REDSTONE",
+    "composite_score": 0.6484458105192157,
+    "density_gap_score": 0.6645596245389471,
+    "equity_score": 0.82293111419325,
+    "tree_health_score": 0.178010882169298,
+    "priority_zone_score": 0.9788008222303514,
+    "priority_class": "High"
+  },
+  {
+    "name": "SADDLE RIDGE INDUSTRIAL",
+    "composite_score": 0.6481312213070709,
+    "density_gap_score": 0.9929569738357448,
+    "equity_score": 0.5771015611149928,
+    "tree_health_score": 0.4551633986928105,
+    "priority_zone_score": 0.8869107774649341,
+    "priority_class": "High"
+  },
+  {
+    "name": "CITYSCAPE",
+    "composite_score": 0.6457342831855304,
+    "density_gap_score": 0.9038026056549988,
+    "equity_score": 0.6223811957077159,
+    "tree_health_score": 0.2430097342804524,
+    "priority_zone_score": 0.6476620217336387,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "SUNALTA",
+    "composite_score": 0.6415301152608512,
+    "density_gap_score": 0.6780682311306934,
+    "equity_score": 0.8934958756113585,
+    "tree_health_score": 0.3311343399148277,
+    "priority_zone_score": 0.9481441563967374,
+    "priority_class": "High"
+  },
+  {
+    "name": "09D",
+    "composite_score": 0.6413950458216507,
+    "density_gap_score": 0.9991324349547904,
+    "equity_score": 0.5164172567340681,
+    "tree_health_score": 1.0,
+    "priority_zone_score": 0.6044067741663904,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "WHITEHORN",
+    "composite_score": 0.6408792445303149,
+    "density_gap_score": 0.8510836985582856,
+    "equity_score": 0.8482188480911015,
+    "tree_health_score": 0.2417409387997623,
+    "priority_zone_score": 0.9977435006559254,
+    "priority_class": "High"
+  },
+  {
+    "name": "LAKE BONAVISTA",
+    "composite_score": 0.6374666377190015,
+    "density_gap_score": 0.8210285705175059,
+    "equity_score": 0.963062997299073,
+    "tree_health_score": 0.2387093571605858,
+    "priority_zone_score": 0.8844486167717851,
+    "priority_class": "High"
+  },
+  {
+    "name": "CALGARY INTERNATIONAL AIRPORT",
+    "composite_score": 0.6358144792801562,
+    "density_gap_score": 0.9991314518791252,
+    "equity_score": 0.5890940944594496,
+    "tree_health_score": 0.4265359477124184,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "NEW BRIGHTON",
+    "composite_score": 0.6353764085748468,
+    "density_gap_score": 0.7390964253991245,
+    "equity_score": 0.8934958756113585,
+    "tree_health_score": 0.2726866493588231,
+    "priority_zone_score": 0.9410506773203688,
+    "priority_class": "High"
+  },
+  {
+    "name": "WINSTON HEIGHTS/MOUNTVIEW",
+    "composite_score": 0.635128208698407,
+    "density_gap_score": 0.7643391123334199,
+    "equity_score": 0.546244251405212,
+    "tree_health_score": 0.662389751170239,
+    "priority_zone_score": 0.7370582926480447,
+    "priority_class": "High"
+  },
+  {
+    "name": "SADDLE RIDGE",
+    "composite_score": 0.6343974129428162,
+    "density_gap_score": 0.8193199113043277,
+    "equity_score": 0.8335888264350194,
+    "tree_health_score": 0.2963181318998902,
+    "priority_zone_score": 0.7742831616177909,
+    "priority_class": "High"
+  },
+  {
+    "name": "BEDDINGTON HEIGHTS",
+    "composite_score": 0.6332435429405959,
+    "density_gap_score": 0.8093981169551453,
+    "equity_score": 0.8299064814138907,
+    "tree_health_score": 0.2394557823129251,
+    "priority_zone_score": 0.9955596220325912,
+    "priority_class": "High"
+  },
+  {
+    "name": "STONEY 2",
+    "composite_score": 0.6329878528054679,
+    "density_gap_score": 0.9917023537819348,
+    "equity_score": 0.606175633257902,
+    "tree_health_score": 0.5361853832442067,
+    "priority_zone_score": 0.978686681764549,
+    "priority_class": "High"
+  },
+  {
+    "name": "SUNRIDGE",
+    "composite_score": 0.6328324120349194,
+    "density_gap_score": 0.9791654688022686,
+    "equity_score": 0.5209139353237462,
+    "tree_health_score": 0.4795043370508056,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "GREENVIEW",
+    "composite_score": 0.6325937566930276,
+    "density_gap_score": 0.8648934930335651,
+    "equity_score": 0.7495437623184174,
+    "tree_health_score": 0.2212571428571429,
+    "priority_zone_score": 0.9883402378719752,
+    "priority_class": "High"
+  },
+  {
+    "name": "09H",
+    "composite_score": 0.632542180241635,
+    "density_gap_score": 0.9550392075177226,
+    "equity_score": 0.4458719614570406,
+    "tree_health_score": 1.0,
+    "priority_zone_score": 0.581695833450418,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "GLENBROOK",
+    "composite_score": 0.6324151879740397,
+    "density_gap_score": 0.757166693872646,
+    "equity_score": 0.8466311409591941,
+    "tree_health_score": 0.2545017182130584,
+    "priority_zone_score": 0.9850712709891194,
+    "priority_class": "High"
+  },
+  {
+    "name": "COVENTRY HILLS",
+    "composite_score": 0.6314492960695733,
+    "density_gap_score": 0.8134968527384557,
+    "equity_score": 0.8620580577657735,
+    "tree_health_score": 0.2564664365170694,
+    "priority_zone_score": 0.9036613161184628,
+    "priority_class": "High"
+  },
+  {
+    "name": "MONTEREY PARK",
+    "composite_score": 0.6313516576900466,
+    "density_gap_score": 0.905816901135063,
+    "equity_score": 0.6559602890721951,
+    "tree_health_score": 0.2581054131054131,
+    "priority_zone_score": 0.9466423189731952,
+    "priority_class": "High"
+  },
+  {
+    "name": "02B",
+    "composite_score": 0.6306713901727098,
+    "density_gap_score": 1.0,
+    "equity_score": 0.844222206000438,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.7177408136521766,
+    "priority_class": "High"
+  },
+  {
+    "name": "SYMONS VALLEY RANCH",
+    "composite_score": 0.6291660230227473,
+    "density_gap_score": 1.0,
+    "equity_score": 0.0,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.9190207885336068,
+    "priority_class": "High"
+  },
+  {
+    "name": "ALBERT PARK/RADISSON HEIGHTS",
+    "composite_score": 0.6286892187718096,
+    "density_gap_score": 0.8562110832961592,
+    "equity_score": 0.8934958756113585,
+    "tree_health_score": 0.2741338518878626,
+    "priority_zone_score": 0.8201363715585164,
+    "priority_class": "High"
+  },
+  {
+    "name": "LINCOLN PARK",
+    "composite_score": 0.6273246576708741,
+    "density_gap_score": 0.8314488527022234,
+    "equity_score": 0.7216585152200891,
+    "tree_health_score": 0.2652847805788982,
+    "priority_zone_score": 0.9980609045722686,
+    "priority_class": "High"
+  },
+  {
+    "name": "NORTH HAVEN",
+    "composite_score": 0.6270805416350501,
+    "density_gap_score": 0.7991249159411892,
+    "equity_score": 0.7711511789181692,
+    "tree_health_score": 0.2419814241486068,
+    "priority_zone_score": 0.9957655104720464,
+    "priority_class": "High"
+  },
+  {
+    "name": "AMBLERIDGE",
+    "composite_score": 0.6266933598555365,
+    "density_gap_score": 1.0,
+    "equity_score": 0.4698153149864953,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.6071195950413283,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "CASTLERIDGE",
+    "composite_score": 0.6261625219039432,
+    "density_gap_score": 0.8303826417353001,
+    "equity_score": 0.7467698372143952,
+    "tree_health_score": 0.2505257175333901,
+    "priority_zone_score": 0.9996596959229168,
+    "priority_class": "High"
+  },
+  {
+    "name": "EASTFIELD",
+    "composite_score": 0.6259403895423009,
+    "density_gap_score": 0.9981152788841132,
+    "equity_score": 0.6152273888605008,
+    "tree_health_score": 0.5044444444444444,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "PEGASUS",
+    "composite_score": 0.6256741371537343,
+    "density_gap_score": 0.9035025664984884,
+    "equity_score": 0.7711511789181692,
+    "tree_health_score": 0.2008510638297872,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "COUNTRY HILLS VILLAGE",
+    "composite_score": 0.6233527005252669,
+    "density_gap_score": 0.7941483638478612,
+    "equity_score": 0.6559602890721951,
+    "tree_health_score": 0.2895646988670244,
+    "priority_zone_score": 0.998701399271749,
+    "priority_class": "High"
+  },
+  {
+    "name": "FALCONRIDGE",
+    "composite_score": 0.6226342922547179,
+    "density_gap_score": 0.8618136937290964,
+    "equity_score": 0.7120957734141178,
+    "tree_health_score": 0.246528517860667,
+    "priority_zone_score": 0.9906679814323388,
+    "priority_class": "High"
+  },
+  {
+    "name": "STONEGATE LANDING",
+    "composite_score": 0.6212497711541043,
+    "density_gap_score": 0.9934533925542964,
+    "equity_score": 0.7259897316105798,
+    "tree_health_score": 0.5379310344827587,
+    "priority_zone_score": 0.8462612010038376,
+    "priority_class": "High"
+  },
+  {
+    "name": "12C",
+    "composite_score": 0.6208466673026016,
+    "density_gap_score": 1.0,
+    "equity_score": 0.7092488502810423,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "SANDSTONE VALLEY",
+    "composite_score": 0.6206091060274743,
+    "density_gap_score": 0.8291235140533362,
+    "equity_score": 0.7283743338929849,
+    "tree_health_score": 0.2354415954415954,
+    "priority_zone_score": 0.9971320664556976,
+    "priority_class": "High"
+  },
+  {
+    "name": "SIGNAL HILL",
+    "composite_score": 0.620344184272141,
+    "density_gap_score": 0.7628310906857398,
+    "equity_score": 0.8934958756113585,
+    "tree_health_score": 0.2494961029545042,
+    "priority_zone_score": 0.8524678968676755,
+    "priority_class": "High"
+  },
+  {
+    "name": "ROSSCARROCK",
+    "composite_score": 0.6200514924381697,
+    "density_gap_score": 0.8369051813640074,
+    "equity_score": 0.7092488502810423,
+    "tree_health_score": 0.2473581738838536,
+    "priority_zone_score": 0.9995564651827354,
+    "priority_class": "High"
+  },
+  {
+    "name": "HARVEST HILLS",
+    "composite_score": 0.6190358496287456,
+    "density_gap_score": 0.7780425114799349,
+    "equity_score": 0.7490327761150448,
+    "tree_health_score": 0.2347227256252265,
+    "priority_zone_score": 0.9959031164718648,
+    "priority_class": "High"
+  },
+  {
+    "name": "MARTINDALE",
+    "composite_score": 0.6179184452377968,
+    "density_gap_score": 0.8206824182921095,
+    "equity_score": 0.7176192909458111,
+    "tree_health_score": 0.2742448484848485,
+    "priority_zone_score": 0.9469235504239272,
+    "priority_class": "High"
+  },
+  {
+    "name": "PINERIDGE",
+    "composite_score": 0.6175037192220897,
+    "density_gap_score": 0.8390104485259534,
+    "equity_score": 0.6439886123074675,
+    "tree_health_score": 0.281017601760176,
+    "priority_zone_score": 0.9984448225542956,
+    "priority_class": "High"
+  },
+  {
+    "name": "MANCHESTER INDUSTRIAL",
+    "composite_score": 0.617406733865602,
+    "density_gap_score": 0.8565063350329636,
+    "equity_score": 0.8934958756113585,
+    "tree_health_score": 0.2033128506545551,
+    "priority_zone_score": 0.977510768806884,
+    "priority_class": "High"
+  },
+  {
+    "name": "02F",
+    "composite_score": 0.6173081384729989,
+    "density_gap_score": 0.9932430082007832,
+    "equity_score": 0.8369370027009271,
+    "tree_health_score": 0.3807874015748031,
+    "priority_zone_score": 0.7688286008895991,
+    "priority_class": "High"
+  },
+  {
+    "name": "MAYLAND",
+    "composite_score": 0.6144084313256561,
+    "density_gap_score": 0.974281576944069,
+    "equity_score": 0.5466822395795313,
+    "tree_health_score": 0.3382222222222221,
+    "priority_zone_score": 0.999878190741772,
+    "priority_class": "High"
+  },
+  {
+    "name": "UNIVERSITY OF CALGARY",
+    "composite_score": 0.6123405325841386,
+    "density_gap_score": 0.9412511803328232,
+    "equity_score": 0.5889480984013432,
+    "tree_health_score": 0.2761033797216699,
+    "priority_zone_score": 0.9534181473548484,
+    "priority_class": "High"
+  },
+  {
+    "name": "NORTH HAVEN UPPER",
+    "composite_score": 0.611810297957638,
+    "density_gap_score": 0.800019868278679,
+    "equity_score": 0.731148258997007,
+    "tree_health_score": 0.2601085776330075,
+    "priority_zone_score": 0.997380926738493,
+    "priority_class": "High"
+  },
+  {
+    "name": "OGDEN SHOPS",
+    "composite_score": 0.6116765631589592,
+    "density_gap_score": 0.9965302496674286,
+    "equity_score": 0.6724578436382218,
+    "tree_health_score": 0.3739393939393938,
+    "priority_zone_score": 0.9834501238344008,
+    "priority_class": "High"
+  },
+  {
+    "name": "CHINOOK PARK",
+    "composite_score": 0.6113704784259412,
+    "density_gap_score": 0.7613753116892363,
+    "equity_score": 0.8466311409591941,
+    "tree_health_score": 0.1575084175084175,
+    "priority_zone_score": 0.9955182497446284,
+    "priority_class": "High"
+  },
+  {
+    "name": "THORNCLIFFE",
+    "composite_score": 0.6111509254995395,
+    "density_gap_score": 0.6654710043368822,
+    "equity_score": 0.8031729809961796,
+    "tree_health_score": 0.2452700753325853,
+    "priority_zone_score": 0.9606764838055027,
+    "priority_class": "High"
+  },
+  {
+    "name": "02C",
+    "composite_score": 0.611117658178351,
+    "density_gap_score": 0.9877856456790886,
+    "equity_score": 0.5760795887082477,
+    "tree_health_score": 0.2758576051779935,
+    "priority_zone_score": 0.9552797454285928,
+    "priority_class": "High"
+  },
+  {
+    "name": "HUXLEY",
+    "composite_score": 0.6104564707516514,
+    "density_gap_score": 1.0,
+    "equity_score": 0.4054310533615592,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.7601614030167005,
+    "priority_class": "High"
+  },
+  {
+    "name": "HIGHLAND PARK",
+    "composite_score": 0.6102470026360233,
+    "density_gap_score": 0.8705888160864133,
+    "equity_score": 0.642090663552084,
+    "tree_health_score": 0.2375181518151815,
+    "priority_zone_score": 0.966834432423359,
+    "priority_class": "High"
+  },
+  {
+    "name": "05E",
+    "composite_score": 0.6099469457546289,
+    "density_gap_score": 1.0,
+    "equity_score": 0.5999708007883786,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.752463494052923,
+    "priority_class": "High"
+  },
+  {
+    "name": "CORAL SPRINGS",
+    "composite_score": 0.6086893591628744,
+    "density_gap_score": 0.8349787023959614,
+    "equity_score": 0.5222862982699467,
+    "tree_health_score": 0.2798014691284495,
+    "priority_zone_score": 0.9843948534551178,
+    "priority_class": "High"
+  },
+  {
+    "name": "QUEENSLAND",
+    "composite_score": 0.6084066823109792,
+    "density_gap_score": 0.8105825293309541,
+    "equity_score": 0.7574275494561646,
+    "tree_health_score": 0.236522083580907,
+    "priority_zone_score": 0.8973437668824399,
+    "priority_class": "High"
+  },
+  {
+    "name": "SCARBORO",
+    "composite_score": 0.6074933500460072,
+    "density_gap_score": 0.4592157774873081,
+    "equity_score": 0.9134973355719396,
+    "tree_health_score": 0.2736986951364175,
+    "priority_zone_score": 0.9092511083160494,
+    "priority_class": "High"
+  },
+  {
+    "name": "MILLRISE",
+    "composite_score": 0.6053654059211945,
+    "density_gap_score": 0.6969628295983304,
+    "equity_score": 0.7159646689539382,
+    "tree_health_score": 0.2417094017094017,
+    "priority_zone_score": 0.994311832172731,
+    "priority_class": "High"
+  },
+  {
+    "name": "02E",
+    "composite_score": 0.6051989293832201,
+    "density_gap_score": 1.0,
+    "equity_score": 0.6018687495437623,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.6876063473233482,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "ROSEMONT",
+    "composite_score": 0.6048147428882115,
+    "density_gap_score": 0.7958781315779531,
+    "equity_score": 0.7092488502810423,
+    "tree_health_score": 0.1897004461440408,
+    "priority_zone_score": 0.992660136868084,
+    "priority_class": "High"
+  },
+  {
+    "name": "06C",
+    "composite_score": 0.6046680745774499,
+    "density_gap_score": 1.0,
+    "equity_score": 0.6318709394846339,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.4197567058085204,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "NOSE HILL PARK",
+    "composite_score": 0.6043854418982182,
+    "density_gap_score": 0.9986103732265824,
+    "equity_score": 0.6071976056646471,
+    "tree_health_score": 0.396231884057971,
+    "priority_zone_score": 0.5897628290051942,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "HAYSBORO",
+    "composite_score": 0.6041571240007935,
+    "density_gap_score": 0.8490602575531452,
+    "equity_score": 0.7092488502810423,
+    "tree_health_score": 0.1647034942728723,
+    "priority_zone_score": 0.9962433570658006,
+    "priority_class": "High"
+  },
+  {
+    "name": "NORTH AIRWAYS",
+    "composite_score": 0.6008683619773935,
+    "density_gap_score": 0.9480811724230572,
+    "equity_score": 0.5986203372508941,
+    "tree_health_score": 0.252364990689013,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "01K",
+    "composite_score": 0.6007391546685616,
+    "density_gap_score": 1.0,
+    "equity_score": 0.712168771443171,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.611007848966226,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "AUBURN BAY",
+    "composite_score": 0.600109387090178,
+    "density_gap_score": 0.7918261501551832,
+    "equity_score": 0.5820862836703409,
+    "tree_health_score": 0.2866753520689869,
+    "priority_zone_score": 0.9380628642335288,
+    "priority_class": "High"
+  },
+  {
+    "name": "WESTWINDS",
+    "composite_score": 0.5990972954504844,
+    "density_gap_score": 0.8549797007969087,
+    "equity_score": 0.6524563836776406,
+    "tree_health_score": 0.2687433044911413,
+    "priority_zone_score": 0.9987157288219348,
+    "priority_class": "High"
+  },
+  {
+    "name": "CANADA OLYMPIC PARK",
+    "composite_score": 0.5981995725090876,
+    "density_gap_score": 0.9821291964419034,
+    "equity_score": 0.4309803635301846,
+    "tree_health_score": 0.2388014981273409,
+    "priority_zone_score": 0.7376739406688856,
+    "priority_class": "High"
+  },
+  {
+    "name": "MCCALL",
+    "composite_score": 0.5981153987547906,
+    "density_gap_score": 0.793165279839782,
+    "equity_score": 0.578071392072414,
+    "tree_health_score": 0.4125289803643246,
+    "priority_zone_score": 0.9969951808034478,
+    "priority_class": "High"
+  },
+  {
+    "name": "CORNERSTONE",
+    "composite_score": 0.5966524216498467,
+    "density_gap_score": 0.933257749882032,
+    "equity_score": 0.6223811957077159,
+    "tree_health_score": 0.1666300114547537,
+    "priority_zone_score": 0.9307272342179992,
+    "priority_class": "High"
+  },
+  {
+    "name": "TUXEDO PARK",
+    "composite_score": 0.5958396411598503,
+    "density_gap_score": 0.8182954340810938,
+    "equity_score": 0.5999708007883786,
+    "tree_health_score": 0.2190849673202614,
+    "priority_zone_score": 0.9990163398012892,
+    "priority_class": "High"
+  },
+  {
+    "name": "STONEY 3",
+    "composite_score": 0.5952900490801187,
+    "density_gap_score": 1.0,
+    "equity_score": 0.7159646689539382,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.8612240386620355,
+    "priority_class": "High"
+  },
+  {
+    "name": "HORIZON",
+    "composite_score": 0.5951629302767993,
+    "density_gap_score": 0.982807359379652,
+    "equity_score": 0.5245151714237049,
+    "tree_health_score": 0.2820558002936857,
+    "priority_zone_score": 0.9999380745951264,
+    "priority_class": "High"
+  },
+  {
+    "name": "13C",
+    "composite_score": 0.5945212116081524,
+    "density_gap_score": 1.0,
+    "equity_score": 0.500182495072633,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.5581516734455972,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "STONEY 4",
+    "composite_score": 0.5934498436565308,
+    "density_gap_score": 1.0,
+    "equity_score": 0.712168771443171,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.8913791096785074,
+    "priority_class": "High"
+  },
+  {
+    "name": "ROYAL VISTA",
+    "composite_score": 0.5932514296778738,
+    "density_gap_score": 0.953643158640546,
+    "equity_score": 0.5938754653624352,
+    "tree_health_score": 0.3139673390970221,
+    "priority_zone_score": 0.8581338227519671,
+    "priority_class": "High"
+  },
+  {
+    "name": "MANCHESTER",
+    "composite_score": 0.5930014987837522,
+    "density_gap_score": 0.8985678095562457,
+    "equity_score": 0.5622933895070548,
+    "tree_health_score": 0.2567396593673965,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "GOLDEN TRIANGLE",
+    "composite_score": 0.592710278498426,
+    "density_gap_score": 0.9917102443420004,
+    "equity_score": 0.5449546195586052,
+    "tree_health_score": 0.2877777777777777,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "LOWER MOUNT ROYAL",
+    "composite_score": 0.592366047374157,
+    "density_gap_score": 0.6700871718125722,
+    "equity_score": 0.5811616419690001,
+    "tree_health_score": 0.3017071651090342,
+    "priority_zone_score": 0.9981916126067288,
+    "priority_class": "High"
+  },
+  {
+    "name": "12J",
+    "composite_score": 0.591600622197295,
+    "density_gap_score": 1.0,
+    "equity_score": 0.9547412219870064,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.6168663949605425,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "BELTLINE",
+    "composite_score": 0.5915073196763131,
+    "density_gap_score": 0.8135833071456655,
+    "equity_score": 0.5282137382290678,
+    "tree_health_score": 0.2604751251731117,
+    "priority_zone_score": 0.989311226874597,
+    "priority_class": "High"
+  },
+  {
+    "name": "FAIRVIEW INDUSTRIAL",
+    "composite_score": 0.5907443211806621,
+    "density_gap_score": 0.9566805684010647,
+    "equity_score": 0.5382874662384115,
+    "tree_health_score": 0.2614345991561181,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "13A",
+    "composite_score": 0.5905138536790546,
+    "density_gap_score": 1.0,
+    "equity_score": 0.6636615811373093,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.3924535710183416,
+    "priority_class": "Low"
+  },
+  {
+    "name": "SOUTHVIEW",
+    "composite_score": 0.590135178681747,
+    "density_gap_score": 0.7284506890051424,
+    "equity_score": 0.4302503832396525,
+    "tree_health_score": 0.4518254289960815,
+    "priority_zone_score": 0.8067373129104445,
+    "priority_class": "High"
+  },
+  {
+    "name": "SHAWNEE SLOPES",
+    "composite_score": 0.5894828659519395,
+    "density_gap_score": 0.8050833837768303,
+    "equity_score": 0.9134973355719396,
+    "tree_health_score": 0.1853237410071943,
+    "priority_zone_score": 0.7345818796251125,
+    "priority_class": "High"
+  },
+  {
+    "name": "06B",
+    "composite_score": 0.5890353951808215,
+    "density_gap_score": 1.0,
+    "equity_score": 0.6642090663552084,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.3339595106806398,
+    "priority_class": "Low"
+  },
+  {
+    "name": "CRANSTON",
+    "composite_score": 0.5890022420654589,
+    "density_gap_score": 0.8635368702247467,
+    "equity_score": 0.7711511789181692,
+    "tree_health_score": 0.2901866832607342,
+    "priority_zone_score": 0.6281170275049327,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "SCARBORO/SUNALTA WEST",
+    "composite_score": 0.5888834192856591,
+    "density_gap_score": 0.7630542717073817,
+    "equity_score": 0.8934958756113585,
+    "tree_health_score": 0.238107167710508,
+    "priority_zone_score": 0.6811385147967671,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "HIGHWOOD",
+    "composite_score": 0.5877861019360535,
+    "density_gap_score": 0.7329226707455027,
+    "equity_score": 0.6223811957077159,
+    "tree_health_score": 0.2249896337249481,
+    "priority_zone_score": 0.9670151115086691,
+    "priority_class": "High"
+  },
+  {
+    "name": "MOUNT PLEASANT",
+    "composite_score": 0.5875013107210567,
+    "density_gap_score": 0.6343110340825573,
+    "equity_score": 0.7092488502810423,
+    "tree_health_score": 0.2355385008953696,
+    "priority_zone_score": 0.935064078791952,
+    "priority_class": "High"
+  },
+  {
+    "name": "GLENMORE PARK",
+    "composite_score": 0.5874237818427519,
+    "density_gap_score": 0.8208144329232053,
+    "equity_score": 0.903496605591649,
+    "tree_health_score": 0.2206618520301717,
+    "priority_zone_score": 0.4995749799363672,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "COUNTRY HILLS",
+    "composite_score": 0.5872464316445244,
+    "density_gap_score": 0.8806257447123925,
+    "equity_score": 0.5997700562084823,
+    "tree_health_score": 0.2863141524105754,
+    "priority_zone_score": 0.8472147598127043,
+    "priority_class": "High"
+  },
+  {
+    "name": "SOUTH CALGARY",
+    "composite_score": 0.5870963405220477,
+    "density_gap_score": 0.7306407348126381,
+    "equity_score": 0.5520110957004161,
+    "tree_health_score": 0.2526392961876833,
+    "priority_zone_score": 0.9995053396559854,
+    "priority_class": "High"
+  },
+  {
+    "name": "SOUTH AIRWAYS",
+    "composite_score": 0.5870029861256102,
+    "density_gap_score": 0.9682034125575152,
+    "equity_score": 0.4473075893617538,
+    "tree_health_score": 0.3074829931972789,
+    "priority_zone_score": 0.999982057059396,
+    "priority_class": "High"
+  },
+  {
+    "name": "BONAVISTA DOWNS",
+    "composite_score": 0.5854777837827186,
+    "density_gap_score": 0.7331582915344226,
+    "equity_score": 0.5481178674842445,
+    "tree_health_score": 0.2650863060989643,
+    "priority_zone_score": 0.9922086632689286,
+    "priority_class": "High"
+  },
+  {
+    "name": "06A",
+    "composite_score": 0.584585976048586,
+    "density_gap_score": 1.0,
+    "equity_score": 0.8934958756113585,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.4431266960290029,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "SCENIC ACRES",
+    "composite_score": 0.5844478911311978,
+    "density_gap_score": 0.7458660831994,
+    "equity_score": 0.8604521011266029,
+    "tree_health_score": 0.2117612899880748,
+    "priority_zone_score": 0.7142357608778401,
+    "priority_class": "High"
+  },
+  {
+    "name": "ALYTH/BONNYBROOK",
+    "composite_score": 0.5839263722090424,
+    "density_gap_score": 0.9874101626496138,
+    "equity_score": 0.5015694576246441,
+    "tree_health_score": 0.3036874236874237,
+    "priority_zone_score": 0.9600273138471556,
+    "priority_class": "High"
+  },
+  {
+    "name": "MIDNAPORE",
+    "composite_score": 0.583701215894176,
+    "density_gap_score": 0.8187851274551848,
+    "equity_score": 0.6184879674915444,
+    "tree_health_score": 0.211556428727352,
+    "priority_zone_score": 0.902252704017166,
+    "priority_class": "High"
+  },
+  {
+    "name": "MCKENZIE LAKE",
+    "composite_score": 0.5831734643286003,
+    "density_gap_score": 0.7564987257709658,
+    "equity_score": 0.8894809840134316,
+    "tree_health_score": 0.2016349341669034,
+    "priority_zone_score": 0.6717922646535716,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "05D",
+    "composite_score": 0.5829026847601371,
+    "density_gap_score": 1.0,
+    "equity_score": 0.6223811957077159,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.9184444265062618,
+    "priority_class": "High"
+  },
+  {
+    "name": "MACEWAN GLEN",
+    "composite_score": 0.5829013040162518,
+    "density_gap_score": 0.7579611402205001,
+    "equity_score": 0.6267793269581721,
+    "tree_health_score": 0.2755192373169901,
+    "priority_zone_score": 0.8542815454830762,
+    "priority_class": "High"
+  },
+  {
+    "name": "PARKDALE",
+    "composite_score": 0.5823991468871211,
+    "density_gap_score": 0.7272255781058082,
+    "equity_score": 0.5520110957004161,
+    "tree_health_score": 0.2115973920130399,
+    "priority_zone_score": 0.9654943213919404,
+    "priority_class": "High"
+  },
+  {
+    "name": "BANKVIEW",
+    "composite_score": 0.582306263936451,
+    "density_gap_score": 0.6716147047142351,
+    "equity_score": 0.52689977370611,
+    "tree_health_score": 0.2928564022809746,
+    "priority_zone_score": 0.9973433573200062,
+    "priority_class": "High"
+  },
+  {
+    "name": "SHAWNESSY",
+    "composite_score": 0.5820827867641032,
+    "density_gap_score": 0.782360906508668,
+    "equity_score": 0.6065649560795192,
+    "tree_health_score": 0.2272319128578788,
+    "priority_zone_score": 0.9130978071326624,
+    "priority_class": "High"
+  },
+  {
+    "name": "DEERFOOT BUSINESS CENTRE",
+    "composite_score": 0.5810612381318816,
+    "density_gap_score": 0.989304918942394,
+    "equity_score": 0.629826994671144,
+    "tree_health_score": 0.2752222222222222,
+    "priority_zone_score": 0.9998892865878948,
+    "priority_class": "High"
+  },
+  {
+    "name": "DALHOUSIE",
+    "composite_score": 0.5808423768626483,
+    "density_gap_score": 0.76784212249637,
+    "equity_score": 0.5809913132345427,
+    "tree_health_score": 0.204396266184884,
+    "priority_zone_score": 0.9634210950388942,
+    "priority_class": "High"
+  },
+  {
+    "name": "FOREST HEIGHTS",
+    "composite_score": 0.5807986025534134,
+    "density_gap_score": 0.7757205847099301,
+    "equity_score": 0.5083582743265932,
+    "tree_health_score": 0.2334717895465559,
+    "priority_zone_score": 0.9976734985508068,
+    "priority_class": "High"
+  },
+  {
+    "name": "SILVER SPRINGS",
+    "composite_score": 0.5795367302797104,
+    "density_gap_score": 0.8629598250100446,
+    "equity_score": 0.5967734871158478,
+    "tree_health_score": 0.3755402533367338,
+    "priority_zone_score": 0.6387466000941895,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "DEER RIDGE",
+    "composite_score": 0.5793344152829196,
+    "density_gap_score": 0.8322296862780724,
+    "equity_score": 0.5762221086697324,
+    "tree_health_score": 0.2776106194690266,
+    "priority_zone_score": 0.8040585674170669,
+    "priority_class": "High"
+  },
+  {
+    "name": "ERIN WOODS",
+    "composite_score": 0.5790127504473445,
+    "density_gap_score": 0.8027373357067538,
+    "equity_score": 0.5129717497627564,
+    "tree_health_score": 0.1961735261401556,
+    "priority_zone_score": 0.9974386133098984,
+    "priority_class": "High"
+  },
+  {
+    "name": "MARLBOROUGH PARK",
+    "composite_score": 0.5787287673680749,
+    "density_gap_score": 0.8107542865376114,
+    "equity_score": 0.4283524344842689,
+    "tree_health_score": 0.2637279722015388,
+    "priority_zone_score": 0.9988846524989364,
+    "priority_class": "High"
+  },
+  {
+    "name": "ROYAL OAK",
+    "composite_score": 0.5783754533110607,
+    "density_gap_score": 0.8486070164818802,
+    "equity_score": 0.8213251575540793,
+    "tree_health_score": 0.2114174252275683,
+    "priority_zone_score": 0.6381348748309214,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "SHEPARD INDUSTRIAL",
+    "composite_score": 0.5779535660950601,
+    "density_gap_score": 0.9745121990348036,
+    "equity_score": 0.525220819037886,
+    "tree_health_score": 0.2135956284153005,
+    "priority_zone_score": 0.9997491145346956,
+    "priority_class": "High"
+  },
+  {
+    "name": "APPLEWOOD PARK",
+    "composite_score": 0.5769255828678576,
+    "density_gap_score": 0.868849017644909,
+    "equity_score": 0.537593984962406,
+    "tree_health_score": 0.1649985669246202,
+    "priority_zone_score": 0.956492851346876,
+    "priority_class": "High"
+  },
+  {
+    "name": "DOWNTOWN EAST VILLAGE",
+    "composite_score": 0.5769210023335607,
+    "density_gap_score": 0.6984792522473707,
+    "equity_score": 0.4915979268559748,
+    "tree_health_score": 0.278173719376392,
+    "priority_zone_score": 0.9549997006700454,
+    "priority_class": "High"
+  },
+  {
+    "name": "KELVIN GROVE",
+    "composite_score": 0.5767455244363242,
+    "density_gap_score": 0.8119877870844963,
+    "equity_score": 0.5015694576246441,
+    "tree_health_score": 0.1920419693301049,
+    "priority_zone_score": 0.9984739893072094,
+    "priority_class": "High"
+  },
+  {
+    "name": "13M",
+    "composite_score": 0.5763726411991804,
+    "density_gap_score": 1.0,
+    "equity_score": 0.7120957734141178,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.550849161033426,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "01F",
+    "composite_score": 0.576142600176634,
+    "density_gap_score": 1.0,
+    "equity_score": 0.6823855755894591,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.6640167508828062,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "13N",
+    "composite_score": 0.575917471173871,
+    "density_gap_score": 1.0,
+    "equity_score": 0.606175633257902,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.4556240458394783,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "CEDARBRAE",
+    "composite_score": 0.575749969638318,
+    "density_gap_score": 0.8581004430620341,
+    "equity_score": 0.6524563836776406,
+    "tree_health_score": 0.1862446743761412,
+    "priority_zone_score": 0.7918197688107529,
+    "priority_class": "High"
+  },
+  {
+    "name": "MAPLE RIDGE",
+    "composite_score": 0.5756740209201912,
+    "density_gap_score": 0.7636834592272307,
+    "equity_score": 0.7480108037082999,
+    "tree_health_score": 0.2069400862464445,
+    "priority_zone_score": 0.7018422154738551,
+    "priority_class": "High"
+  },
+  {
+    "name": "BELMONT",
+    "composite_score": 0.5755422865360615,
+    "density_gap_score": 0.9406000147998238,
+    "equity_score": 0.4698153149864953,
+    "tree_health_score": 0.0759336099585062,
+    "priority_zone_score": 0.6278361651471746,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "SOUTHWOOD",
+    "composite_score": 0.5753519653060143,
+    "density_gap_score": 0.8208721509015243,
+    "equity_score": 0.4705452952770274,
+    "tree_health_score": 0.2113991920675725,
+    "priority_zone_score": 0.9957724605524992,
+    "priority_class": "High"
+  },
+  {
+    "name": "CARRINGTON",
+    "composite_score": 0.575033729998511,
+    "density_gap_score": 0.891767025160372,
+    "equity_score": 0.5322286298269946,
+    "tree_health_score": 0.1312809394760613,
+    "priority_zone_score": 0.9695218517371827,
+    "priority_class": "High"
+  },
+  {
+    "name": "BRENTWOOD",
+    "composite_score": 0.5746575485204413,
+    "density_gap_score": 0.8028339996205031,
+    "equity_score": 0.5264982845463172,
+    "tree_health_score": 0.2076237319397479,
+    "priority_zone_score": 0.9569534109739164,
+    "priority_class": "High"
+  },
+  {
+    "name": "CRESCENT HEIGHTS",
+    "composite_score": 0.5746335782169782,
+    "density_gap_score": 0.6429993605438967,
+    "equity_score": 0.7495437623184174,
+    "tree_health_score": 0.2054449838187702,
+    "priority_zone_score": 0.8410086818157185,
+    "priority_class": "High"
+  },
+  {
+    "name": "DEER RUN",
+    "composite_score": 0.5708990307237072,
+    "density_gap_score": 0.8666463272764701,
+    "equity_score": 0.6238119570771589,
+    "tree_health_score": 0.2294611872146118,
+    "priority_zone_score": 0.7490447206685907,
+    "priority_class": "High"
+  },
+  {
+    "name": "MAYLAND HEIGHTS",
+    "composite_score": 0.5708612395578063,
+    "density_gap_score": 0.7417479621751009,
+    "equity_score": 0.4445579969340827,
+    "tree_health_score": 0.2395346756152125,
+    "priority_zone_score": 0.992806108483224,
+    "priority_class": "High"
+  },
+  {
+    "name": "CANYON MEADOWS",
+    "composite_score": 0.5703833989295254,
+    "density_gap_score": 0.8156252943326207,
+    "equity_score": 0.5528870720490546,
+    "tree_health_score": 0.2206442317587732,
+    "priority_zone_score": 0.8664588161843513,
+    "priority_class": "High"
+  },
+  {
+    "name": "CRESTMONT",
+    "composite_score": 0.5703182374329403,
+    "density_gap_score": 0.9058693311629268,
+    "equity_score": 0.9134973355719396,
+    "tree_health_score": 0.2349539594843461,
+    "priority_zone_score": 0.519520001677007,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "FOREST LAWN INDUSTRIAL",
+    "composite_score": 0.5693016686769993,
+    "density_gap_score": 0.9383731093127196,
+    "equity_score": 0.5885309668067533,
+    "tree_health_score": 0.1830797773654916,
+    "priority_zone_score": 0.9999351242638052,
+    "priority_class": "High"
+  },
+  {
+    "name": "WEST HILLHURST",
+    "composite_score": 0.5692569424505157,
+    "density_gap_score": 0.7054664981314851,
+    "equity_score": 0.6559602890721951,
+    "tree_health_score": 0.2150054672386239,
+    "priority_zone_score": 0.8235789542187696,
+    "priority_class": "High"
+  },
+  {
+    "name": "GREENVIEW INDUSTRIAL PARK",
+    "composite_score": 0.5686002191428166,
+    "density_gap_score": 0.9678784493114452,
+    "equity_score": 0.410102927220965,
+    "tree_health_score": 0.3168707482993197,
+    "priority_zone_score": 0.974406823086081,
+    "priority_class": "High"
+  },
+  {
+    "name": "EVANSTON",
+    "composite_score": 0.5683001627475225,
+    "density_gap_score": 0.8402653972871235,
+    "equity_score": 0.5780859916782246,
+    "tree_health_score": 0.2077488009592326,
+    "priority_zone_score": 0.8144135051619583,
+    "priority_class": "High"
+  },
+  {
+    "name": "COLLINGWOOD",
+    "composite_score": 0.5680663786362129,
+    "density_gap_score": 0.6185191844116299,
+    "equity_score": 0.5702606029637199,
+    "tree_health_score": 0.2191860351083652,
+    "priority_zone_score": 0.9137086799147188,
+    "priority_class": "High"
+  },
+  {
+    "name": "SUNDANCE",
+    "composite_score": 0.5680652564180273,
+    "density_gap_score": 0.8251921990451845,
+    "equity_score": 0.4445579969340827,
+    "tree_health_score": 0.2163903586125809,
+    "priority_zone_score": 0.945641781949283,
+    "priority_class": "High"
+  },
+  {
+    "name": "CAMBRIAN HEIGHTS",
+    "composite_score": 0.5671094238645914,
+    "density_gap_score": 0.6649746711136569,
+    "equity_score": 0.5351172661195289,
+    "tree_health_score": 0.2270300827781143,
+    "priority_zone_score": 0.9559444210310918,
+    "priority_class": "High"
+  },
+  {
+    "name": "EAST SHEPARD INDUSTRIAL",
+    "composite_score": 0.5665384710586345,
+    "density_gap_score": 0.9970480157143832,
+    "equity_score": 0.5303063483952599,
+    "tree_health_score": 0.2487671232876712,
+    "priority_zone_score": 0.9999040897365118,
+    "priority_class": "High"
+  },
+  {
+    "name": "AURORA BUSINESS PARK",
+    "composite_score": 0.5663599109006268,
+    "density_gap_score": 0.9623079030766984,
+    "equity_score": 0.7495437623184174,
+    "tree_health_score": 0.3784754521963824,
+    "priority_zone_score": 0.6322836493054015,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "MCKENZIE TOWNE",
+    "composite_score": 0.5662334951347288,
+    "density_gap_score": 0.6451910360650034,
+    "equity_score": 0.6318709394846339,
+    "tree_health_score": 0.1986059054446151,
+    "priority_zone_score": 0.9078099136974712,
+    "priority_class": "High"
+  },
+  {
+    "name": "UNIVERSITY HEIGHTS",
+    "composite_score": 0.5661403037918162,
+    "density_gap_score": 0.6717591078964851,
+    "equity_score": 0.4763851376012847,
+    "tree_health_score": 0.2188409586056644,
+    "priority_zone_score": 0.9958578182498498,
+    "priority_class": "High"
+  },
+  {
+    "name": "DOVER",
+    "composite_score": 0.5654795099481607,
+    "density_gap_score": 0.813578537752876,
+    "equity_score": 0.5028104241185487,
+    "tree_health_score": 0.3029731974329935,
+    "priority_zone_score": 0.777408059306222,
+    "priority_class": "High"
+  },
+  {
+    "name": "LAKEVIEW",
+    "composite_score": 0.5645669301090108,
+    "density_gap_score": 0.779257359750667,
+    "equity_score": 0.4698153149864953,
+    "tree_health_score": 0.2016353538934183,
+    "priority_zone_score": 0.9696891708718784,
+    "priority_class": "High"
+  },
+  {
+    "name": "HUNTINGTON HILLS",
+    "composite_score": 0.5642671026405042,
+    "density_gap_score": 0.8626780565443689,
+    "equity_score": 0.4640922695087232,
+    "tree_health_score": 0.2458779443254818,
+    "priority_zone_score": 0.858913307492503,
+    "priority_class": "High"
+  },
+  {
+    "name": "PUMP HILL",
+    "composite_score": 0.5629066452891902,
+    "density_gap_score": 0.8181045300670498,
+    "equity_score": 0.9408715964668954,
+    "tree_health_score": 0.1716019086571233,
+    "priority_zone_score": 0.4949286658937449,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "ARBOUR LAKE",
+    "composite_score": 0.5626373292968229,
+    "density_gap_score": 0.868145939863283,
+    "equity_score": 0.5216439156142785,
+    "tree_health_score": 0.2224213075060532,
+    "priority_zone_score": 0.8026647098244072,
+    "priority_class": "High"
+  },
+  {
+    "name": "11B",
+    "composite_score": 0.562600117751763,
+    "density_gap_score": 1.0,
+    "equity_score": 0.619023286371268,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.5059516846715487,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "DOWNTOWN WEST END",
+    "composite_score": 0.5620951636014644,
+    "density_gap_score": 0.5863936975436501,
+    "equity_score": 0.5166800496386598,
+    "tree_health_score": 0.3537054263565891,
+    "priority_zone_score": 0.9236750652847496,
+    "priority_class": "High"
+  },
+  {
+    "name": "ROSEDALE",
+    "composite_score": 0.5615228695383776,
+    "density_gap_score": 0.5108970024561652,
+    "equity_score": 0.8155339805825242,
+    "tree_health_score": 0.2284868183459733,
+    "priority_zone_score": 0.7493184517582886,
+    "priority_class": "High"
+  },
+  {
+    "name": "STONEY 1",
+    "composite_score": 0.5614479165505183,
+    "density_gap_score": 0.997414939648043,
+    "equity_score": 0.7560649195805046,
+    "tree_health_score": 0.168695652173913,
+    "priority_zone_score": 0.6548019392485731,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "HAMPTONS",
+    "composite_score": 0.5610998995661158,
+    "density_gap_score": 0.8439556305647329,
+    "equity_score": 0.7711511789181692,
+    "tree_health_score": 0.1742316329804298,
+    "priority_zone_score": 0.6236396901526171,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "BRIDLEWOOD",
+    "composite_score": 0.5606256403573308,
+    "density_gap_score": 0.8618155802380354,
+    "equity_score": 0.523238641787441,
+    "tree_health_score": 0.215751211631664,
+    "priority_zone_score": 0.6732552100129267,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "WOODLANDS",
+    "composite_score": 0.5604689201737298,
+    "density_gap_score": 0.820701538873582,
+    "equity_score": 0.5785823782757865,
+    "tree_health_score": 0.2154532775453278,
+    "priority_zone_score": 0.7082640194851645,
+    "priority_class": "High"
+  },
+  {
+    "name": "SAGE HILL",
+    "composite_score": 0.5602474702961028,
+    "density_gap_score": 0.8721204387069244,
+    "equity_score": 0.6622867849234737,
+    "tree_health_score": 0.265817065684469,
+    "priority_zone_score": 0.6785621990837107,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "12A",
+    "composite_score": 0.559945433131498,
+    "density_gap_score": 0.9974563949393904,
+    "equity_score": 0.7120957734141178,
+    "tree_health_score": 0.3275739644970414,
+    "priority_zone_score": 0.9920423107419654,
+    "priority_class": "High"
+  },
+  {
+    "name": "GREAT PLAINS EAST",
+    "composite_score": 0.559319838511386,
+    "density_gap_score": 1.0,
+    "equity_score": 0.6581137309292648,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "PARKLAND",
+    "composite_score": 0.5591376454194487,
+    "density_gap_score": 0.8443163517654306,
+    "equity_score": 0.619023286371268,
+    "tree_health_score": 0.1895289206917113,
+    "priority_zone_score": 0.7519498440595364,
+    "priority_class": "High"
+  },
+  {
+    "name": "UPPER MOUNT ROYAL",
+    "composite_score": 0.557913027542199,
+    "density_gap_score": 0.6216576270806587,
+    "equity_score": 0.7480108037082999,
+    "tree_health_score": 0.2342420937840784,
+    "priority_zone_score": 0.7125697866126308,
+    "priority_class": "High"
+  },
+  {
+    "name": "SECTION 23",
+    "composite_score": 0.5572180909884121,
+    "density_gap_score": 0.9915023424152816,
+    "equity_score": 0.903496605591649,
+    "tree_health_score": 0.2574496644295301,
+    "priority_zone_score": 0.9999786559605204,
+    "priority_class": "High"
+  },
+  {
+    "name": "OAKRIDGE",
+    "composite_score": 0.5567699906484549,
+    "density_gap_score": 0.7533352987224419,
+    "equity_score": 0.6270530695671217,
+    "tree_health_score": 0.1520794025157233,
+    "priority_zone_score": 0.8314740510920499,
+    "priority_class": "High"
+  },
+  {
+    "name": "HIDDEN VALLEY",
+    "composite_score": 0.5562327966390058,
+    "density_gap_score": 0.8179954663282679,
+    "equity_score": 0.5990218264106869,
+    "tree_health_score": 0.2419328859060402,
+    "priority_zone_score": 0.6858920100745045,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "VALLEYFIELD",
+    "composite_score": 0.5551882330108299,
+    "density_gap_score": 0.9979737560039668,
+    "equity_score": 0.5702119376110177,
+    "tree_health_score": 0.2066666666666666,
+    "priority_zone_score": 0.9999097113228208,
+    "priority_class": "High"
+  },
+  {
+    "name": "DOWNTOWN COMMERCIAL CORE",
+    "composite_score": 0.5550481245325074,
+    "density_gap_score": 0.7478504425646509,
+    "equity_score": 0.3457186655960289,
+    "tree_health_score": 0.250870399441828,
+    "priority_zone_score": 0.9887878037408556,
+    "priority_class": "High"
+  },
+  {
+    "name": "YORKVILLE",
+    "composite_score": 0.5542688730826668,
+    "density_gap_score": 0.9338923867187467,
+    "equity_score": 0.5926527483757938,
+    "tree_health_score": 0.0450066577896138,
+    "priority_zone_score": 0.5863405712241443,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "PANORAMA HILLS",
+    "composite_score": 0.5532904638806826,
+    "density_gap_score": 0.811886126553631,
+    "equity_score": 0.5304036791006642,
+    "tree_health_score": 0.2583544179660684,
+    "priority_zone_score": 0.7312113352692815,
+    "priority_class": "High"
+  },
+  {
+    "name": "HILLHURST",
+    "composite_score": 0.5527754771085907,
+    "density_gap_score": 0.6383600161343721,
+    "equity_score": 0.5565856388544176,
+    "tree_health_score": 0.2088701359587435,
+    "priority_zone_score": 0.8812561447420577,
+    "priority_class": "High"
+  },
+  {
+    "name": "RICHMOND",
+    "composite_score": 0.552562522915274,
+    "density_gap_score": 0.5931436438852614,
+    "equity_score": 0.4242645448572888,
+    "tree_health_score": 0.2607008817544653,
+    "priority_zone_score": 0.9793224097744992,
+    "priority_class": "High"
+  },
+  {
+    "name": "SILVERADO",
+    "composite_score": 0.552271812856414,
+    "density_gap_score": 0.936294189712184,
+    "equity_score": 0.4847653113365939,
+    "tree_health_score": 0.2136835637480798,
+    "priority_zone_score": 0.6301782116940553,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "FRANKLIN",
+    "composite_score": 0.5507565665400469,
+    "density_gap_score": 0.9810281569956676,
+    "equity_score": 0.0,
+    "tree_health_score": 0.449873417721519,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "EVERGREEN",
+    "composite_score": 0.5507212356251882,
+    "density_gap_score": 0.7477827383669349,
+    "equity_score": 0.6559602890721951,
+    "tree_health_score": 0.1992367998488712,
+    "priority_zone_score": 0.6860794047115553,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "GREAT PLAINS",
+    "composite_score": 0.5499291510918726,
+    "density_gap_score": 0.9997537066365976,
+    "equity_score": 0.9134973355719396,
+    "tree_health_score": 0.1999999999999999,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "FOOTHILLS",
+    "composite_score": 0.5495568504325394,
+    "density_gap_score": 0.9704255503305876,
+    "equity_score": 0.6318709394846339,
+    "tree_health_score": 0.2658883768561188,
+    "priority_zone_score": 0.9999982007063534,
+    "priority_class": "High"
+  },
+  {
+    "name": "WOODBINE",
+    "composite_score": 0.548540439106441,
+    "density_gap_score": 0.8383292361442294,
+    "equity_score": 0.4445579969340827,
+    "tree_health_score": 0.1962231182795698,
+    "priority_zone_score": 0.8495283638692958,
+    "priority_class": "High"
+  },
+  {
+    "name": "MEADOWLARK PARK",
+    "composite_score": 0.5484116092588656,
+    "density_gap_score": 0.6497271222906101,
+    "equity_score": 0.5791298634936856,
+    "tree_health_score": 0.1724268774703557,
+    "priority_zone_score": 0.9946100936360784,
+    "priority_class": "High"
+  },
+  {
+    "name": "HOTCHKISS",
+    "composite_score": 0.547575717211312,
+    "density_gap_score": 1.0,
+    "equity_score": 0.0,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.9418998769575102,
+    "priority_class": "High"
+  },
+  {
+    "name": "EAST FAIRVIEW INDUSTRIAL",
+    "composite_score": 0.5475687014627537,
+    "density_gap_score": 0.9931078800132936,
+    "equity_score": 0.0,
+    "tree_health_score": 0.6276923076923078,
+    "priority_zone_score": 0.792727924014826,
+    "priority_class": "High"
+  },
+  {
+    "name": "ROCKY RIDGE",
+    "composite_score": 0.54734759477569,
+    "density_gap_score": 0.8646426034318082,
+    "equity_score": 0.704722972479743,
+    "tree_health_score": 0.2183517835178351,
+    "priority_zone_score": 0.5367740036291468,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "VARSITY",
+    "composite_score": 0.5465003380539435,
+    "density_gap_score": 0.8031873438702916,
+    "equity_score": 0.5520110957004161,
+    "tree_health_score": 0.2231685412852036,
+    "priority_zone_score": 0.7151277208504194,
+    "priority_class": "High"
+  },
+  {
+    "name": "RAMSAY",
+    "composite_score": 0.5459445762201811,
+    "density_gap_score": 0.715317793604385,
+    "equity_score": 0.4950726330389078,
+    "tree_health_score": 0.2603456173225068,
+    "priority_zone_score": 0.7872227440258878,
+    "priority_class": "High"
+  },
+  {
+    "name": "DOUGLASDALE/GLEN",
+    "composite_score": 0.5457919963788779,
+    "density_gap_score": 0.80837088402063,
+    "equity_score": 0.5939119643769619,
+    "tree_health_score": 0.227155303030303,
+    "priority_zone_score": 0.6592441813387501,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "CAPITOL HILL",
+    "composite_score": 0.5448205082102417,
+    "density_gap_score": 0.7015252420046599,
+    "equity_score": 0.5409153952843272,
+    "tree_health_score": 0.2175526024363233,
+    "priority_zone_score": 0.8006425853582532,
+    "priority_class": "High"
+  },
+  {
+    "name": "KINCORA",
+    "composite_score": 0.5447517931587119,
+    "density_gap_score": 0.8632175431060339,
+    "equity_score": 0.7159646689539382,
+    "tree_health_score": 0.2427840481565086,
+    "priority_zone_score": 0.6159909580990404,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "GLENDEER BUSINESS PARK",
+    "composite_score": 0.5438555239442485,
+    "density_gap_score": 0.9220065858543712,
+    "equity_score": 0.5599435481908654,
+    "tree_health_score": 0.1646666666666666,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "POINT MCKAY",
+    "composite_score": 0.5437600309646852,
+    "density_gap_score": 0.8206673991551355,
+    "equity_score": 0.547923206073436,
+    "tree_health_score": 0.2151020408163265,
+    "priority_zone_score": 0.5427400829078267,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "MORAINE",
+    "composite_score": 0.5436969257429646,
+    "density_gap_score": 0.9710445332241744,
+    "equity_score": 0.6322359296298999,
+    "tree_health_score": 0.0130612244897959,
+    "priority_zone_score": 0.6092697346374343,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "CHARLESWOOD",
+    "composite_score": 0.5407159291629249,
+    "density_gap_score": 0.5804410732118057,
+    "equity_score": 0.5520110957004161,
+    "tree_health_score": 0.228480146052031,
+    "priority_zone_score": 0.8191095337862125,
+    "priority_class": "High"
+  },
+  {
+    "name": "PARKHILL",
+    "composite_score": 0.5407129958957405,
+    "density_gap_score": 0.5973708601711089,
+    "equity_score": 0.871012482662968,
+    "tree_health_score": 0.1840441501103752,
+    "priority_zone_score": 0.6777371781831798,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "CHAPARRAL",
+    "composite_score": 0.540374755580586,
+    "density_gap_score": 0.8979811987885475,
+    "equity_score": 0.4950726330389078,
+    "tree_health_score": 0.2172323869610936,
+    "priority_zone_score": 0.6655120053194872,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "NOLAN HILL",
+    "composite_score": 0.5403605664234696,
+    "density_gap_score": 0.7472640075804561,
+    "equity_score": 0.6888094021461421,
+    "tree_health_score": 0.3088768361581921,
+    "priority_zone_score": 0.7242039521907335,
+    "priority_class": "High"
+  },
+  {
+    "name": "HAWKWOOD",
+    "composite_score": 0.5400852769120628,
+    "density_gap_score": 0.7981262756146855,
+    "equity_score": 0.5324962892668563,
+    "tree_health_score": 0.189034470312218,
+    "priority_zone_score": 0.743228385562039,
+    "priority_class": "High"
+  },
+  {
+    "name": "SPRINGBANK HILL",
+    "composite_score": 0.5400056868171038,
+    "density_gap_score": 0.9272923870126168,
+    "equity_score": 0.6014490108767063,
+    "tree_health_score": 0.2589621942179392,
+    "priority_zone_score": 0.4962164234708538,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "HASKAYNE",
+    "composite_score": 0.5397677175118388,
+    "density_gap_score": 0.995846873454073,
+    "equity_score": 0.919227680852617,
+    "tree_health_score": 0.0072463768115942,
+    "priority_zone_score": 0.6177035698135501,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "ACADIA",
+    "composite_score": 0.5393684363656982,
+    "density_gap_score": 0.6869729863221857,
+    "equity_score": 0.5453439423802223,
+    "tree_health_score": 0.1445991864082315,
+    "priority_zone_score": 0.8627820979560236,
+    "priority_class": "High"
+  },
+  {
+    "name": "09P",
+    "composite_score": 0.537284319967666,
+    "density_gap_score": 1.0,
+    "equity_score": 0.5090673980373958,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.932152578115402,
+    "priority_class": "High"
+  },
+  {
+    "name": "SOMERSET",
+    "composite_score": 0.5357527101828514,
+    "density_gap_score": 0.7722100567487789,
+    "equity_score": 0.4816409956931162,
+    "tree_health_score": 0.1974994135585268,
+    "priority_zone_score": 0.7603557642097498,
+    "priority_class": "High"
+  },
+  {
+    "name": "STARFIELD",
+    "composite_score": 0.534913583502295,
+    "density_gap_score": 0.9980618265010952,
+    "equity_score": 0.6056646470545295,
+    "tree_health_score": 0.2533333333333333,
+    "priority_zone_score": 0.8469990636756283,
+    "priority_class": "High"
+  },
+  {
+    "name": "VALLEY RIDGE",
+    "composite_score": 0.5348321982498878,
+    "density_gap_score": 0.8273500670768268,
+    "equity_score": 0.8934958756113585,
+    "tree_health_score": 0.2707530864197531,
+    "priority_zone_score": 0.4570980337536077,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "BOWNESS",
+    "composite_score": 0.5345656309281418,
+    "density_gap_score": 0.8042311121379132,
+    "equity_score": 0.5324476239141542,
+    "tree_health_score": 0.2384131530098117,
+    "priority_zone_score": 0.6597572683525982,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "FISH CREEK PARK",
+    "composite_score": 0.5344845078076397,
+    "density_gap_score": 0.9951938899423112,
+    "equity_score": 0.4417840718300606,
+    "tree_health_score": 0.2736356404136834,
+    "priority_zone_score": 0.5149211424549889,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "EDGEMONT",
+    "composite_score": 0.533763731178989,
+    "density_gap_score": 0.7865012258939839,
+    "equity_score": 0.5904080589824074,
+    "tree_health_score": 0.2024592739601422,
+    "priority_zone_score": 0.6233515924852094,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "COACH HILL",
+    "composite_score": 0.5335488506211878,
+    "density_gap_score": 0.761610591698614,
+    "equity_score": 0.4743411927877947,
+    "tree_health_score": 0.2325976696367374,
+    "priority_zone_score": 0.7984307986026864,
+    "priority_class": "High"
+  },
+  {
+    "name": "MAYFAIR",
+    "composite_score": 0.5328576922367764,
+    "density_gap_score": 0.4785464315289199,
+    "equity_score": 0.5028104241185487,
+    "tree_health_score": 0.2518002322880372,
+    "priority_zone_score": 0.8501523618672997,
+    "priority_class": "High"
+  },
+  {
+    "name": "ST. ANDREWS HEIGHTS",
+    "composite_score": 0.5312602762847299,
+    "density_gap_score": 0.7433710542623241,
+    "equity_score": 0.4780884249458597,
+    "tree_health_score": 0.2478052610914801,
+    "priority_zone_score": 0.6973958642921183,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "SOUTH FOOTHILLS",
+    "composite_score": 0.5296548101382228,
+    "density_gap_score": 0.9919741914018078,
+    "equity_score": 0.5434557266953791,
+    "tree_health_score": 0.2444989775051125,
+    "priority_zone_score": 0.9998442241835008,
+    "priority_class": "High"
+  },
+  {
+    "name": "GLACIER RIDGE",
+    "composite_score": 0.5271825610595144,
+    "density_gap_score": 0.9897599780794716,
+    "equity_score": 0.536710708810862,
+    "tree_health_score": 0.0024691358024691,
+    "priority_zone_score": 0.6040591905469287,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "SKYLINE EAST",
+    "composite_score": 0.5263411362031911,
+    "density_gap_score": 0.9954599934594968,
+    "equity_score": 0.4408594301287198,
+    "tree_health_score": 0.2171428571428571,
+    "priority_zone_score": 1.0,
+    "priority_class": "High"
+  },
+  {
+    "name": "RANCHLANDS",
+    "composite_score": 0.526181583332016,
+    "density_gap_score": 0.7974003382816005,
+    "equity_score": 0.4054310533615592,
+    "tree_health_score": 0.2111686390532544,
+    "priority_zone_score": 0.7460391058941255,
+    "priority_class": "High"
+  },
+  {
+    "name": "RIVERBEND",
+    "composite_score": 0.526062716809051,
+    "density_gap_score": 0.776178319568749,
+    "equity_score": 0.5156094118792126,
+    "tree_health_score": 0.237981356477017,
+    "priority_zone_score": 0.611337326945764,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "01C",
+    "composite_score": 0.525925229508193,
+    "density_gap_score": 1.0,
+    "equity_score": 0.9134973355719396,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.4982538542106656,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "12B",
+    "composite_score": 0.5249102971453258,
+    "density_gap_score": 0.9910966936183516,
+    "equity_score": 0.5374114898897729,
+    "tree_health_score": 0.2323390383048085,
+    "priority_zone_score": 0.989267614778542,
+    "priority_class": "High"
+  },
+  {
+    "name": "CURRIE BARRACKS",
+    "composite_score": 0.5245660106471841,
+    "density_gap_score": 0.8134888407377119,
+    "equity_score": 0.0,
+    "tree_health_score": 0.3188040712468194,
+    "priority_zone_score": 0.97646511448746,
+    "priority_class": "High"
+  },
+  {
+    "name": "BELVEDERE",
+    "composite_score": 0.5204281722651555,
+    "density_gap_score": 0.9949327002661768,
+    "equity_score": 0.4734652164391561,
+    "tree_health_score": 0.0,
+    "priority_zone_score": 0.911480613994526,
+    "priority_class": "High"
+  },
+  {
+    "name": "TUSCANY",
+    "composite_score": 0.5194337387953003,
+    "density_gap_score": 0.8289836332826326,
+    "equity_score": 0.5262865902620629,
+    "tree_health_score": 0.1801306795335745,
+    "priority_zone_score": 0.5951148644224172,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "EAGLE RIDGE",
+    "composite_score": 0.5186329474096768,
+    "density_gap_score": 0.7330706794729455,
+    "equity_score": 0.4318563398788232,
+    "tree_health_score": 0.3766375799883653,
+    "priority_zone_score": 0.5602000969246236,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "INGLEWOOD",
+    "composite_score": 0.5183606561881949,
+    "density_gap_score": 0.6650203893207866,
+    "equity_score": 0.4867800569384626,
+    "tree_health_score": 0.2782925298179535,
+    "priority_zone_score": 0.6035608978877589,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "ASPEN WOODS",
+    "composite_score": 0.5173728613754168,
+    "density_gap_score": 0.8830896231106373,
+    "equity_score": 0.5202812857386183,
+    "tree_health_score": 0.238262611090249,
+    "priority_zone_score": 0.4890459312117461,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "ABBEYDALE",
+    "composite_score": 0.517042928683414,
+    "density_gap_score": 0.8414208636862414,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2257581656932727,
+    "priority_zone_score": 0.9990916968725836,
+    "priority_class": "High"
+  },
+  {
+    "name": "PENBROOKE MEADOWS",
+    "composite_score": 0.5166505417523969,
+    "density_gap_score": 0.850902314218526,
+    "equity_score": 0.0,
+    "tree_health_score": 0.251579149836507,
+    "priority_zone_score": 0.9995110241064864,
+    "priority_class": "High"
+  },
+  {
+    "name": "PALLISER",
+    "composite_score": 0.515962213429565,
+    "density_gap_score": 0.8544450824334585,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2450081300813008,
+    "priority_zone_score": 0.9982689953479222,
+    "priority_class": "High"
+  },
+  {
+    "name": "KINGSLAND",
+    "composite_score": 0.515779802450956,
+    "density_gap_score": 0.906312450469991,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2220046620046619,
+    "priority_zone_score": 0.9994737994540096,
+    "priority_class": "High"
+  },
+  {
+    "name": "RUNDLE",
+    "composite_score": 0.5157752932118106,
+    "density_gap_score": 0.8422137524545651,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2572935072219885,
+    "priority_zone_score": 0.9968426767215082,
+    "priority_class": "High"
+  },
+  {
+    "name": "CLIFF BUNGALOW",
+    "composite_score": 0.514826226762203,
+    "density_gap_score": 0.6482513126959497,
+    "equity_score": 0.4054310533615592,
+    "tree_health_score": 0.2485714285714285,
+    "priority_zone_score": 0.7347299532143747,
+    "priority_class": "High"
+  },
+  {
+    "name": "HIGHFIELD",
+    "composite_score": 0.5126318180832817,
+    "density_gap_score": 0.978748783880198,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2717764471057884,
+    "priority_zone_score": 0.9768756188238822,
+    "priority_class": "High"
+  },
+  {
+    "name": "WALDEN",
+    "composite_score": 0.5116153664799107,
+    "density_gap_score": 0.7354905170396923,
+    "equity_score": 0.0,
+    "tree_health_score": 0.1958728448275861,
+    "priority_zone_score": 0.762584599341333,
+    "priority_class": "High"
+  },
+  {
+    "name": "STRATHCONA PARK",
+    "composite_score": 0.5114925139447045,
+    "density_gap_score": 0.7821901488394405,
+    "equity_score": 0.4698153149864953,
+    "tree_health_score": 0.2455658038282257,
+    "priority_zone_score": 0.5573086792431944,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "FOREST LAWN",
+    "composite_score": 0.5106928514604635,
+    "density_gap_score": 0.8467485881423183,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2283877349159248,
+    "priority_zone_score": 0.9985326974112262,
+    "priority_class": "High"
+  },
+  {
+    "name": "STARFIELD EAST",
+    "composite_score": 0.5106580244642711,
+    "density_gap_score": 1.0,
+    "equity_score": 0.5981458500620482,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.834347045583993,
+    "priority_class": "High"
+  },
+  {
+    "name": "02L",
+    "composite_score": 0.5089231957698949,
+    "density_gap_score": 1.0,
+    "equity_score": 0.3992992189210891,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.5883405518036604,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "GREENWOOD/GREENBRIAR",
+    "composite_score": 0.5055387061032116,
+    "density_gap_score": 0.9301981475873526,
+    "equity_score": 0.8471177944862155,
+    "tree_health_score": 0.060196905766526,
+    "priority_zone_score": 0.5705619347804838,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "UNIVERSITY DISTRICT",
+    "composite_score": 0.5053947883967537,
+    "density_gap_score": 0.9086436228035688,
+    "equity_score": 0.3368129060515366,
+    "tree_health_score": 0.0749195784803106,
+    "priority_zone_score": 0.721537294926778,
+    "priority_class": "High"
+  },
+  {
+    "name": "ERLTON",
+    "composite_score": 0.50296397154253,
+    "density_gap_score": 0.401566240029197,
+    "equity_score": 0.5483611942477553,
+    "tree_health_score": 0.2513325608342989,
+    "priority_zone_score": 0.7149566487421266,
+    "priority_class": "High"
+  },
+  {
+    "name": "BRIDGELAND/RIVERSIDE",
+    "composite_score": 0.5023413487202576,
+    "density_gap_score": 0.7652932339909603,
+    "equity_score": 0.0,
+    "tree_health_score": 0.4335864152175688,
+    "priority_zone_score": 0.7163600432682301,
+    "priority_class": "High"
+  },
+  {
+    "name": "DIAMOND COVE",
+    "composite_score": 0.5019710828364623,
+    "density_gap_score": 0.8729461388062011,
+    "equity_score": 0.4780953771391029,
+    "tree_health_score": 0.296975945017182,
+    "priority_zone_score": 0.4366748228306593,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "01H",
+    "composite_score": 0.5010595858112276,
+    "density_gap_score": 1.0,
+    "equity_score": 0.4535221549018176,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.5249109085870636,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "RUTLAND PARK",
+    "composite_score": 0.5009420597305745,
+    "density_gap_score": 0.7889668371648101,
+    "equity_score": 0.0,
+    "tree_health_score": 0.1932032520325203,
+    "priority_zone_score": 0.9969507067799216,
+    "priority_class": "High"
+  },
+  {
+    "name": "WILLOW PARK",
+    "composite_score": 0.49788188363159236,
+    "density_gap_score": 0.8846499240666306,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2072597228430934,
+    "priority_zone_score": 0.902892074563934,
+    "priority_class": "High"
+  },
+  {
+    "name": "LIVINGSTON",
+    "composite_score": 0.4975855859856414,
+    "density_gap_score": 0.8907451606544653,
+    "equity_score": 0.0,
+    "tree_health_score": 0.1493144475920679,
+    "priority_zone_score": 0.9054028884764084,
+    "priority_class": "High"
+  },
+  {
+    "name": "GLENDALE",
+    "composite_score": 0.4967423229401684,
+    "density_gap_score": 0.69823002799161,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2279168434450572,
+    "priority_zone_score": 0.9985006734639182,
+    "priority_class": "High"
+  },
+  {
+    "name": "12K",
+    "composite_score": 0.49588183014042614,
+    "density_gap_score": 1.0,
+    "equity_score": 0.5312066574202496,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.7574836209661592,
+    "priority_class": "High"
+  },
+  {
+    "name": "03W",
+    "composite_score": 0.4952360438772253,
+    "density_gap_score": 1.0,
+    "equity_score": 0.6071976056646471,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.6448915402913729,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "WILDWOOD",
+    "composite_score": 0.4951211863277696,
+    "density_gap_score": 0.8009637687322281,
+    "equity_score": 0.5396014307613695,
+    "tree_health_score": 0.2549095074455899,
+    "priority_zone_score": 0.4306178342648674,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "GARRISON WOODS",
+    "composite_score": 0.4932742810560239,
+    "density_gap_score": 0.6654875770646012,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2286895931670038,
+    "priority_zone_score": 0.9895773727485936,
+    "priority_class": "High"
+  },
+  {
+    "name": "NORTH GLENMORE PARK",
+    "composite_score": 0.49202568312693284,
+    "density_gap_score": 0.6550160535170623,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2313260073260073,
+    "priority_zone_score": 0.9961953246575818,
+    "priority_class": "High"
+  },
+  {
+    "name": "WESTGATE",
+    "composite_score": 0.4918183713278397,
+    "density_gap_score": 0.6793743348228102,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2162768122749334,
+    "priority_zone_score": 0.996507187817838,
+    "priority_class": "High"
+  },
+  {
+    "name": "BRITANNIA",
+    "composite_score": 0.4915579244808711,
+    "density_gap_score": 0.6802658858197155,
+    "equity_score": 0.3701000072998029,
+    "tree_health_score": 0.1997377049180328,
+    "priority_zone_score": 0.6798352665292422,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "VISTA HEIGHTS",
+    "composite_score": 0.4913161045270774,
+    "density_gap_score": 0.8360139172600431,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2808513302034428,
+    "priority_zone_score": 0.7748940930558721,
+    "priority_class": "High"
+  },
+  {
+    "name": "FAIRVIEW",
+    "composite_score": 0.49061555867619866,
+    "density_gap_score": 0.7283670430796425,
+    "equity_score": 0.0,
+    "tree_health_score": 0.1849071358748778,
+    "priority_zone_score": 0.9986258542137856,
+    "priority_class": "High"
+  },
+  {
+    "name": "SHAGANAPPI",
+    "composite_score": 0.489315064079033,
+    "density_gap_score": 0.6193328846563372,
+    "equity_score": 0.5573642844976519,
+    "tree_health_score": 0.2444651741293532,
+    "priority_zone_score": 0.4602645032215186,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "BANFF TRAIL",
+    "composite_score": 0.488003511417327,
+    "density_gap_score": 0.6234751533520114,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2292906666666666,
+    "priority_zone_score": 0.9961296502491056,
+    "priority_class": "High"
+  },
+  {
+    "name": "SHERWOOD",
+    "composite_score": 0.48763366376274186,
+    "density_gap_score": 0.9049264111846048,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2367128916281458,
+    "priority_zone_score": 0.7381161588006039,
+    "priority_class": "High"
+  },
+  {
+    "name": "DISCOVERY RIDGE",
+    "composite_score": 0.4875580879534752,
+    "density_gap_score": 0.8978156363919582,
+    "equity_score": 0.7072535708202544,
+    "tree_health_score": 0.2488931480594154,
+    "priority_zone_score": 0.4753648096621329,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "PATTERSON",
+    "composite_score": 0.48597252974012517,
+    "density_gap_score": 0.8943326809269306,
+    "equity_score": 0.4242645448572888,
+    "tree_health_score": 0.2351230062178967,
+    "priority_zone_score": 0.5518532525205467,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "BRAESIDE",
+    "composite_score": 0.4852560809016847,
+    "density_gap_score": 0.7959281557029556,
+    "equity_score": 0.0,
+    "tree_health_score": 0.1683807855161337,
+    "priority_zone_score": 0.939625596890096,
+    "priority_class": "High"
+  },
+  {
+    "name": "WINDSOR PARK",
+    "composite_score": 0.4822824435724228,
+    "density_gap_score": 0.8682211417580892,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2126103580118178,
+    "priority_zone_score": 0.7249419280784144,
+    "priority_class": "High"
+  },
+  {
+    "name": "PINE CREEK",
+    "composite_score": 0.47967922908579397,
+    "density_gap_score": 0.9534775423240428,
+    "equity_score": 0.614825899700708,
+    "tree_health_score": 0.0620412267471091,
+    "priority_zone_score": 0.597242222639751,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "KILLARNEY/GLENGARRY",
+    "composite_score": 0.47846754035016015,
+    "density_gap_score": 0.6199768758747789,
+    "equity_score": 0.0,
+    "tree_health_score": 0.1834917458729364,
+    "priority_zone_score": 0.996428545515061,
+    "priority_class": "High"
+  },
+  {
+    "name": "SPRUCE CLIFF",
+    "composite_score": 0.4763985420946404,
+    "density_gap_score": 0.7886579599816718,
+    "equity_score": 0.5483611942477553,
+    "tree_health_score": 0.2220746460746461,
+    "priority_zone_score": 0.5105109785525708,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "WOLF WILLOW",
+    "composite_score": 0.47632474578212813,
+    "density_gap_score": 0.9608809833586271,
+    "equity_score": 0.4417840718300606,
+    "tree_health_score": 0.0571219256933542,
+    "priority_zone_score": 0.5918111070843114,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "MISSION",
+    "composite_score": 0.47620570820209884,
+    "density_gap_score": 0.6888463741109762,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2194105263157894,
+    "priority_zone_score": 0.8791777228276041,
+    "priority_class": "High"
+  },
+  {
+    "name": "HOUNSFIELD HEIGHTS/BRIAR HILL",
+    "composite_score": 0.4716359664266151,
+    "density_gap_score": 0.6278557048158958,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2457880724174653,
+    "priority_zone_score": 0.857713116793493,
+    "priority_class": "High"
+  },
+  {
+    "name": "CITADEL",
+    "composite_score": 0.471431146750269,
+    "density_gap_score": 0.8195511688319272,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2289418177509183,
+    "priority_zone_score": 0.7266668812360365,
+    "priority_class": "High"
+  },
+  {
+    "name": "BAYVIEW",
+    "composite_score": 0.4707104528138337,
+    "density_gap_score": 0.7588736103457163,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2636477987421383,
+    "priority_zone_score": 0.8622209036871415,
+    "priority_class": "High"
+  },
+  {
+    "name": "CHRISTIE PARK",
+    "composite_score": 0.46993090202059673,
+    "density_gap_score": 0.7140922084665753,
+    "equity_score": 0.4252865172640338,
+    "tree_health_score": 0.2702994011976048,
+    "priority_zone_score": 0.4995611532494965,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "MONTGOMERY",
+    "composite_score": 0.4696751155495037,
+    "density_gap_score": 0.7437182805990026,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2490340514246004,
+    "priority_zone_score": 0.751826358968154,
+    "priority_class": "High"
+  },
+  {
+    "name": "CHINATOWN",
+    "composite_score": 0.46939642205365184,
+    "density_gap_score": 0.8017362367440412,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2427240143369176,
+    "priority_zone_score": 0.6963819397210519,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "SKYLINE WEST",
+    "composite_score": 0.46820239822573445,
+    "density_gap_score": 0.9651945131464288,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2499186991869918,
+    "priority_zone_score": 0.8641779464478488,
+    "priority_class": "High"
+  },
+  {
+    "name": "LEGACY",
+    "composite_score": 0.46580551586586505,
+    "density_gap_score": 0.8873193726765747,
+    "equity_score": 0.0,
+    "tree_health_score": 0.212412852637859,
+    "priority_zone_score": 0.5792686134618538,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "12L",
+    "composite_score": 0.463374290555739,
+    "density_gap_score": 1.0,
+    "equity_score": 0.0,
+    "tree_health_score": 0.3333333333333333,
+    "priority_zone_score": 0.8417162324084028,
+    "priority_class": "High"
+  },
+  {
+    "name": "RENFREW",
+    "composite_score": 0.4633118969468444,
+    "density_gap_score": 0.8075032685971208,
+    "equity_score": 0.0,
+    "tree_health_score": 0.1970070824765821,
+    "priority_zone_score": 0.7475833122698073,
+    "priority_class": "High"
+  },
+  {
+    "name": "ELBOYA",
+    "composite_score": 0.4590908200139143,
+    "density_gap_score": 0.6026321283604793,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2159739201303993,
+    "priority_zone_score": 0.8307769218370117,
+    "priority_class": "High"
+  },
+  {
+    "name": "GARRISON GREEN",
+    "composite_score": 0.45875837317638946,
+    "density_gap_score": 0.4699299357722609,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2033761467889908,
+    "priority_zone_score": 0.9703533377748452,
+    "priority_class": "High"
+  },
+  {
+    "name": "RIDEAU PARK",
+    "composite_score": 0.4524878815513471,
+    "density_gap_score": 0.5779712589787377,
+    "equity_score": 0.5626104095189429,
+    "tree_health_score": 0.0946604458268533,
+    "priority_zone_score": 0.4219628435836762,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "OGDEN",
+    "composite_score": 0.45099548669932354,
+    "density_gap_score": 0.819771488444358,
+    "equity_score": 0.0,
+    "tree_health_score": 0.1890857814336075,
+    "priority_zone_score": 0.6660297133885018,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "SUNNYSIDE",
+    "composite_score": 0.4487842628094424,
+    "density_gap_score": 0.6449557109504901,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2874231450185096,
+    "priority_zone_score": 0.6229141149556447,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "ALTADORE",
+    "composite_score": 0.4479989036082963,
+    "density_gap_score": 0.6293183514791667,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2428406569019086,
+    "priority_zone_score": 0.7065373724801354,
+    "priority_class": "High"
+  },
+  {
+    "name": "WEST SPRINGS",
+    "composite_score": 0.4421237072711197,
+    "density_gap_score": 0.8386013293670348,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2477870274020117,
+    "priority_zone_score": 0.5172055016093488,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "RICARDO RANCH",
+    "composite_score": 0.4328436945094202,
+    "density_gap_score": 0.9936688062803648,
+    "equity_score": 0.0,
+    "tree_health_score": 0.0132718894009216,
+    "priority_zone_score": 0.5921782294044112,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "MEDICINE HILL",
+    "composite_score": 0.4302148330177463,
+    "density_gap_score": 0.9636882437372988,
+    "equity_score": 0.7216585152200891,
+    "tree_health_score": 0.0336021505376344,
+    "priority_zone_score": 0.5091543373604007,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "BEL-AIRE",
+    "composite_score": 0.42309526384652685,
+    "density_gap_score": 0.8018455066612912,
+    "equity_score": 0.0,
+    "tree_health_score": 0.1021522309711286,
+    "priority_zone_score": 0.6582548081006172,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "COUGAR RIDGE",
+    "composite_score": 0.39347665803832443,
+    "density_gap_score": 0.8270464487901763,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2653942652329749,
+    "priority_zone_score": 0.4065878403370858,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "ELBOW PARK",
+    "composite_score": 0.3816489370493451,
+    "density_gap_score": 0.4901996226931608,
+    "equity_score": 0.0,
+    "tree_health_score": 0.138117556665386,
+    "priority_zone_score": 0.5014129153740643,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "EAU CLAIRE",
+    "composite_score": 0.37931217240769743,
+    "density_gap_score": 0.2540515160059227,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2149241044323011,
+    "priority_zone_score": 0.6393436118982293,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "QUEENS PARK VILLAGE",
+    "composite_score": 0.3496233444569421,
+    "density_gap_score": 0.0,
+    "equity_score": 0.0,
+    "tree_health_score": 0.2077145284621919,
+    "priority_zone_score": 0.5319015607055405,
+    "priority_class": "Medium"
+  },
+  {
+    "name": "ROXBORO",
+    "composite_score": 0.32419305264843823,
+    "density_gap_score": 0.3998215659943591,
+    "equity_score": 0.0,
+    "tree_health_score": 0.14953097028285,
+    "priority_zone_score": 0.3983624012574382,
+    "priority_class": "Low"
+  }
+]

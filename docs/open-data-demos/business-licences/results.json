@@ -1,0 +1,290 @@
+{
+  "source": "City of Calgary Open Data, Calgary Business Licenses (vdjc-pybd)",
+  "snapshot_date": "2026-12-25",
+  "active_licences": 23373,
+  "communities": 274,
+  "status_counts": {
+    "Renewal Licensed": 16128,
+    "Pending Renewal": 2836,
+    "Licensed": 2535,
+    "Renewal Invoiced": 1685,
+    "Move in Progress": 183,
+    "Close in Progress": 4,
+    "Renewal Notification Sent": 2
+  },
+  "share_current": 0.7984854319086125,
+  "share_in_renewal_window": 0.1935138835408377,
+  "overdue_in_renewal": 50,
+  "moving": 183,
+  "legacy_anniversary_licences": 1972,
+  "median_age_years_known_start": 4.561259411362081,
+  "median_age_years_all": 5.409993155373032,
+  "share_under_2_years": 0.25127283617849655,
+  "share_under_5_years": 0.4782869122491764,
+  "share_10_plus_years": 0.3185299276943482,
+  "active_by_start_year": {
+    "2001": 27,
+    "2002": 143,
+    "2003": 243,
+    "2004": 259,
+    "2005": 253,
+    "2006": 282,
+    "2007": 235,
+    "2008": 288,
+    "2009": 320,
+    "2010": 390,
+    "2011": 400,
+    "2012": 376,
+    "2013": 459,
+    "2014": 531,
+    "2015": 574,
+    "2016": 707,
+    "2017": 820,
+    "2018": 879,
+    "2019": 959,
+    "2020": 894,
+    "2021": 1189,
+    "2022": 1254,
+    "2023": 1827,
+    "2024": 2228,
+    "2025": 2578,
+    "2026": 3277
+  },
+  "renewals_due_by_month": {
+    "2026-12": {
+      "In renewal": 341,
+      "Not started": 2
+    },
+    "2027-01": {
+      "In renewal": 1107,
+      "Not started": 12
+    },
+    "2027-02": {
+      "In renewal": 1743,
+      "Not started": 14
+    },
+    "2027-03": {
+      "In renewal": 1279,
+      "Not started": 642
+    },
+    "2027-04": {
+      "In renewal": 0,
+      "Not started": 1847
+    },
+    "2027-05": {
+      "In renewal": 3,
+      "Not started": 1764
+    },
+    "2027-06": {
+      "In renewal": 0,
+      "Not started": 1854
+    },
+    "2027-07": {
+      "In renewal": 0,
+      "Not started": 2009
+    },
+    "2027-08": {
+      "In renewal": 0,
+      "Not started": 1826
+    },
+    "2027-09": {
+      "In renewal": 0,
+      "Not started": 1883
+    },
+    "2027-10": {
+      "In renewal": 0,
+      "Not started": 2017
+    },
+    "2027-11": {
+      "In renewal": 0,
+      "Not started": 1942
+    },
+    "2027-12": {
+      "In renewal": 0,
+      "Not started": 1317
+    }
+  },
+  "renewals_due_next_90_days": 4698,
+  "busiest_renewal_month": "2027-10",
+  "busiest_renewal_month_count": 2017,
+  "quietest_renewal_month": "2026-12",
+  "quietest_renewal_month_count": 343,
+  "distinct_licence_types": 97,
+  "share_with_multiple_types": 0.3925897402986352,
+  "types_compared": 37,
+  "top_types": {
+    "RETAIL DEALER - PREMISES": {
+      "licences": 7514,
+      "share_under_2_years": 0.2213202022890604,
+      "median_age_years": 5.916495550992471
+    },
+    "FOOD SERVICE - PREMISES (SEATING)": {
+      "licences": 3583,
+      "share_under_2_years": 0.24672062517443483,
+      "median_age_years": 5.363449691991787
+    },
+    "FOOD SERVICE - PREMISES": {
+      "licences": 2620,
+      "share_under_2_years": 0.2198473282442748,
+      "median_age_years": 5.864476386036961
+    },
+    "PERSONAL SERVICE": {
+      "licences": 2140,
+      "share_under_2_years": 0.35887850467289717,
+      "median_age_years": 3.216974674880219
+    },
+    "WHOLESALER": {
+      "licences": 2013,
+      "share_under_2_years": 0.17933432687531048,
+      "median_age_years": 7.783709787816564
+    },
+    "CONTRACTOR (NO PROVINCIAL LICENCE REQUIRED)": {
+      "licences": 1676,
+      "share_under_2_years": 0.4403341288782816,
+      "median_age_years": 2.510609171800137
+    },
+    "MANUFACTURER": {
+      "licences": 1636,
+      "share_under_2_years": 0.16625916870415647,
+      "median_age_years": 8.301163586584531
+    },
+    "ALCOHOL BEVERAGE SALES (RESTAURANT)": {
+      "licences": 1553,
+      "share_under_2_years": 0.2169993560849968,
+      "median_age_years": 5.8261464750171115
+    },
+    "MOTOR VEHICLE REPAIR AND SERVICE (1)": {
+      "licences": 1190,
+      "share_under_2_years": 0.1722689075630252,
+      "median_age_years": 8.229979466119097
+    },
+    "CONTRACTOR": {
+      "licences": 1058,
+      "share_under_2_years": 0.13988657844990549,
+      "median_age_years": 13.259411362080767
+    },
+    "FOOD SERVICE - PREMISES (NO SEATING)": {
+      "licences": 1052,
+      "share_under_2_years": 0.21197718631178708,
+      "median_age_years": 6.583162217659138
+    },
+    "OUTDOOR PATIO": {
+      "licences": 947,
+      "share_under_2_years": 0.1562829989440338,
+      "median_age_years": 7.578370978781656
+    },
+    "MASSAGE CENTRE (COMMERCIAL)": {
+      "licences": 941,
+      "share_under_2_years": 0.32199787460148777,
+      "median_age_years": 3.8740588637919235
+    },
+    "TOBACCO RETAILER": {
+      "licences": 905,
+      "share_under_2_years": 0.16353591160220995,
+      "median_age_years": 8.739219712525667
+    }
+  },
+  "communities_compared": 68,
+  "largest_communities": {
+    "BELTLINE": {
+      "licences": 1013,
+      "share_under_2_years": 0.2714708785784798
+    },
+    "DOWNTOWN COMMERCIAL CORE": {
+      "licences": 905,
+      "share_under_2_years": 0.30718232044198895
+    },
+    "FOOTHILLS": {
+      "licences": 902,
+      "share_under_2_years": 0.21175166297117518
+    },
+    "MANCHESTER INDUSTRIAL": {
+      "licences": 894,
+      "share_under_2_years": 0.23937360178970918
+    },
+    "EAST SHEPARD INDUSTRIAL": {
+      "licences": 613,
+      "share_under_2_years": 0.2169657422512235
+    },
+    "SOUTH AIRWAYS": {
+      "licences": 488,
+      "share_under_2_years": 0.24385245901639344
+    },
+    "HIGHFIELD": {
+      "licences": 482,
+      "share_under_2_years": 0.26141078838174275
+    },
+    "WESTWINDS": {
+      "licences": 436,
+      "share_under_2_years": 0.41743119266055045
+    }
+  },
+  "newest_communities": {
+    "STONEY 3": {
+      "licences": 310,
+      "share_under_2_years": 0.532258064516129
+    },
+    "WEST SPRINGS": {
+      "licences": 134,
+      "share_under_2_years": 0.4552238805970149
+    },
+    "SAGE HILL": {
+      "licences": 121,
+      "share_under_2_years": 0.4462809917355372
+    },
+    "WESTWINDS": {
+      "licences": 436,
+      "share_under_2_years": 0.41743119266055045
+    },
+    "SETON": {
+      "licences": 121,
+      "share_under_2_years": 0.39669421487603307
+    },
+    "SOUTH CALGARY": {
+      "licences": 200,
+      "share_under_2_years": 0.38
+    },
+    "SADDLE RIDGE": {
+      "licences": 125,
+      "share_under_2_years": 0.344
+    },
+    "WEST HILLHURST": {
+      "licences": 141,
+      "share_under_2_years": 0.3404255319148936
+    }
+  },
+  "most_established_communities": {
+    "EASTFIELD": {
+      "licences": 116,
+      "median_age_years": 9.826146475017111
+    },
+    "EAST FAIRVIEW INDUSTRIAL": {
+      "licences": 156,
+      "median_age_years": 9.757700205338809
+    },
+    "VALLEYFIELD": {
+      "licences": 100,
+      "median_age_years": 9.412731006160165
+    },
+    "ARBOUR LAKE": {
+      "licences": 207,
+      "median_age_years": 8.553045859000685
+    },
+    "ALYTH/BONNYBROOK": {
+      "licences": 244,
+      "median_age_years": 8.470910335386723
+    },
+    "LAKE BONAVISTA": {
+      "licences": 134,
+      "median_age_years": 8.394250513347021
+    },
+    "BANKVIEW": {
+      "licences": 102,
+      "median_age_years": 8.272416153319643
+    },
+    "MCKENZIE TOWNE": {
+      "licences": 134,
+      "median_age_years": 8.21492128678987
+    }
+  }
+}
