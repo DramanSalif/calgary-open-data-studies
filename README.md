@@ -28,8 +28,9 @@ python docs/open-data-demos/business-licences/build.py
 These use the cached inputs in the repository. The priority zones need larger downloads: see
 [their README](docs/logical-framework/README.md).
 
-**What is not reproducible here:** the tree study starts from exported factor scores. The notebook
-that made them is included, but the raw map layers it read are not.
+**What is not reproducible here:** most of the tree study starts from exported factor scores. The
+notebook that made them is included, but the raw map layers it read are not. Four of its factors were
+wrong and are corrected in the build: see the study's README.
 
 ## Licence
 

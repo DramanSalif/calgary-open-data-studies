@@ -30,7 +30,7 @@ for column, filename, label, color in CHARTS:
     ax.annotate(f"mean {mean:.3f}", (mean, 1), xycoords=("data", "axes fraction"),
                 xytext=(-6, -14), textcoords="offset points", ha="right")
     ax.set(xlim=(0, 1), xlabel=label, ylabel="Community districts",
-           title=f"{label.split(' (')[0]} across {len(df)} Calgary community districts")
+           title=f"{label.split(' (')[0]} across {df[column].count()} Calgary community districts")
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", alpha=0.3)
     ax.set_axisbelow(True)

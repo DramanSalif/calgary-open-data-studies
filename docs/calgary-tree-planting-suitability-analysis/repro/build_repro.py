@@ -21,6 +21,20 @@ NOTE: the exported composite_score.csv is the NOTEBOOK's original 7-factor compo
 in -- see WEIGHTS below and README.md ("Why canopy cover is in the composite"). The
 notebook value survives as composite_score_notebook_7factor in scores_combined.csv.
 
+EQUITY: the notebook's equity_score.csv is wrong. Its source file lists 38 communities
+twice, so the notebook's left join returned 351 rows for 313 communities, and assigning
+the result by position gave each community another one's score. equity_score is rebuilt
+here from inputs/calgary_equity_scores_by_community.csv -- see rebuild_equity().
+
+CANOPY AND LAND COVER: the notebook's canopy_cover_score.csv and
+land_cover_suitability_score.csv are wrong too. Its overlay function returned the mean size
+of the patches in a community instead of the area they cover. Both scores are rebuilt here
+from inputs/land_measures.csv -- see rebuild_land_scores() and measure_land.py.
+
+TREE HEALTH: the notebook's tree_health_score.csv counts stumps and unassessed trees, which the
+City records as 0%, as trees in the worst condition. It is rebuilt here from
+inputs/tree_condition.csv -- see rebuild_tree_health() and measure_trees.py.
+
 Dependencies: pandas, numpy, matplotlib  (NOT seaborn -- heatmap is done in pure matplotlib).
 The project venv (AnalyticsScout_V2-b_kKsggL) has all of these; just run:
     python build_repro.py
@@ -125,6 +139,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 # The score CSVs live in the repo (repro/inputs/) so the harness runs from a clean clone.
 DEFAULT_CSV_DIR = os.path.join(HERE, "inputs")
+EQUITY_SOURCE = "calgary_equity_scores_by_community.csv"
+LAND_SOURCE = "land_measures.csv"
+TREE_SOURCE = "tree_condition.csv"
+MIN_RATED_TREES = 30  # fewer than this says too little about a community: "no data"
 DEFAULT_DASH_SRC = os.path.join(REPO_ROOT, "media", "datasets")
 
 
@@ -171,6 +189,87 @@ def verify_legacy_composite(df: pd.DataFrame) -> None:
     print(f"  notebook's composite_score.csv vs its own 7-factor formula: max abs diff = {diff.max():.2e}  -> {'PASS' if ok else 'MISMATCH'}")
 
 
+def community_key(name: object) -> str:
+    return re.sub(r"[^A-Z0-9]", "", str(name).upper())
+
+
+def rebuild_equity(df: pd.DataFrame, csv_dir: str) -> pd.DataFrame:
+    """Replace the notebook's misaligned equity_score with one joined by community name.
+
+    Communities listed twice in the source get the mean of their values. Communities the
+    source does not cover stay NaN ("no data") and are scored on the other seven factors.
+    The notebook's column survives as equity_score_notebook_misaligned."""
+    src = pd.read_csv(os.path.join(csv_dir, EQUITY_SOURCE))
+    raw = src.groupby(src["CommunityName"].map(community_key))["AverageEquityScore"].mean()
+    keys = df["name"].map(community_key)
+    if keys.duplicated().any():
+        sys.exit("ERROR: two communities share the same normalized name")
+    unknown = sorted(set(raw.index) - set(keys))
+    if unknown:
+        sys.exit(f"ERROR: equity source names not found among the communities: {unknown}")
+
+    joined = df.assign(_key=keys).merge(
+        raw.rename("_equity_raw"), left_on="_key", right_index=True, how="left", validate="one_to_one"
+    )
+    if len(joined) != len(df) or not joined["name"].tolist() == df["name"].tolist():
+        sys.exit("ERROR: the equity join changed the number or order of communities")
+
+    df = df.rename(columns={"equity_score": "equity_score_notebook_misaligned"})
+    values = joined["_equity_raw"].to_numpy()
+    df["equity_score"] = (values - np.nanmin(values)) / (np.nanmax(values) - np.nanmin(values))
+    print(f"  equity rebuilt by name: {df['equity_score'].notna().sum()} communities with data, "
+          f"{df['equity_score'].isna().sum()} without")
+    return df
+
+
+def min_max(s: pd.Series) -> pd.Series:
+    return (s - s.min()) / (s.max() - s.min())
+
+
+def rebuild_land_scores(df: pd.DataFrame, csv_dir: str) -> pd.DataFrame:
+    """Replace the notebook's canopy and land-cover scores with ones based on area covered.
+
+    First replays the notebook's mistake (mean patch size / community area) and stops if that
+    does not give its scores, which shows the measures come from the same layers. The
+    notebook's columns survive as <score>_notebook_patch_size."""
+    land = pd.read_csv(os.path.join(csv_dir, LAND_SOURCE)).set_index("name")
+    if land.index.duplicated().any() or set(land.index) != set(df["name"]):
+        sys.exit(f"ERROR: {LAND_SOURCE} and the scores do not cover the same communities")
+    land = land.loc[df["name"]].set_axis(df.index)
+
+    df = df.copy()
+    for layer, col, invert in (("canopy", "canopy_cover_score", True), ("pervious", "land_cover_suitability_score", False)):
+        def score(share):
+            scaled = min_max(share.clip(0, 1))
+            return 1 - scaled if invert else scaled
+
+        gap = (score(land[f"{layer}_mean_patch_m2"] / land["area_m2"]) - df[col]).abs().max()
+        if gap > 0.005:
+            sys.exit(f"ERROR: {LAND_SOURCE} does not reproduce the notebook's {col} (off by {gap:.4f})")
+        df[f"{col}_notebook_patch_size"] = df[col]
+        df[f"{layer}_share"] = land[f"{layer}_m2"] / land["area_m2"]
+        df[col] = score(df[f"{layer}_share"])
+        print(f"  {col} rebuilt from area covered (notebook's version replayed to within {gap:.4f})")
+    return df
+
+
+def rebuild_tree_health(df: pd.DataFrame, csv_dir: str) -> pd.DataFrame:
+    """Replace the notebook's tree_health_score with one based on assessed, living trees.
+
+    Lower mean condition scores higher. Communities with fewer than MIN_RATED_TREES stay NaN
+    ("no data"). The notebook's column survives as tree_health_score_notebook."""
+    trees = pd.read_csv(os.path.join(csv_dir, TREE_SOURCE)).set_index("name")
+    if trees.index.duplicated().any() or set(trees.index) != set(df["name"]):
+        sys.exit(f"ERROR: {TREE_SOURCE} and the scores do not cover the same communities")
+    trees = trees.loc[df["name"]].set_axis(df.index)
+    condition = trees["mean_condition_pct"].where(trees["rated_trees"] >= MIN_RATED_TREES)
+    df = df.rename(columns={"tree_health_score": "tree_health_score_notebook"})
+    df["rated_trees"] = trees["rated_trees"]
+    df["tree_health_score"] = 1 - min_max(condition)
+    print(f"  tree health rebuilt: {condition.notna().sum()} communities with data, {condition.isna().sum()} without")
+    return df
+
+
 def compute_official_composite(df: pd.DataFrame) -> pd.DataFrame:
     """The composite this harness reports everywhere downstream: 8 factors, canopy_cover
     folded in per WEIGHTS. Overwrites/creates df['composite_score']."""
@@ -194,8 +293,12 @@ def normalized_weights(weights: dict) -> dict:
 
 
 def weighted_composite(df: pd.DataFrame, wn: dict, factor_to_col: dict | None = None) -> pd.Series:
+    """Weighted mean of the factors. Where a factor is NaN (no data), its weight is
+    shared among the others in proportion, so a gap is neither low nor high need."""
     factor_to_col = FACTOR_TO_COL if factor_to_col is None else factor_to_col
-    out = sum(df[factor_to_col[k]] * wn.get(k, 0.0) for k in factor_to_col)
+    values = pd.DataFrame({k: df[col] for k, col in factor_to_col.items()})
+    weights = pd.Series({k: wn.get(k, 0.0) for k in factor_to_col})
+    out = (values.fillna(0.0) * weights).sum(axis=1) / (values.notna() * weights).sum(axis=1)
     return out.clip(0, 1)
 
 
@@ -373,13 +476,18 @@ def rebuild_dashboard(src_path: str, out_path: str, records: list[dict], df: pd.
     print(f"  wrote {os.path.basename(out_path)} ({len(records)} communities)")
 
 
+def json_records(df: pd.DataFrame) -> list[dict]:
+    """Rows as dicts with None for missing values (NaN is not valid JSON)."""
+    return df.astype(object).where(df.notna(), None).to_dict("records")
+
+
 def build_dashboards(df: pd.DataFrame, dash_src: str, out_dir: str) -> None:
     full = df.sort_values("composite_score", ascending=False)
 
-    base = full[DASHBOARD_BASE_COLS].to_dict("records")
-    with_class = full[DASHBOARD_BASE_COLS + ["priority_class"]].to_dict("records")
+    base = json_records(full[DASHBOARD_BASE_COLS])
+    with_class = json_records(full[DASHBOARD_BASE_COLS + ["priority_class"]])
     priority_subset = (
-        full[full["composite_score"] >= PRIORITY_DASHBOARD_MIN_COMPOSITE][DASHBOARD_BASE_COLS].to_dict("records")
+        json_records(full[full["composite_score"] >= PRIORITY_DASHBOARD_MIN_COMPOSITE][DASHBOARD_BASE_COLS])
     )
 
     jobs = [
@@ -411,6 +519,9 @@ def main() -> None:
 
     print("Sanity check...")
     verify_legacy_composite(df)
+    df = rebuild_equity(df, args.csv_dir)
+    df = rebuild_land_scores(df, args.csv_dir)
+    df = rebuild_tree_health(df, args.csv_dir)
     df = compute_official_composite(df)
     df = add_priority_class(df)
     print(f"  priority_class counts: {df['priority_class'].value_counts().to_dict()}\n")
@@ -432,7 +543,7 @@ def main() -> None:
     dash_json = os.path.join(args.out_dir, "scores_for_dashboard.json")
     with open(dash_json, "w", encoding="utf-8") as f:
         json.dump(
-            df.sort_values("composite_score", ascending=False)[DASHBOARD_BASE_COLS + ["priority_class"]].to_dict("records"),
+            json_records(df.sort_values("composite_score", ascending=False)[DASHBOARD_BASE_COLS + ["priority_class"]]),
             f,
             indent=2,
         )

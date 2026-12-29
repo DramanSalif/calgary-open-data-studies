@@ -15,7 +15,58 @@ pipeline has no RNG, so a second run is byte-identical to the first.
 
 Outputs land next to this README (override with `--out-dir`).
 
-**Map-shaped artifacts still cannot be rebuilt** — see Limitations below.
+`build_maps.py`, run after it, redraws the web map, the equity map and the figure thumbnails.
+
+## Equity correction (2026-12-28)
+
+`equity_score.csv`, as exported by the notebook, is wrong and is kept only for the record. Its
+source file lists 38 communities twice (299 rows, 261 communities). The notebook's left join
+therefore returned 351 rows for 313 communities, and it assigned the result back by position, so
+most communities received another one's score. Replaying that step reproduces all 313 exported values.
+
+`build_repro.py` now rebuilds the column from `inputs/calgary_equity_scores_by_community.csv`:
+
+- it joins on the community name, averages duplicates and stops if the number of communities changes;
+- the 52 communities the file does not cover keep "no data", and their equity weight is shared among
+  the other seven factors in proportion;
+- the old column survives as `equity_score_notebook_misaligned` in `scores_combined.csv`.
+
+As an outside check, the corrected scores correlate
+-0.83 with the City's [Calgary Equity Index](https://data.calgary.ca/d/xeek-u7v8) total score (higher
+there = better off) over the 154 communities that match by name; the old ones -0.07 over 183.
+
+## Canopy and land-cover correction (2026-12-28)
+
+`canopy_cover_score.csv` and `land_cover_suitability_score.csv`, as exported, are wrong and are kept
+only for the record. The notebook's `area_weighted_overlay(..., value_col=None)` was meant to return
+the area covered in each community, but it returns the area-weighted mean size of the patches there.
+
+`build_repro.py` rebuilds both from `inputs/land_measures.csv`, using the share of each community that
+is covered. On every run it first replays the mistake and stops if that does not give the notebook's
+scores (it does, to within 0.0027 and 0.0007). The old columns survive as `*_notebook_patch_size`.
+
+`land_measures.csv` comes from `measure_land.py`, run on Tree Canopy 2022
+([mn2n-4z98](https://data.calgary.ca/d/mn2n-4z98), 2.7 GB) and Citywide Land Cover
+([as2i-6z3n](https://data.calgary.ca/d/as2i-6z3n), 512 MB for the pervious classes). The layers are too
+large to commit.
+
+## Tree-health correction (2026-12-28)
+
+`tree_health_score.csv`, as exported, is kept only for the record. The City's inventory
+([tfs4-3wwa](https://data.calgary.ca/d/tfs4-3wwa)) rates many stumps, and about 12,000 trees with no trunk
+size, at 0%. The exported score rose where these were common, and communities without City trees got a
+default of `0.3333`. The committed notebook does not contain the exact code that produced it.
+
+`build_repro.py` rebuilds it from `inputs/tree_condition.csv` (made by `measure_trees.py`): the average
+condition of living, assessed trees, inverted. Communities with fewer than 30 such trees (57) get "no
+data". The old column survives as `tree_health_score_notebook`. Leaving out every 0% tree, or using a
+minimum of 1 or 10 trees, gives the same top 12. **How "no data" is handled matters more:** with the average
+score instead, the first four are SADDLE RIDGE INDUSTRIAL, 09O, STONEGATE LANDING and TWINHILLS.
+
+Together, the four corrections moved communities by a mean of 64 ranks (max 280).
+
+`final_community_rankings.csv` is the notebook's own table and still carries all four wrong columns.
+`test_build_repro.py` covers the joins, the area-based scores, tree health and the missing-data rule.
 
 ## Provenance
 
@@ -81,39 +132,23 @@ every other weight is unchanged:
 This is a defensible split, not the only one — see `WEIGHTS` at the top of `build_repro.py` to
 try another.
 
-**What actually changed.** Mean composite moves from 0.5555 (7-factor) to **0.5683** (0.3242–
-0.7512), and the ranking is 96.6% Spearman-consistent with the 7-factor version (mean rank shift
-15 places, out of 313). But that average hides where the real movement is: `canopy_cover_score`
-sits at an artificial-looking ~0.99 ceiling for the large majority of communities (see
-[Data-quality caveats](#data-quality-caveats-in-the-current-export)) — 298 of 313 score above
-0.9 — so for those it changes almost nothing. For the **15 communities below that ceiling**,
-folding canopy in is not cosmetic:
+**What it changes.** Mean composite moves from 0.6678 (7-factor) to **0.6597** (0.4507-0.8989), and
+the ranking is 96.8% Spearman-consistent with the 7-factor version (mean rank shift 14 places). Leafy
+communities drop the most:
 
-| Community | `canopy_cover_score` | Old rank (7-factor) | New rank (8-factor) |
-|---|---:|---:|---:|
-| 01C | 0.000 | 46 | 238 |
-| 06B | 0.026 | 13 | 114 |
-| OSPREY HILL | 0.492 | 3 | 16 |
-| 01H | 0.500 | 168 | 263 |
-| MEDICINE HILL | 0.111 | 229 | 307 |
-| SCARBORO | 0.990 | 163 | 85 |
+| Community | Tree cover | `canopy_cover_score` | 7-factor rank | 8-factor rank |
+|---|---:|---:|---:|---:|
+| 06B | 44.4% | 0.000 | 106 | 287 |
+| OSPREY HILL | 29.4% | 0.339 | 97 | 224 |
+| 01C | 18.9% | 0.574 | 116 | 194 |
 
-OSPREY HILL is the case in point for this case study specifically: it was #3 under the old
-formula on the strength of a maximal density gap, tree health and priority zone — but it
-actually carries meaningfully more existing canopy than its peers (`canopy_cover_score` 0.492
-against a ~0.99 median), and the 8-factor composite demotes it to #16, out of the critical-need
-set. SETON (canopy_cover_score 1.000) takes its place in the top ten instead.
-
-**Correlation with the composite** moves from `-0.003` (excluded) to `0.181` (included) — modest,
-consistent with a factor that is genuinely informative for a small subset of communities and
-uninformative for the rest.
+**Correlation with the composite** is `0.530` for the 7-factor version and `0.665` with canopy
+weighted in.
 
 ## Limitations of this harness
 
-1. **Maps need geometry.** `composite_score_map.html` (notebook cell 21, folium),
-   `equity_score_choropleth_*.png` and `calgary_combined_maps.gif` require
-   `community_boundaries.geojson` reprojected to EPSG:32611 and joined on `name`. Not derivable
-   from the score CSVs. The choropleth PNG and the GIF have no generator saved anywhere in the repo.
+1. **The equity file is a derived table.** It holds an average score per community; the steps that
+   produced it from the City's index are not recorded.
 2. **The upstream geospatial pipeline is not reproducible from this repo.** `build_repro.py`
    starts from the notebook's *exported scores*. Rebuilding those scores from raw data needs the
    notebook plus source layers that are not committed (see below).
@@ -132,13 +167,8 @@ uninformative for the rest.
 
 These are properties of the data, not of the harness, and they qualify how the scores read:
 
-- **`canopy_cover_score` sits at an artificial-looking ceiling for most communities.** Mean
-  0.973, median 0.9988, 25th percentile 0.9939 — 298 of 313 communities (95%) score above 0.9.
-  Only 15 communities fall meaningfully below it (see table above), and those are exactly the
-  ones the composite re-ranks once canopy is weighted in. Likely an artifact of the inversion +
-  min-max step compressing most of the distribution against its ceiling.
-- **`tree_health_score` retains a fallback cluster.** 47 of 313 communities (15%) sit at exactly
-  `0.3333`, including six of the current top 10. Median 0.247; only 3 communities reach 1.0.
+- **`land_cover_suitability_score` counts all pervious land**, including farmland, airport grass and
+  water.
 - **`moisture_score` is a 4-value zoning heuristic** (0.2 / 0.4 / 0.6 / 0.9), and
   `priority_zone_score` is an area-weighted category assignment (High 1.0 / Medium 0.6 / Low 0.3).
   Neither is a min-max normalization of a measured surface.
@@ -152,13 +182,14 @@ These are properties of the data, not of the harness, and they qualify how the s
 | `equity_rank_sensitivity.png` | ✅ | notebook cell 16 |
 | `equity_score_sensitivity.png` | ✅ | notebook cell 17 |
 | `all_scores_correlation_heatmap.png` | ✅ | full 9×9 now that `canopy_cover_score.csv` ships |
-| `calgary_planting_priority_dashboard.html` | ✅ | shell from `media/datasets/`; inline `rawData` + `corrData` regenerated (11 rows; `corrData` is 6×6, canopy included) |
+| `calgary_planting_priority_dashboard.html` | ✅ | shell from `media/datasets/`; inline `rawData` + `corrData` regenerated (88 rows; `corrData` is 6×6, canopy included) |
 | `calgary_tree_dashboard.html` | ✅ | needs `priority_class`, derived from `priority_zone_score` |
 | `calgary_tree_suitability_dashboard.html` | ✅ | as above |
 | `Stakeholder_Executive_Summary.html` | ✅ | shell reused; inline `raw` regenerated |
-| `equity_score_choropleth_1.png` | ❌ | needs community polygon geometry |
-| `composite_score_map.html` | ❌ | folium choropleth — needs geometry |
-| `calgary_combined_maps.gif` | ❌ | needs rendered map frames / geometry |
+| `equity_score_choropleth_1.png` | ✅ | `build_maps.py`; boundaries in `inputs/community_districts.geojson` |
+| `composite_score_map.html` | ✅ | `build_maps.py`; same colours as the notebook's folium map |
+| Figure thumbnails | ✅ | `build_maps.py`: `critical_need_communities.png`, `full_ranked_suitability_summary.png`, `priority_class_breakdown_dashboard.png` |
+| `calgary_combined_maps.gif` | ❌ | moisture and priority-zone maps; no generator saved. Not affected by the equity correction |
 
 ## Files produced
 
@@ -179,4 +210,4 @@ Nothing under `media/datasets/` or `inputs/` is modified.
   `composite_score.csv` against its own formula
 - `WEIGHT_VARIATIONS` — sensitivity sweep points `[0.05 … 0.30]`
 - `PRIORITY_HIGH_MIN` / `PRIORITY_MEDIUM_MIN` — `priority_class` cutoffs on `priority_zone_score`
-- `PRIORITY_DASHBOARD_MIN_COMPOSITE` — composite cutoff for the priority dashboard (11 rows)
+- `PRIORITY_DASHBOARD_MIN_COMPOSITE` — composite cutoff for the priority dashboard (88 rows)
