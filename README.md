@@ -23,6 +23,7 @@ python docs/calgary-tree-planting-suitability-analysis/repro/build_repro.py
 python docs/open-data-demos/transit-ridership/build.py
 python docs/open-data-demos/311-channels/build.py
 python docs/open-data-demos/business-licences/build.py
+python docs/open-data-demos/transit-ridership/pass_mix.py   # the mix of transit passes, 2014 to 2024
 ```
 
 These use the cached inputs in the repository. The priority zones need larger downloads: see
