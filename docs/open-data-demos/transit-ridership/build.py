@@ -10,8 +10,12 @@ Outputs: results.json and the charts, next to this script: figures/ in English
     python build.py --refresh  # downloads the dataset again
 
 The question: how much transit demand to plan for, month by month, in the next
-18 months. Three forecasting methods are scored on a 12-month hold-out
-(Jul 2024 - Jun 2025) and the best one projects Jul 2025 - Dec 2026.
+18 months. Three forecasting methods are scored on 12-month forecasts from seven start
+dates (after December 2023 to after June 2024), and the best one projects Jul 2025 - Dec 2026.
+
+CORRECTED 2026-12-28. The first version chose and scored the methods on one start date, measured
+the season against each calendar year's average (so the recovery inside 2023 and 2024 looked like
+an autumn peak), and read the fare mix as a move away from passes. See seasonal_ratio() and PASSES.
 """
 from __future__ import annotations
 
@@ -39,8 +43,13 @@ PRODUCTS = {
     "Day passes": ["adult_day_pass_ridership", "youth_day_pass_ridership"],
     "Ticket books": ["adult_book_of_tickets_ridership", "youth_book_of_tickets_ridership"],
 }
-TRAIN_END = "2024-06"
-TEST = ("2024-07", "2025-06")
+# Low-income products are passes too, so regular monthly passes alone do not show whether riders left passes.
+PASSES = ["Monthly passes (adult & youth)", "Low-income passes", "U-Pass (post-secondary)", "Senior passes"]
+PAY_PER_RIDE = ["Cash & single tickets", "Ticket books"]
+ORIGINS = ("2023-12", "2024-06")            # last month known to each test forecast
+PRE = ("2010-01", "2019-08")                # later months' moving averages would include March 2020
+POST = ("2023-01", "2024-12")
+BAND = (10, 90)                             # percentiles of the test errors shown around the forecast
 
 # Chart text, per language. The figures quoted come from results.json.
 TEXT = {
@@ -56,14 +65,14 @@ TEXT = {
         "pre": "2010 to 2019",
         "post": "2023 and 2024",
         "f3_title": "The seasonal shape of demand",
-        "f3_sub": "Monthly ridership relative to its year's monthly average (1.00 = an average month)",
+        "f3_sub": "Monthly ridership relative to the 12-month average around it (1.00 = an average month)",
         "actual": "Actual",
-        "holdout": "Hold-out forecast (error {err})",
+        "holdout": "Test forecast made in June 2024",
         "forecast": "Forecast",
         "f4_title": "Ridership forecast to December 2026",
-        "f4_sub": "{method} method; the band is the range of the hold-out year's monthly errors",
+        "f4_sub": "{method} method; the band holds the middle 80% of monthly errors from seven test forecasts",
         "f5_title": "Who rides, by fare product",
-        "f5_sub": "Share of fare-product ridership, 2019 and 2024",
+        "f5_sub": "Share of fare-product ridership. All passes together: {p19} in 2019, {p24} in 2024",
         "f5_left": 0.24,
         "methods": {},
     },
@@ -79,14 +88,14 @@ TEXT = {
         "pre": "De 2010 à 2019",
         "post": "2023 et 2024",
         "f3_title": "La forme saisonnière de la demande",
-        "f3_sub": "Achalandage mensuel par rapport à la moyenne mensuelle de son année (1,00 = un mois moyen)",
+        "f3_sub": "Achalandage mensuel par rapport à la moyenne des 12 mois qui l'entourent (1,00 = un mois moyen)",
         "actual": "Réel",
-        "holdout": "Prévision sur l'année mise de côté (erreur de {err})",
+        "holdout": "Prévision d'essai faite en juin 2024",
         "forecast": "Prévision",
         "f4_title": "Prévision de l'achalandage jusqu'en décembre 2026",
-        "f4_sub": "Méthode {method}; la bande couvre l'écart des erreurs mensuelles de l'année mise de côté",
+        "f4_sub": "Méthode {method}; la bande couvre 80 % des erreurs mensuelles de sept prévisions d'essai",
         "f5_title": "Qui prend le transport en commun, selon le titre de transport",
-        "f5_sub": "Part de l'achalandage par titre de transport, 2019 et 2024",
+        "f5_sub": "Part de l'achalandage par titre. Tous les laissez-passer réunis : {p19} en 2019, {p24} en 2024",
         "f5_left": 0.33,
         "methods": {"Seasonal naive": "naïve saisonnière", "Level × season": "niveau × saison",
                     "Trend × season": "tendance × saison"},
@@ -111,11 +120,26 @@ def load(refresh: bool) -> pd.DataFrame:
     return df
 
 
-def seasonal_index(s: pd.Series, years) -> pd.Series:
-    """Each calendar month's ridership relative to its year's monthly mean, averaged over years."""
-    sub = s[s.index.year.isin(years)]
-    rel = sub / sub.groupby(sub.index.year).transform("mean")
-    return rel.groupby(rel.index.month).mean()
+def seasonal_ratio(s: pd.Series) -> pd.Series:
+    """Each month relative to the centred 12-month average around it.
+
+    A calendar year's average would mix in the recovery: autumn 2023 was high partly because
+    ridership was still climbing. The first and last six months have no value."""
+    weights = np.r_[0.5, np.ones(11), 0.5] / 12
+    return (s / s.rolling(13, center=True).apply(lambda v: float(v @ weights), raw=True)).dropna()
+
+
+def profile(ratio: pd.Series) -> pd.Series:
+    """Average ratio per calendar month, scaled so the 12 months average 1."""
+    p = ratio.groupby(ratio.index.month).mean()
+    return p / p.mean()
+
+
+def profiles_known_at(s: pd.Series, origin: pd.Period) -> dict:
+    """The seasonal profiles a forecaster could have had at ``origin``."""
+    ratio = seasonal_ratio(s[s.index <= origin])
+    pre, recent = profile(ratio[PRE[0]:PRE[1]]), profile(ratio.iloc[-12:])
+    return {"pre-pandemic": pre, "latest year": recent, "blend": (pre + recent) / 2}
 
 
 def forecasts(s: pd.Series, origin: pd.Period, horizon: int, idx: pd.Series) -> dict:
@@ -204,7 +228,7 @@ def draw(lang, r, s, base, trough, recovery, pre, post, bt, fwd, lo, hi, mix, be
     hist = s[s.index >= pd.Period("2022-01", "M")]
     ax.plot(hist.index.to_timestamp(), hist.values, color=c.SERIES[0], label=T["actual"])
     ax.plot(bt.index.to_timestamp(), bt.values, color=c.SERIES[1], ls=(0, (2, 2)),
-            label=T["holdout"].format(err=c.pct(r["best"]["mape_pct"] / 100, 1, lang)))
+            label=T["holdout"])
     joined = pd.concat([s.iloc[-1:], fwd])  # start the forecast line at the last actual month
     ax.plot(joined.index.to_timestamp(), joined.values, color=c.SERIES[1], label=T["forecast"])
     fx = fwd.index.to_timestamp()
@@ -232,7 +256,8 @@ def draw(lang, r, s, base, trough, recovery, pre, post, bt, fwd, lo, hi, mix, be
     ax.grid(axis="x", visible=True)
     ax.xaxis.set_major_formatter(c.pct_axis(lang))
     ax.legend(loc="lower right")
-    c.heading(fig, T["f5_title"], T["f5_sub"])
+    p19, p24 = (c.pct(r["passes_share"][y], 0, lang) for y in ("2019", "2024"))
+    c.heading(fig, T["f5_title"], T["f5_sub"].format(p19=p19, p24=p24))
     fig.subplots_adjust(left=T["f5_left"], right=0.97, top=0.84, bottom=0.12)
     c.source_note(fig, src)
     c.save(fig, fig_dir, "05_fare_mix")
@@ -274,15 +299,22 @@ def main() -> None:
     h1 = lambda y: s[(s.index.year == y) & (s.index.month <= 6)].sum()  # noqa: E731
     r["h1_2025_vs_h1_2024"] = float(h1(2025) / h1(2024))
     r["h1_2025_vs_h1_2019"] = float(h1(2025) / h1(2019))
+    # The first half of 2025, without February and March, and the latest 12 months.
+    rest = lambda y: s[(s.index.year == y) & s.index.month.isin([1, 4, 5, 6])].sum()  # noqa: E731
+    r["h1_without_feb_mar_2025_vs_2024"] = float(rest(2025) / rest(2024))
+    r["latest_12_months"] = float(s.iloc[-12:].sum())
+    r["latest_12_months_vs_previous"] = float(s.iloc[-12:].sum() / s.iloc[-24:-12].sum())
+    r["change_on_year_2025"] = {str(p): float(s[p] / s[p - 12] - 1) for p in s.index if p.year == 2025}
     r["recovery_by_month"] = {str(p): float(v) for p, v in recovery.items()}
 
     # Seasonality: before the pandemic versus after the recovery.
-    pre = seasonal_index(s, range(2010, 2020))
-    post = seasonal_index(s, [2023, 2024])
+    ratio = seasonal_ratio(s)
+    pre, post = profile(ratio[PRE[0]:PRE[1]]), profile(ratio[POST[0]:POST[1]])
     r["seasonal_index_2010_2019"] = {MONTHS[m - 1]: float(v) for m, v in pre.items()}
     r["seasonal_index_2023_2024"] = {MONTHS[m - 1]: float(v) for m, v in post.items()}
-    r["seasonal_peak_trough_ratio_pre"] = float(pre.max() / pre.min())
-    r["seasonal_peak_trough_ratio_post"] = float(post.max() / post.min())
+    by_month = ratio[PRE[0]:PRE[1]].groupby(ratio[PRE[0]:PRE[1]].index.month)
+    r["seasonal_range_2010_2019"] = {MONTHS[m - 1]: [float(v.min()), float(v.max())] for m, v in by_month}
+    r["seasonal_ratio_since_2023"] = {str(p): float(v) for p, v in ratio[POST[0]:].items()}
 
     # Mode split and fare-product mix (boardings / product ridership are separate measures).
     b = df[["ctrain_boarding_passengers", "bus_boarding_passengers"]].astype(float).dropna()
@@ -295,32 +327,35 @@ def main() -> None:
         tot = {k: float(row[cols].astype(float).sum().sum()) for k, cols in PRODUCTS.items()}
         denom = sum(tot.values())
         mix[y] = {k: v / denom for k, v in tot.items()}
+    r["passes_share"] = {str(y): sum(v[k] for k in PASSES) for y, v in mix.items()}
+    r["pay_per_ride_share"] = {str(y): sum(v[k] for k in PAY_PER_RIDE) for y, v in mix.items()}
     r["fare_mix_share"] = {str(y): v for y, v in mix.items()}
 
-    # Backtest on the hold-out year, using the seasonal index the method could know at the
-    # time (pre-pandemic profile; the 2023 shape is too short a record to rely on alone).
-    origin = pd.Period(TRAIN_END, "M")
-    test = s[(s.index >= pd.Period(TEST[0], "M")) & (s.index <= pd.Period(TEST[1], "M"))]
-    idx_known = seasonal_index(s, [2023])
-    blend = (pre + idx_known) / 2
-    back = {}
-    for label, ix in (("pre-pandemic", pre), ("2023 only", idx_known), ("blend", blend)):
-        fc = forecasts(s, origin, len(test), ix)
-        back[label] = {k: mape(test, v[test.index]) for k, v in fc.items()}
-    r["backtest_mape_pct"] = back
-    best_profile, best_method = min(((p, m) for p in back for m in back[p]), key=lambda pm: back[pm[0]][pm[1]])
-    r["best"] = {"profile": best_profile, "method": best_method, "mape_pct": back[best_profile][best_method]}
-    profiles = {"pre-pandemic": pre, "2023 only": idx_known, "blend": blend}
-    bt = forecasts(s, origin, len(test), profiles[best_profile])[best_method][test.index]
-    err = (test - bt) / bt
-    r["backtest_monthly_error_pct"] = {str(p): float(v * 100) for p, v in err.items()}
+    # Test: 12-month forecasts from each origin, using only what was known at the time.
+    scores, errors = [], []
+    for origin in pd.period_range(*ORIGINS, freq="M"):
+        test = s[origin + 1:origin + 12]
+        for label, ix in profiles_known_at(s, origin).items():
+            for method, fc in forecasts(s, origin, 12, ix).items():
+                scores.append({"origin": str(origin), "profile": label, "method": method, "mape": mape(test, fc)})
+                errors += [{"profile": label, "method": method, "error": float(e)} for e in (test - fc) / fc]
+    scores, errors = pd.DataFrame(scores), pd.DataFrame(errors)
+    mean = scores.groupby(["profile", "method"])["mape"].mean()
+    r["test_origins"] = sorted(scores["origin"].unique())
+    r["test_mape_pct"] = {f"{p} | {m}": float(v) for (p, m), v in mean.items()}
+    r["test_mape_pct_by_origin"] = {f"{p} | {m}": {o: float(v) for o, v in zip(g["origin"], g["mape"])}
+                                    for (p, m), g in scores.groupby(["profile", "method"])}
+    best_profile, best_method = mean.idxmin()
+    r["best"] = {"profile": best_profile, "method": best_method, "mape_pct": float(mean.min())}
+    best_errors = errors[(errors["profile"] == best_profile) & (errors["method"] == best_method)]["error"]
+    r["test_error_range_pct"] = [float(best_errors.min() * 100), float(best_errors.max() * 100)]
+    last_origin = pd.Period(ORIGINS[1], "M")
+    bt = forecasts(s, last_origin, 12, profiles_known_at(s, last_origin)[best_profile])[best_method]
 
-    # Forward forecast from the last observed month. The band is the hold-out's worst
-    # under- and over-forecast, applied as a relative range: an honest, empirical width.
-    final_profile = {"pre-pandemic": pre, "2023 only": post, "blend": (pre + post) / 2}[best_profile]
+    # Forward forecast from the last observed month, with the middle of the test errors around it.
     horizon = (pd.Period("2026-12", "M") - last).n
-    fwd = forecasts(s, last, horizon, final_profile)[best_method]
-    lo, hi = float(err.min()), float(err.max())
+    fwd = forecasts(s, last, horizon, {"pre-pandemic": pre, "latest year": post, "blend": (pre + post) / 2}[best_profile])[best_method]
+    lo, hi = (float(v) for v in np.percentile(best_errors, BAND))
     r["forecast"] = {str(p): float(v) for p, v in fwd.items()}
     r["forecast_band_pct"] = [lo * 100, hi * 100]
     fy = lambda y: float(fwd[fwd.index.year == y].sum())  # noqa: E731

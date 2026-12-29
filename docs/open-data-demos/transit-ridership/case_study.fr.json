@@ -2,17 +2,17 @@
   "slug": "forecasting-calgary-transit-ridership",
   "content_file": "content.fr.md",
   "title": "Prévoir l'achalandage de Calgary Transit après le choc de la pandémie",
-  "summary": "Une démo de prévision de la demande sur 18 ans de données ouvertes de la Ville de Calgary. L'achalandage est tombé à 14 % de la normale en avril 2020 et revenu à 95 % de son total de 2019 en 2024, mais le premier semestre de 2025 a été inférieur de 3 % à 2024. Trois méthodes ont été testées sur une année mise de côté : le niveau récent modulé par la saison s'est trompé de 4,8 % par mois, la tendance de la reprise de 17 à 20 %. La prévision situe 2026 juste sous 100 millions de déplacements.",
-  "excerpt": "Quelle demande prévoir le mois prochain, et avec quelle certitude? Cette démo répond à cette question pour Calgary Transit, à partir des données mensuelles d'achalandage de la Ville. La pandémie a rompu la série; tout le travail consiste donc à décider quelle partie du passé décrit encore l'avenir : la reprise plafonne, la forme de l'année a changé, et la méthode de prévision qui semblait la plus sophistiquée a été la pire sur une année mise de côté.",
+  "summary": "Une démo de prévision de la demande sur 18 ans de données ouvertes de Calgary. L'achalandage est tombé à 14 % de la normale en avril 2020 et revenu à 95 % de son total de 2019 en 2024. Les usagers ont gardé leurs laissez-passer, mais plus souvent à faible revenu. Testée à partir de sept dates, une prévision fondée sur le niveau récent se trompait de 7,7 % par mois en moyenne, celle fondée sur la tendance de 15 %. La prévision situe 2026 juste sous 100 millions de déplacements.",
+  "excerpt": "Quelle demande prévoir le mois prochain, et avec quelle certitude? Cette démo répond à cette question pour Calgary Transit, à partir des données mensuelles d'achalandage de la Ville. La pandémie a rompu la série; tout le travail consiste donc à décider quelle partie du passé décrit encore l'avenir : la croissance a ralenti, août et septembre sont plus achalandés qu'avant, et la méthode qui prolongeait la tendance de la reprise a été la pire à partir de chaque date testée.",
   "meta_title": "Démo : prévoir l'achalandage de Calgary Transit",
-  "meta_description": "Démo de prévision de la demande sur les données ouvertes de Calgary : le choc de la pandémie, une reprise qui plafonne et une prévision testée sur une année.",
-  "alt_text": "Graphique linéaire de l'achalandage mensuel de Calgary Transit depuis 2022, avec la prévision sur l'année mise de côté et une fourchette de prévision jusqu'en décembre 2026.",
+  "meta_description": "Démo de prévision de la demande sur les données ouvertes de Calgary : le choc de la pandémie, la reprise et une prévision testée à partir de sept dates.",
+  "alt_text": "Graphique linéaire de l'achalandage mensuel de Calgary Transit depuis 2022, avec une prévision d'essai et une fourchette de prévision jusqu'en décembre 2026.",
   "figures": [
     {
       "slug": "forecasting-calgary-transit-ridership-04_forecast",
       "title": "Prévision de l'achalandage de Calgary Transit jusqu'en décembre 2026",
-      "caption": "Prévision niveau × saison avec la fourchette de ses erreurs sur l'année mise de côté (−5 % à +11 %). Achalandage réel jusqu'en juin 2025.",
-      "alt_text": "Graphique linéaire : l'achalandage mensuel réel de 2022 à juin 2025, la prévision de juillet 2024 à juin 2025, mise de côté, qui le suit de près, et une prévision jusqu'en décembre 2026 qui culmine chaque octobre vers 9,7 millions de déplacements.",
+      "caption": "Prévision niveau × saison. La bande contient les 80 % centraux des erreurs d'essai (−2 % à +16 %). Achalandage réel jusqu'en juin 2025.",
+      "alt_text": "Graphique linéaire : l'achalandage mensuel de 2022 à juin 2025, une prévision d'essai de juin 2024 qui manque la pointe d'octobre 2024, et une prévision jusqu'en décembre 2026 qui culmine chaque octobre vers 9,2 millions de déplacements.",
       "meta_title": "Prévision de l'achalandage de Calgary Transit jusqu'en décembre 2026"
     },
     {
@@ -32,16 +32,16 @@
     {
       "slug": "forecasting-calgary-transit-ridership-03_seasonality",
       "title": "La forme saisonnière de la demande de Calgary Transit, avant et après",
-      "caption": "Achalandage mensuel par rapport à la moyenne de son année : 2010 à 2019 comparé à 2023 et 2024.",
-      "alt_text": "Deux courbes par mois civil : après la pandémie, le creux d'août est beaucoup moins prononcé (0,92 contre 0,84) et la pointe de septembre et d'octobre plus élevée (jusqu'à 1,17 contre 1,09).",
+      "caption": "Achalandage mensuel par rapport à la moyenne des 12 mois qui l'entourent : 2010 à 2019 comparé à 2023 et 2024.",
+      "alt_text": "Deux courbes par mois civil : après la pandémie, août est moins calme (0,90 contre 0,84), et septembre et octobre sont plus élevés (1,11 contre 1,08, et 1,13 contre 1,09).",
       "meta_title": "La forme saisonnière de la demande de Calgary Transit, avant et après"
     },
     {
       "slug": "forecasting-calgary-transit-ridership-05_fare_mix",
       "title": "Répartition de l'achalandage de Calgary Transit par titre de transport, 2019 et 2024",
       "meta_title": "Titres de transport de Calgary Transit, 2019 et 2024",
-      "caption": "Part de l'achalandage par titre de transport : laissez-passer mensuels en baisse, laissez-passer à faible revenu et paiements comptant en hausse.",
-      "alt_text": "Barres horizontales jumelées : les laissez-passer mensuels passent de 45 % à 32 %, les laissez-passer à faible revenu de 24 % à 32 %, le comptant et les billets à l'unité de 10 % à 15 %."
+      "caption": "Part de l'achalandage par titre. Les laissez-passer mensuels réguliers baissent, ceux à faible revenu montent; tous réunis, ils passent de 81 % à 80 %.",
+      "alt_text": "Barres horizontales jumelées : les laissez-passer mensuels passent de 45 % à 32 %, les laissez-passer à faible revenu de 24 % à 32 %, le comptant et les billets à l'unité de 10 % à 15 %, et les carnets de billets de 8 % à 4 %."
     }
   ]
 }

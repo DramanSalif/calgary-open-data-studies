@@ -5,10 +5,11 @@
   "publish": "2026-12-23T09:00:00",
   "category": "customer_analytics",
   "tags": ["demo", "calgary", "open-data", "customer-analytics", "retention", "dashboards", "cohorts"],
-  "summary": "A customer-health demo on City of Calgary open data, treating the 23,373 active business licences as a base that renews every year. 80% are current, only 0.2% are overdue, and half the businesses are less than 5.4 years old. Renewals run at 1,750 to 2,000 a month, invoiced three months ahead. New businesses cluster in contracting, personal services and edge-of-city districts. Churn cannot be measured from one snapshot, and the demo says so.",
+  "summary": "A customer-health demo on City of Calgary open data, treating the 23,373 active business licences as a base that renews every year. 80% are current, 0.6% are past their expiry date, and half the businesses are less than 5.4 years old. Renewals run at 1,750 to 2,000 a month in most of 2027. The newest groups are contractors that need no provincial licence and personal services. Churn cannot be measured from one snapshot, and the demo says so.",
   "excerpt": "Any business that renews customers on a cycle needs the same view: who is in the base, how long they have stayed, what renewals are coming and where new customers come from. This demo builds that view from Calgary's open business-licence data, and is just as clear about its limit: the data lists who is still here, not who left, so it cannot give a churn rate. It shows what to measure now, and what to start collecting.",
   "meta_title": "Demo: Customer-Base Health from Calgary Business Licences",
   "meta_description": "Customer-health demo on City of Calgary open data: the age of the licence base, the renewal calendar, and where new businesses concentrate.",
+  "repo_url": "https://github.com/DramanSalif/calgary-open-data-studies/tree/main/docs/open-data-demos/business-licences",
   "dataset_url": "https://data.calgary.ca/d/vdjc-pybd",
   "cover": "figures/01_age_profile.png",
   "cover_alt": "Bar chart of today's active Calgary business licences by the year they were first issued, rising steeply to 3,277 in 2026.",
@@ -22,7 +23,7 @@
     {
       "file": "figures/02_renewal_pipeline.png",
       "title": "Calgary business licence renewals coming due in the next 12 months",
-      "caption": "Licences by expiry month: the renewal cycle starts about three months before expiry.",
+      "caption": "Licences by expiry month. Licences enter the renewal cycle up to about 85 days before they expire.",
       "alt": "Stacked bars by month: licences expiring from December 2026 to February 2027 are almost all already in the renewal cycle, March 2027 two thirds, and April to December 2027 not yet started, at about 1,750 to 2,000 a month."
     },
     {

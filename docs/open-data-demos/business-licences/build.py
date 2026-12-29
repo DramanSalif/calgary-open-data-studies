@@ -13,8 +13,8 @@ Outputs: results.json and the charts, next to this script: figures/ in English
 A customer-health view of a subscription base, where the "subscription" is the
 annual licence: who is in the base, how old it is, what renewal work is coming,
 and which sectors and communities are adding the most new businesses. What a
-single snapshot cannot give, true churn, is stated rather than estimated: lapsed
-licences leave the dataset almost at once and the portal keeps no history.
+single snapshot cannot give, true churn, is stated rather than estimated: the
+portal keeps no history, and most lapsed licences are no longer listed.
 """
 from __future__ import annotations
 
@@ -182,6 +182,15 @@ def main() -> None:
     r["share_current"] = float(d["jobstatusdesc"].isin(CURRENT).mean())
     r["share_in_renewal_window"] = float(in_ren.mean())
     r["overdue_in_renewal"] = int(overdue.sum())
+    expired = d[d["exp"] < T]
+    r["past_expiry"] = int(len(expired))
+    r["past_expiry_by_status"] = {k: int(v) for k, v in expired["jobstatusdesc"].value_counts().items()}
+    r["past_expiry_median_days"] = float((T - expired["exp"]).dt.days.median())
+    # How far ahead of expiry each renewal stage starts: days left, for 95% of the licences in it.
+    left = (d["exp"] - T).dt.days
+    r["days_to_expiry_95th_percentile"] = {k: float(left[d["jobstatusdesc"] == k].quantile(0.95))
+                                           for k in ("Pending Renewal", "Renewal Invoiced")}
+    r["expiring_after_12_months"] = int((d["exp"] >= T + pd.DateOffset(months=12)).sum())
     r["moving"] = int((d["jobstatusdesc"] == "Move in Progress").sum())
     r["legacy_anniversary_licences"] = int(d["legacy"].sum())
 
@@ -190,6 +199,7 @@ def main() -> None:
     r["median_age_years_known_start"] = float(known["age_years"].median())
     r["median_age_years_all"] = float(d["age_years"].median())
     r["share_under_2_years"] = float((d["age_years"] < 2).mean())
+    r["share_under_1_year"] = float((d["age_years"] < 1).mean())
     r["share_under_5_years"] = float((d["age_years"] < 5).mean())
     r["share_10_plus_years"] = float((d["age_years"] >= 10).mean())
     by_year = known["start_year"].value_counts().sort_index()
@@ -221,6 +231,9 @@ def main() -> None:
     tg = types.groupby("t").agg(licences=("getbusid", "size"),
                                 under2=("age_years", lambda s: float((s < 2).mean())),
                                 median_age=("age_years", "median"))
+    first_year = types[types["t"] == "CONTRACTOR (NO PROVINCIAL LICENCE REQUIRED)"]["start_year"].value_counts()
+    r["contractors_no_provincial_licence_by_start_year"] = {str(y): int(first_year[y]) for y in range(2022, 2027)}
+    r["types_share_under_1_year"] = {k: float((g["age_years"] < 1).mean()) for k, g in types.groupby("t") if len(g) >= 900}
     tg = tg[tg["licences"] >= MIN_GROUP].sort_values("licences", ascending=False)
     r["types_compared"] = int(len(tg))
     top_types = tg.head(14)

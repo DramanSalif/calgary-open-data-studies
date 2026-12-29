@@ -15,11 +15,27 @@
   "share_current": 0.7984854319086125,
   "share_in_renewal_window": 0.1935138835408377,
   "overdue_in_renewal": 50,
+  "past_expiry": 146,
+  "past_expiry_by_status": {
+    "Move in Progress": 85,
+    "Pending Renewal": 32,
+    "Renewal Invoiced": 16,
+    "Renewal Licensed": 9,
+    "Renewal Notification Sent": 2,
+    "Licensed": 2
+  },
+  "past_expiry_median_days": 307.5,
+  "days_to_expiry_95th_percentile": {
+    "Pending Renewal": 83.0,
+    "Renewal Invoiced": 40.0
+  },
+  "expiring_after_12_months": 1620,
   "moving": 183,
   "legacy_anniversary_licences": 1972,
   "median_age_years_known_start": 4.561259411362081,
   "median_age_years_all": 5.409993155373032,
   "share_under_2_years": 0.25127283617849655,
+  "share_under_1_year": 0.14161639498566722,
   "share_under_5_years": 0.4782869122491764,
   "share_10_plus_years": 0.3185299276943482,
   "active_by_start_year": {
@@ -111,6 +127,29 @@
   "quietest_renewal_month_count": 343,
   "distinct_licence_types": 97,
   "share_with_multiple_types": 0.3925897402986352,
+  "contractors_no_provincial_licence_by_start_year": {
+    "2022": 106,
+    "2023": 192,
+    "2024": 203,
+    "2025": 245,
+    "2026": 492
+  },
+  "types_share_under_1_year": {
+    "ALCOHOL BEVERAGE SALES (RESTAURANT)": 0.11654861558274308,
+    "CONTRACTOR": 0.07088846880907372,
+    "CONTRACTOR (NO PROVINCIAL LICENCE REQUIRED)": 0.29653937947494036,
+    "FOOD SERVICE - PREMISES": 0.11450381679389313,
+    "FOOD SERVICE - PREMISES (NO SEATING)": 0.10646387832699619,
+    "FOOD SERVICE - PREMISES (SEATING)": 0.1306168015629361,
+    "MANUFACTURER": 0.08740831295843521,
+    "MASSAGE CENTRE (COMMERCIAL)": 0.1902231668437832,
+    "MOTOR VEHICLE REPAIR AND SERVICE (1)": 0.0907563025210084,
+    "OUTDOOR PATIO": 0.07286166842661035,
+    "PERSONAL SERVICE": 0.19906542056074766,
+    "RETAIL DEALER - PREMISES": 0.12270428533404312,
+    "TOBACCO RETAILER": 0.08176795580110498,
+    "WHOLESALER": 0.09637357178340784
+  },
   "types_compared": 37,
   "top_types": {
     "RETAIL DEALER - PREMISES": {

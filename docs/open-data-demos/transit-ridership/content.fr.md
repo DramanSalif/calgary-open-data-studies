@@ -16,6 +16,11 @@ pour illustrer la méthode; ce n'est pas un travail effectué pour la Ville de C
 Calgary Transit. Chaque chiffre ci-dessous provient des données publiées par la Ville et peut être
 reproduit avec le script indiqué sous Limites et reproductibilité.*
 
+*Correction du 28 décembre 2026. Une version précédente affirmait que les usagers délaissaient les
+laissez-passer pour payer à l'usage, que la reprise plafonnait et que la prévision se trompait de 4,8 % par
+mois. Ces affirmations n'ont pas résisté à la vérification. Le texte, le profil saisonnier et la prévision
+sont corrigés. Voir Limites.*
+
 #### Données
 
 | | |
@@ -34,23 +39,24 @@ ci-dessous et ne sont jamais mélangées.
 
 1. **Choc et reprise.** Chaque mois depuis janvier 2020 est comparé au même mois civil de 2019,
    la dernière année normale, pour que la comparaison ne soit pas faussée par les saisons.
-2. **Profil saisonnier.** Pour chaque mois civil, l'achalandage est divisé par la moyenne
-   mensuelle de son année. La moyenne de ce ratio sur 2010 à 2019 donne la forme de l'année
-   avant la pandémie; sa moyenne sur 2023 et 2024 donne la forme de l'année après la reprise.
+2. **Profil saisonnier.** L'achalandage de chaque mois est divisé par la moyenne des 12 mois qui l'entourent.
+   Ainsi, la reprise elle-même ne passe pas pour une saison. La forme d'avant la pandémie est la moyenne de
+   janvier 2010 à août 2019; la forme récente, celle de 2023 et 2024.
 3. **Trois méthodes de prévision**, chacune n'utilisant que les données connues au moment de
    la prévision :
-   - *Naïve saisonnière* : le mois de l'an prochain égale le même mois de cette année.
-   - *Niveau × saison* : la moyenne des 12 derniers mois, modulée par un profil saisonnier.
-   - *Tendance × saison* : une droite ajustée à la série désaisonnalisée depuis septembre 2022
-     (une fois les écoles et les bureaux revenus à la normale), modulée par un profil saisonnier.
-4. **Test sur une année mise de côté.** Chaque méthode a prévu la période de juillet 2024 à juin
-   2025 à partir des données jusqu'à juin 2024, et a été évaluée selon son erreur absolue moyenne
-   en pourcentage (MAPE) par rapport à ce qui s'est réellement passé. Le profil saisonnier a
-   aussi été testé de trois façons : avant la pandémie, 2023 seulement, et un mélange des deux.
-5. **Prévision.** La méthode gagnante, réajustée sur toutes les données jusqu'à juin 2025,
-   projette la période de juillet 2025 à décembre 2026. La fourchette qui l'entoure est l'écart
-   réel des erreurs mensuelles de l'année mise de côté : elle reflète donc les erreurs que cette
-   méthode a réellement commises, et non une distribution supposée.
+
+    - *Naïve saisonnière* : le mois de l'an prochain égale le même mois de cette année.
+    - *Niveau × saison* : la moyenne des 12 derniers mois, modulée par un profil saisonnier.
+    - *Tendance × saison* : une droite ajustée à la série désaisonnalisée depuis septembre 2022
+      (une fois les écoles et les bureaux revenus à la normale), modulée par un profil saisonnier.
+
+4. **Test à partir de sept dates.** Chaque méthode a fait une prévision de 12 mois à partir de la fin de chaque
+   mois, de décembre 2023 à juin 2024, avec les seules données antérieures. Elle a été évaluée selon son erreur
+   absolue moyenne en pourcentage (MAPE) par rapport à ce qui s'est passé. Trois profils saisonniers ont été
+   essayés : avant la pandémie, la dernière année disponible, et un mélange des deux.
+5. **Prévision.** La méthode dont l'erreur moyenne est la plus faible, réajustée sur toutes les données jusqu'à
+   juin 2025, projette la période de juillet 2025 à décembre 2026. La fourchette qui l'entoure contient les
+   80 % centraux de ses erreurs mensuelles d'essai.
 
 #### Résultats
 
@@ -61,23 +67,23 @@ plus faible que 2020 (31,3 millions contre 50,9 millions), l'achalandage a attei
 première fois 90 % du mois correspondant de 2019 en août 2023, et l'a égalé pour la première fois
 en août 2024. L'année 2024 s'est terminée à 101,1 millions de déplacements, **95 % de 2019**.
 
-**La reprise plafonne.** Le premier semestre de 2025 a été **inférieur de 3 % au premier
-semestre de 2024** et de 8 % à 2019. Depuis la pandémie, seuls trois mois ont égalé leur niveau
-de 2019 (août 2024, octobre 2024 et mai 2025). Pour la planification, la question n'est donc plus
-« quand reviendrons-nous à la normale? », mais « quelle est la nouvelle normale? »
+**La croissance a ralenti, avec un creux marqué.** Les 12 derniers mois, jusqu'à juin 2025, ont atteint
+99,7 millions de déplacements, 2,6 % de plus que les 12 mois précédents. Le premier semestre de 2025 a été
+inférieur de 3 % à celui de 2024, mais février (−20 %) et mars (−9 %) l'expliquent : les quatre autres mois
+réunis étaient supérieurs de 3,3 %. Les données n'expliquent pas ce creux. Depuis la pandémie, seuls trois mois
+ont égalé leur niveau de 2019 (août 2024, octobre 2024 et mai 2025).
 
-**La forme de l'année a changé.** Avant la pandémie, août était le mois calme, à 84 % d'un mois
-moyen, et octobre le plus achalandé, à 109 %. En 2023 et 2024, le creux d'août était beaucoup
-moins prononcé (92 %) et la pointe d'automne plus marquée : septembre à 114 %, octobre à 117 %.
-Avril est devenu un mois faible (93 %). Dans l'ensemble, l'écart entre le mois le plus achalandé
-et le plus calme s'est légèrement resserré, de 1,30 à 1,26. Une prévision qui réutilise l'ancienne
-forme saisonnière sous-estimera septembre et octobre et surestimera l'été.
+**Août est moins calme et septembre plus achalandé.** Avant la pandémie, août était à 84 % d'un mois moyen. En
+2023 et 2024, il était à environ 90 %, au-dessus de toutes les années de 2010 à 2019. Septembre est passé de
+108 % à 111 %, lui aussi au-dessus de cet intervalle. Octobre est moins clair : ordinaire en 2023 (108 %) et
+très élevé en 2024 (121 %). Deux années ne suffisent pas pour dire que le reste du calendrier a changé.
 
-**Les usagers ont changé, eux aussi.** Entre 2019 et 2024, les laissez-passer mensuels pour
-adultes et jeunes sont passés de 45 % à 32 % de l'achalandage par titre de transport, tandis que
-les laissez-passer à faible revenu sont passés de 24 % à 32 %, et les paiements comptant et
-billets à l'unité de 10 % à 15 %. Moins d'usagers s'engagent pour un mois; plus d'usagers paient
-au fur et à mesure. Le CTrain assurait 52 % des montées en 2010, 56 % en 2019 et 57 % en 2024.
+**Les usagers ont gardé leurs laissez-passer, mais ceux-ci ont changé.** Entre 2019 et 2024, les
+laissez-passer mensuels réguliers pour adultes et jeunes sont passés de 45 % à 32 % de l'achalandage par titre
+de transport, tandis que les laissez-passer à faible revenu sont passés de 24 % à 32 %. Tous les laissez-passer
+réunis ont à peine bougé, de 81 % à 80 %. Parmi les usagers qui paient à l'usage, le comptant et les billets à
+l'unité sont passés de 10 % à 15 % pendant que les carnets de billets passaient de 8 % à 4 %; ensemble, ils sont
+passés de 19 % à 20 %. Le CTrain assurait 52 % des montées en 2010, 56 % en 2019 et 57 % en 2024.
 
 | Titre de transport | 2019 | 2024 |
 |---|---|---|
@@ -89,28 +95,27 @@ au fur et à mesure. Le CTrain assurait 52 % des montées en 2010, 56 % en 201
 | Laissez-passer pour aînés | 3 % | 5 % |
 | Laissez-passer d'un jour | 1 % | 1 % |
 
-**À quelle prévision se fier.** Sur l'année mise de côté :
+**À quelle prévision se fier.** Erreur moyenne à partir des sept dates :
 
 | Méthode | Profil saisonnier | Erreur mensuelle moyenne |
 |---|---|---|
-| Niveau × saison | 2023 seulement | **4,8 %** |
-| Niveau × saison | Mélange | 5,6 % |
-| Niveau × saison | Avant la pandémie | 6,6 % |
-| Naïve saisonnière | (aucun) | 7,8 % |
-| Tendance × saison | 2023 seulement | 19,8 % |
-| Tendance × saison | Avant la pandémie | 16,9 % |
+| Niveau × saison | Mélange | **7,7 %** |
+| Niveau × saison | Dernière année | 7,7 % |
+| Niveau × saison | Avant la pandémie | 8,0 % |
+| Naïve saisonnière | (aucun) | 9,5 % |
+| Tendance × saison | N'importe lequel des trois | 15 % |
 
-La méthode qui prolongeait la tendance de la reprise a été de loin la pire, avec un écart de
-17 % à 20 % par mois. Elle supposait que la remontée de 2022–2023 se poursuivrait, ce qui ne
-s'est pas produit. La meilleure méthode ne faisait aucune hypothèse de tendance : elle prenait le
-niveau récent et lui appliquait le profil saisonnier le plus récent. Ses écarts mensuels allaient
-de 5,4 % trop haut (novembre 2024) à 10,8 % trop bas (avril 2025).
+La méthode qui prolongeait la tendance de la reprise a été la pire à partir des sept dates. Elle supposait que
+la remontée amorcée en 2022 se poursuivrait au même rythme, ce qui ne s'est pas produit. La meilleure méthode ne
+faisait aucune hypothèse de tendance : elle prenait le niveau récent et le modulait selon la saison. Le choix du
+profil saisonnier a eu peu d'effet.
 
 **La prévision.** Réajustée sur les données jusqu'à juin 2025, la méthode projette environ
-**51,3 millions de déplacements de juillet à décembre 2025** et **99,7 millions pour 2026**, soit
-1,5 % de moins qu'en 2024. Le mois le plus achalandé de 2026 est octobre (environ 9,7 millions de
-déplacements) et le plus calme, août (environ 7,7 millions). D'après l'année mise de côté, un mois
-donné pourrait se situer d'environ 5 % sous sa prévision à 11 % au-dessus.
+**49,8 millions de déplacements de juillet à décembre 2025** et **99,7 millions pour 2026**, soit
+1,5 % de moins qu'en 2024. Le mois le plus achalandé de 2026 est octobre (environ 9,2 millions de
+déplacements) et le plus calme, août (environ 7,2 millions). Huit erreurs mensuelles d'essai sur dix se
+situaient entre 2 % sous la prévision et 16 % au-dessus; les plus grandes étaient de 13 % en dessous et de 24 %
+au-dessus.
 
 #### Limites et reproductibilité
 
@@ -118,8 +123,11 @@ donné pourrait se situer d'environ 5 % sous sa prévision à 11 % au-dessus.
   changements de tarifs, des ajouts de service comme la ligne verte (Green Line) ou un retour au
   bureau la feraient bouger. La méthode n'intègre volontairement aucune tendance; elle aura donc
   quelques mois de retard sur toute croissance réelle.
-- **Une seule année mise de côté est un petit test.** Douze erreurs mensuelles suffisent pour
-  classer des méthodes aussi différentes que celles-ci, pas pour départager les plus proches.
+- **La fourchette penche vers le haut.** La plupart des prévisions d'essai étaient trop basses, parce que la
+  reprise se poursuivait au moment des premières. Si la croissance a ralenti, le haut de la fourchette est moins
+  probable.
+- **Les sept tests se chevauchent.** Ils partagent plusieurs des mêmes mois et comptent donc moins que sept
+  tests distincts. Ils départagent la méthode de la tendance et les autres, mais pas les trois profils saisonniers.
 - **Les données s'arrêtent en juin 2025.** Quand la Ville remplira les mois suivants, relancer
   le script mettra à jour chaque chiffre de cette page.
 - **Les parts par titre de transport** sont des parts de l'achalandage que la Ville attribue aux
@@ -127,25 +135,28 @@ donné pourrait se situer d'environ 5 % sous sa prévision à 11 % au-dessus.
   regroupent les produits à faible revenu pour adultes, jeunes et aînés; les laissez-passer pour
   aînés ne comprennent que le produit régulier, pour que rien ne soit compté deux fois.
 
+- **Ce qui a été corrigé (28 décembre 2026).** La première version ne comptait que les laissez-passer mensuels
+  réguliers quand elle disait que les usagers délaissaient les laissez-passer. Elle mesurait les saisons par
+  rapport à la moyenne de l'année civile, ce qui mêlait la reprise à la pointe d'automne. Elle choisissait et
+  évaluait aussi la prévision sur la même année, ce qui faisait paraître l'erreur plus petite (4,8 %).
+
 L'analyse tient en un seul script Python (pandas, NumPy, matplotlib) qui télécharge le jeu de
 données, conserve l'instantané, calcule chaque chiffre cité ici et trace les graphiques :
 `docs/open-data-demos/transit-ridership/build.py` dans le [dépôt public](https://github.com/DramanSalif/calgary-open-data-studies).
 
 #### Recommandations
 
-- **Planifier à partir du niveau récent, pas de la tendance de la reprise.** La méthode fondée
-  sur la tendance a échoué nettement sur l'année mise de côté. Ne la reconsidérer que si plusieurs
-  mois consécutifs dépassent la prévision.
-- **Utiliser la forme saisonnière d'après la pandémie.** Prévoir le personnel et les horaires
-  pour une pointe de septembre–octobre plus marquée et un mois d'août plus doux que ne le
-  suggère le calendrier d'avant 2020.
-- **Suivre la répartition des titres de transport comme indicateur avancé.** Le passage des
-  laissez-passer mensuels au paiement à l'usage et aux laissez-passer à faible revenu indique
-  que les usagers se déplacent moins régulièrement. Cela compte pour la planification des revenus,
-  même là où le nombre total de déplacements se maintient.
+- **Planifier à partir du niveau récent, pas de la tendance de la reprise.** La méthode fondée sur la tendance a
+  été la pire à partir de chaque date. Ne la reconsidérer que si plusieurs mois consécutifs dépassent la
+  prévision.
+- **Prévoir un mois d'août et un mois de septembre plus achalandés** que ne le suggère le calendrier d'avant 2020,
+  et attendre d'autres années avant de modifier le reste du plan saisonnier.
+- **Suivre le passage aux laissez-passer à faible revenu.** Ils représentent maintenant autant de déplacements que
+  les laissez-passer mensuels réguliers. Cela compte pour la planification des revenus, même là où le nombre total
+  de déplacements se maintient.
+- **Chercher ce qui s'est passé en février et en mars 2025** avant de voir une tendance dans le premier semestre.
 - **Relancer l'analyse chaque mois.** Le script prend quelques secondes, et une prévision mise à
   jour à l'arrivée de chaque mois vaut bien plus qu'une prévision précise faite une fois par an.
 
-La même approche (un profil saisonnier, un niveau récent, un test honnête sur des données mises
-de côté et une fourchette tirée d'erreurs réelles) s'applique directement à la planification des
+La même approche (un profil saisonnier, un niveau récent, un test à partir de plusieurs dates et une fourchette tirée d'erreurs réelles) s'applique directement à la planification des
 stocks, du personnel et du volume d'appels de toute entreprise dont la demande est saisonnière.

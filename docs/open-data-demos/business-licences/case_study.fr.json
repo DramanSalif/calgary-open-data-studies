@@ -2,7 +2,7 @@
   "slug": "calgary-business-licence-base-health",
   "content_file": "content.fr.md",
   "title": "Lire une clientèle à partir d'un seul instantané : les permis d'entreprise de Calgary",
-  "summary": "Une démo sur la santé de la clientèle à partir des données ouvertes de Calgary, qui traite les 23 373 permis d'entreprise actifs comme une clientèle renouvelée chaque année. 80 % sont en règle, 0,2 % en retard, et la moitié des entreprises ont moins de 5,4 ans. De 1 750 à 2 000 renouvellements par mois, facturés trois mois d'avance. Les nouvelles entreprises se concentrent dans la construction, les services personnels et en périphérie. Un instantané ne mesure pas l'attrition : la démo le dit.",
+  "summary": "Une démo sur la santé de la clientèle à partir des données ouvertes de Calgary, qui traite les 23 373 permis d'entreprise actifs comme une clientèle renouvelée chaque année. 80 % sont en règle, 0,6 % ont expiré, et la moitié des entreprises ont moins de 5,4 ans. De 1 750 à 2 000 renouvellements par mois pendant la majeure partie de 2027. Les plus récentes : entrepreneurs sans permis provincial et services personnels. Un instantané ne mesure pas l'attrition : la démo le dit.",
   "excerpt": "Toute entreprise dont les clients se renouvellent selon un cycle a besoin du même portrait : qui fait partie de la clientèle, depuis combien de temps, quels renouvellements approchent et d'où viennent les nouveaux clients. Cette démo construit ce portrait à partir des données ouvertes de Calgary sur les permis d'entreprise, et dit tout aussi clairement sa limite : les données listent ceux qui sont encore là, pas ceux qui sont partis, et ne peuvent donc pas donner de taux d'attrition. Elle montre ce qu'il faut mesurer dès maintenant, et ce qu'il faut commencer à recueillir.",
   "meta_title": "Démo : santé de la clientèle et permis d'entreprise de Calgary",
   "meta_description": "Démo sur la santé de la clientèle à partir des données ouvertes de Calgary : l'âge des permis, le calendrier des renouvellements et les nouvelles entreprises.",
@@ -19,7 +19,7 @@
       "slug": "calgary-business-licence-base-health-02_renewal_pipeline",
       "title": "Renouvellements de permis d'entreprise à Calgary dans les 12 prochains mois",
       "meta_title": "Renouvellements de permis d'entreprise à Calgary sur 12 mois",
-      "caption": "Permis selon le mois d'expiration : le cycle de renouvellement commence environ trois mois avant l'expiration.",
+      "caption": "Permis selon le mois d'expiration. Ils entrent dans le cycle de renouvellement jusqu'à environ 85 jours avant l'expiration.",
       "alt_text": "Barres empilées par mois : les permis qui expirent de décembre 2026 à février 2027 sont presque tous déjà en cycle de renouvellement, ceux de mars 2027 aux deux tiers, et ceux d'avril à décembre 2027 pas encore, à environ 1 750 à 2 000 par mois."
     },
     {
