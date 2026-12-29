@@ -219,3 +219,11 @@ from lowest to highest social need, and draws `tree-cover-by-need.png`. Of the 1
 38 without equity data are left out. The result is a pattern, not an explanation of its cause.
 
 ![Tree cover by level of social need](tree-cover-by-need.png)
+
+## Checking the equity scores
+
+`check_equity.py` compares the equity scores, before and after the fix, with the City's Calgary Equity
+Index and draws `before-and-after-check.png`. It covers the 154 communities that match by name. The scores
+derive from this index, so the check shows that they reached the right communities, not that the index is right.
+
+![Equity scores against the City index, before and after the fix](before-and-after-check.png)
