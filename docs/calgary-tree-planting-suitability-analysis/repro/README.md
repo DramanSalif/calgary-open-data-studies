@@ -211,3 +211,11 @@ Nothing under `media/datasets/` or `inputs/` is modified.
 - `WEIGHT_VARIATIONS` — sensitivity sweep points `[0.05 … 0.30]`
 - `PRIORITY_HIGH_MIN` / `PRIORITY_MEDIUM_MIN` — `priority_class` cutoffs on `priority_zone_score`
 - `PRIORITY_DASHBOARD_MIN_COMPOSITE` — composite cutoff for the priority dashboard (88 rows)
+
+## Tree cover and social need
+
+`compare_tree_cover.py` compares tree cover across four groups of established residential communities,
+from lowest to highest social need, and draws `tree-cover-by-need.png`. Of the 177 such communities, the
+38 without equity data are left out. The result is a pattern, not an explanation of its cause.
+
+![Tree cover by level of social need](tree-cover-by-need.png)
